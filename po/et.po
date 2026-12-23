@@ -5,9 +5,8 @@
 # Translators:
 # Kus Mis <kusmis@hot.ee>, 2013
 # Priit Jõerüüt <transifex@joeruut.com>, 2024-2026
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -32,7 +31,7 @@ msgstr "Kõik rakendused"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "KÕIK RAKENDUSED"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -191,7 +190,7 @@ msgstr "Käivitaja muutmine ei õnnestunud."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (puudub)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -199,17 +198,17 @@ msgstr "Ei suuda lisada töölaua linki."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "valitud üksust"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "asukohta ei saanud avada"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Asukohta „%s” ei saanud avada: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -250,6 +249,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Uudiste faili ei leitud.\n"
+"Selle kättesaadavaks tegemiseks käivita „meson install”."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -298,16 +299,16 @@ msgstr "Rakendusi ei leidu"
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "Vajalik on pakett bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: vajalik on pakett bc"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -320,21 +321,21 @@ msgstr "_Sulge"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Üldine"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Seanss"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Otsinguriba"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Tulemuste vaade"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -348,7 +349,7 @@ msgstr "Asukohad"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Lisad"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -371,7 +372,7 @@ msgstr "Kas eemaldame tegevuse „%s“?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Muuda otsingutoimingut"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -388,7 +389,7 @@ msgstr "_Käsk:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Regulaaravaldis"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -398,7 +399,7 @@ msgstr "Järgneva võrguaadressi avamine ei õnnestunud: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Salvestamata kohandused"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -417,25 +418,27 @@ msgstr "Kaasaegne"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Täisekraan"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minimaalne"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "Läbipaistmatuse seadistamiseks peab komposiitor töötama. Ilma selleta on menüü alati läbipaistmatu."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
 msgstr ""
+"Waylandis vajab täisekraanirežiim teeki gtk-layer-shell. Menüü avatakse "
+"selle asemel tavalises aknas."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -452,22 +455,22 @@ msgstr "_Eelseadistus:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Näita valitud eelseadistuse kirjeldust"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Lähtesta eelseadistus"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Lähtesta"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Kõik kohandused hüljatakse ja eelseadistuse väärtused taastatakse."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -490,13 +493,13 @@ msgstr "_Salvesta"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "Ni_mi:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Selle nimega eelseadistus on juba olemas või nimi on tühi."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -520,13 +523,13 @@ msgstr "Eelseadistust ei saanud ümber nimetada"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "See eelseadistus kustutatakse jäädavalt."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Kas kustutada eelseadistus „%s”?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -593,7 +596,7 @@ msgstr "Lähtesta _vaikeväärtustele"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Kõik seadistused lähtestatakse vaikeväärtustele ja rakendatakse eelseadistus „Kaasaegne”."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -601,40 +604,40 @@ msgstr "Lähtestada kõik seaded vaikeväärtustele?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Paneeliplugin"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "Näita paneelinupu _pealkirja"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "P_ealkiri:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "Näita paneelinupu _ikooni"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "Ik_oon:"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Kasuta paneelil üht _rida"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Menüü üldseadistused"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -647,7 +650,7 @@ msgstr "Dokitud"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Keskel"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -678,7 +681,7 @@ msgstr "_Nurga raadius:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "Menüü _läbipaistmatus:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -687,31 +690,31 @@ msgstr "Kui fookus kaob, siis jää nähta_vaks"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(paigaldamata)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Kalkulaator"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Arvutusmootor:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "Tulemuse fondi _suurus:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Automaatne"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Maksimaalne _kümnendkohtade arv:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Asukohtade režiim"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -719,7 +722,7 @@ msgstr "Luba _asukohad"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "Näita _ikoone"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -732,11 +735,11 @@ msgstr "Luba _Ajaloo jaotis"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "Luba _Lemmikute jaotis"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Lemmikute sünkroonimine:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -753,7 +756,7 @@ msgstr "Asukohtade maksimaalsed _üksused:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Käitumine"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -761,7 +764,7 @@ msgstr "_Mäleta viimati valitud režiimi"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Vaade"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -821,15 +824,15 @@ msgstr "Näita application _descriptions"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Läbipaistev ruudustik"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Põhirida"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Otsinguriba asukoht:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -842,7 +845,7 @@ msgstr "Alaserv"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "Näita _profiili:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -858,7 +861,7 @@ msgstr "Ruudukujuline pilt"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Umbkaudne vaste:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -874,24 +877,28 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Leiab rakendusi ka siis, kui teed sõna sisestamisel vea.\n"
+"Näiteks „firfox” leiab ikkagi Firefoxi.\n"
+"Maks. vigu 0 tähendab automaatset valikut (1 lühikeste ja 2 pikemate "
+"päringute puhul)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Eelista lemmikuid:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Eelistuse tase:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Hiljutise kasutuse kaal (%):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
-msgstr ""
+msgstr "Eelistus kasutuse järgi"
 
 #: panel-plugin/ui/properties/search-bar.cpp:247
 msgid ""
@@ -899,16 +906,19 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Eelistab rakendusi, mida kasutad sageli või mille oled märkinud lemmikuks.\n"
+"Hiljutise kasutuse kaal määrab tasakaalu selle vahel, kui hiljuti\n"
+"ja kui sageli oled rakenduse käivitanud."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Rakendus"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Muud nimed (komadega eraldatud)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -921,12 +931,12 @@ msgstr "_Eemalda"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Vali rakendus"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Muud nimed"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -946,17 +956,17 @@ msgstr "Eemalda valitud tegevus"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Muuda valitud toimingut…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Otsingutoimingud"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Luba külgriba"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -973,7 +983,7 @@ msgstr "Kateg_ooria ikooni suurus:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Asukoht"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -989,7 +999,7 @@ msgstr "Parem"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Horisontaalne"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1001,31 +1011,31 @@ msgstr "Järjesta ka_tegooriaid"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Vaikekategooria"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Hiljuti kasutatud"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "Maksimaalne _üksuste arv:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "Kaasa _lemmikud hiljuti kasutatud rakenduste seas"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Seansi juhtimine"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "Näita _seansi juhtnuppe:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1033,7 +1043,7 @@ msgstr "Näita ki_nnituse vaadet"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Seansi käsud"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1199,16 +1209,17 @@ msgstr "Profiili muutmine ei õnnestunud."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Kohandatud"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Estonian engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME kalkulaator"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1216,11 +1227,11 @@ msgstr "Rakendused"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "LEMMIKUD"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "HILJUTI KASUTATUD"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1254,43 +1265,46 @@ msgstr "Väljasta versiooniteave ja lõpeta töö"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Traditsiooniline kompaktne paigutus külgribaga paremal ja rakenduste loendiga."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Kaasaegne paigutus ümarate nurkade ja vasakul asuvate kategooriatega, mis "
+"vahetuvad hiirega üle liikudes."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Käivitaja täidab kogu ekraani, ruudustik on keskel ja kategooriad vasakul."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Kompaktne lihtne käivitaja ilma külgriba, profiili ja seansinuppudeta."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
-msgstr ""
+msgstr "See eelseadistus kasutab vanema MeowMenu versiooni paigutusseadeid ja seda ei saa importida."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Menüü, mis võimaldab mugavat ligipääsu paigaldatud raendustele"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Estonian Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Kaasaegne rakenduste käivitusmenüü Xfce paneelile"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1299,3 +1313,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu on Xfce töölaua paneeliplugin rakenduste käivitamiseks. See on "
+"iseseisev projekt, mis sai alguse Xfce Whisker Menu haruna. See säilitab "
+"tuttava paneelimenüü ning lisab puhtama kaasaegse ilme ja võimekama "
+"otsinguriba."

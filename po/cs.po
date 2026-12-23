@@ -11,9 +11,8 @@
 # Pavel Borecki <pavel.borecki@gmail.com>, 2018-2020
 # Dukecz, 2020
 # halfark <vojtechprecechtel@gmail.com>, 2014
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -39,7 +38,7 @@ msgstr "Všechny aplikace"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "VŠECHNY APLIKACE"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -63,6 +62,7 @@ msgstr "_Storno"
 
 #: panel-plugin/ui/command-edit.cpp:79 panel-plugin/settings-dialog.cpp:211
 #: panel-plugin/settings-dialog.cpp:384
+# Source-equivalent: The short OK confirmation label is used in Czech dialogs. The O mnemonic is retained.
 msgid "_OK"
 msgstr "_OK"
 
@@ -198,7 +198,7 @@ msgstr "Spouštěč se nedaří upravit."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (chybí)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -206,17 +206,17 @@ msgstr "Nelze přidat odkaz na plochu."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "vybranou položku"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "umístění se nepodařilo otevřít"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Nepodařilo se otevřít „%s“: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -257,6 +257,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Soubor s novinkami nebyl nalezen.\n"
+"Zpřístupníte jej příkazem „meson install“."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -305,16 +307,16 @@ msgstr "Nebyly nalezeny žádné aplikace"
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "Je vyžadován balíček bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: je vyžadován balíček bc"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -327,21 +329,21 @@ msgstr "_Zavřít"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Obecné"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Relace"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Panel hledání"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Zobrazení výsledků"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -355,7 +357,7 @@ msgstr "Místa"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Doplňky"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -378,7 +380,7 @@ msgstr "Odebrat akci „%s“?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Upravit akci hledání"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -395,7 +397,7 @@ msgstr "P_říkaz"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Regulární výraz"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -405,7 +407,7 @@ msgstr "Nedaří se otevřít umístění URL adresy: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Neuložené úpravy"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -424,25 +426,27 @@ msgstr "Moderní"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Celá obrazovka"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minimální"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "K nastavení neprůhlednosti je potřeba spuštěný kompozitor. Bez něj je nabídka vždy neprůhledná."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
 msgstr ""
+"Režim celé obrazovky ve Waylandu vyžaduje gtk-layer-shell. Nabídka se místo"
+" toho otevře v běžném okně."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -459,22 +463,22 @@ msgstr "_Předvolba:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Zobrazit popis vybrané předvolby"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Obnovit předvolbu"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Obnovit"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Všechny úpravy budou zahozeny a hodnoty předvolby obnoveny."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -497,13 +501,13 @@ msgstr "_Uložit"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "Náz_ev:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Předvolba s tímto názvem již existuje nebo je název prázdný."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -527,13 +531,13 @@ msgstr "Předvolbu nelze přejmenovat"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Tato předvolba bude trvale odstraněna."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Odstranit předvolbu „%s“?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -600,7 +604,7 @@ msgstr "Obnovit _výchozí"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Všechna nastavení se vrátí na výchozí hodnoty a použije se předvolba „Moderní“."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -608,40 +612,40 @@ msgstr "Obnovit všechna nastavení na výchozí?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Zásuvný modul panelu"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "Zobrazit _název tlačítka na panelu"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "Ná_zev:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "Zobrazit _ikonu tlačítka na panelu"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "I_kona:"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Použít jediný řá_dek panelu"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Obecná nastavení nabídky"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -654,7 +658,7 @@ msgstr "Ukotvený"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Uprostřed"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -685,7 +689,7 @@ msgstr "_Poloměr rohů:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_Neprůhlednost nabídky:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -694,31 +698,31 @@ msgstr "Po ztrátě zaměření ukazatele myši zůstat _viditelný"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(nenainstalováno)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Kalkulačka"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Výpočetní nástroj:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_Velikost písma výsledku:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Automaticky"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Nejvyšší počet _desetinných míst:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Režim Místa"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -726,7 +730,7 @@ msgstr "Povolit _místa"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "Zobrazovat _ikony"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -739,11 +743,11 @@ msgstr "Povolit část _Historie"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "Povolit část _Oblíbené"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Synchronizace oblíbených:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -760,7 +764,7 @@ msgstr "Maximální počet _položek míst:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Chování"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -768,7 +772,7 @@ msgstr "_Zapamatovat naposledy vybraný režim"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Zobrazení"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -828,15 +832,15 @@ msgstr "Zobrazit popisky _aplikací"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Průhledná mřížka"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Hlavní řádek"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Poloha panelu hledání:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -849,7 +853,7 @@ msgstr "Dole"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "Zobrazovat _profil:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -865,7 +869,7 @@ msgstr "Hranatý obrázek"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Přibližná shoda:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -881,24 +885,27 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Najde aplikace, i když ve slově uděláte překlep.\n"
+"Například „firfox“ najde Firefox.\n"
+"Max. chyb 0 znamená automatický počet (1 pro krátké dotazy, 2 pro delší)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Zvýhodnit oblíbené:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Míra zvýhodnění:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Váha nedávného použití (%):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
-msgstr ""
+msgstr "Zvýhodnění podle použití"
 
 #: panel-plugin/ui/properties/search-bar.cpp:247
 msgid ""
@@ -906,16 +913,20 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Zvýhodňuje často používané aplikace a ty, které jste označili jako "
+"oblíbené.\n"
+"Váha nedávného použití určuje poměr mezi tím, jak nedávno\n"
+"a jak často byla aplikace spuštěna."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Aplikace"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Alternativní názvy (oddělené čárkami)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -928,12 +939,12 @@ msgstr "_Odebrat"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Vybrat aplikaci"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Alternativní názvy"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -953,17 +964,17 @@ msgstr "Odebrat vybranou akci"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Upravit vybranou akci…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Akce hledání"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Povolit postranní panel"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -980,7 +991,7 @@ msgstr "Velikost ikon kateg_orií:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Poloha"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -996,7 +1007,7 @@ msgstr "Vpravo"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Vodorovně"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1008,31 +1019,31 @@ msgstr "Třídit kategorie"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Výchozí kategorie"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Nedávno použité"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "Maximální počet _položek:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "Zahrnout _oblíbené mezi nedávno použité"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Ovládání relace"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "Zobrazit ovládací prvky _relace:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1040,7 +1051,7 @@ msgstr "Zobrazovat p_otvrzovací dialog"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Příkazy relace"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1061,7 +1072,7 @@ msgstr "Hledat soubory"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
-msgstr "Wikipedia"
+msgstr "Wikipedie"
 
 #: panel-plugin/settings.cpp:97
 msgid "Run in Terminal"
@@ -1206,16 +1217,17 @@ msgstr "Úprava profilu se nezdařila."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Vlastní"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Czech engine selector retains Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "Kalkulačka GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1223,11 +1235,11 @@ msgstr "Aplikace"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "OBLÍBENÉ"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "NEDÁVNO POUŽITÉ"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1261,43 +1273,46 @@ msgstr "Vypsat informaci o verzi a odejít"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Tradiční kompaktní rozvržení s postranním panelem vpravo a aplikacemi v seznamu."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Moderní rozvržení se zaoblenými rohy, kategoriemi vlevo a přepínáním "
+"kategorií při najetí ukazatelem."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Spouštěč zaplní celou obrazovku s mřížkou uprostřed a kategoriemi vlevo."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Kompaktní a jednoduchý spouštěč bez postranního panelu, profilu a tlačítek relace."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
-msgstr ""
+msgstr "Tato předvolba používá nastavení rozvržení ze starší verze MeowMenu a nelze ji importovat."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Zobrazovat nabídku pro snadný přístup k nainstalovaným aplikacím"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Czech catalog already retains the product name MeowMenu in its Places and preset labels.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Moderní nabídka pro spouštění aplikací na panelu Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1306,3 +1321,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu je zásuvný modul panelu pro spouštění aplikací v prostředí Xfce. "
+"Jde o samostatný projekt, který vznikl odvozením od nabídky Whisker Menu "
+"pro Xfce. Zachovává známé ovládání z panelu a přidává čistší moderní vzhled"
+" a propracovanější vyhledávací panel."

@@ -11,9 +11,8 @@
 # José Vieira <jvieira33@sapo.pt>, 2016-2020
 # Rui <xymarior@yandex.com>, 2018-2019
 # Sérgio Marques <smarquespt@gmail.com>, 2013-2015
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -39,7 +38,7 @@ msgstr "Todas as aplicações"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "TODAS AS APLICAÇÕES"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -120,6 +119,7 @@ msgid "Small"
 msgstr "Pequeno"
 
 #: panel-plugin/ui/icon-size.cpp:72 panel-plugin/ui/properties/extras.cpp:110
+# Source-equivalent: Normal is the standard Portuguese adjective for the default icon size.
 msgid "Normal"
 msgstr "Normal"
 
@@ -199,7 +199,7 @@ msgstr "Não é possível editar o lançador."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (em falta)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -207,17 +207,17 @@ msgstr "Não foi possível adicionar atalho ao ambiente de trabalho."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "o item selecionado"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "não foi possível abrir a localização"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Não foi possível abrir «%s»: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -258,6 +258,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Não foi encontrado o ficheiro de novidades.\n"
+"Execute «meson install» para o disponibilizar."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -306,16 +308,16 @@ msgstr "Não foram encontradas aplicações"
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "É necessário o pacote bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: é necessário o pacote bc"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -328,21 +330,21 @@ msgstr "Fe_char"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Geral"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Sessão"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Barra de pesquisa"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Vista dos resultados"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -355,8 +357,9 @@ msgid "Places"
 msgstr "Locais"
 
 #: panel-plugin/settings-dialog.cpp:106
+# Source-equivalent: Extras is the Portuguese noun for the optional features grouped on this tab.
 msgid "Extras"
-msgstr ""
+msgstr "Extras"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -379,7 +382,7 @@ msgstr "Remover a ação \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Editar ação de pesquisa"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -396,7 +399,7 @@ msgstr "C_omando:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "É uma expressão _regular"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -406,7 +409,7 @@ msgstr "Não foi possível abrir o seguinte endereço: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Personalização não guardada"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -425,19 +428,19 @@ msgstr "Moderno"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Ecrã inteiro"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minimalista"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "Para ajustar a opacidade é necessário um compositor em execução. Sem ele, o menu fica sempre opaco."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
@@ -462,22 +465,22 @@ msgstr "_Predefinição:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Mostrar a descrição da predefinição selecionada"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Repor a predefinição"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Repor"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Todas as personalizações serão descartadas e os valores da predefinição serão repostos."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -500,13 +503,13 @@ msgstr "_Guardar"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "Nom_e:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Já existe uma predefinição com este nome ou o nome está em branco."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -530,13 +533,13 @@ msgstr "Não foi possível renomear a predefinição"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Esta predefinição será eliminada definitivamente."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Eliminar a predefinição «%s»?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -613,40 +616,40 @@ msgstr "Repor todas as definições para os valores predefinidos?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Suplemento do painel"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "Mostrar o _título do botão do painel"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "T_ítulo:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "Mostrar o í_cone do botão do painel"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "Íc_one:"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Usar uma única _linha do painel"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Definições gerais do menu"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -659,7 +662,7 @@ msgstr "Ancorado"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Centrado"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -690,7 +693,7 @@ msgstr "_Raio dos cantos:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_Opacidade do menu:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -699,31 +702,31 @@ msgstr "Permanecer _visível quando perde o foco"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(não instalado)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Calculadora"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Motor:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_Tamanho da letra do resultado:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Automático"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Máximo de casas _decimais:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Modo Locais"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -731,7 +734,7 @@ msgstr "Ativar _Locais"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "Mostrar os í_cones"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -744,11 +747,11 @@ msgstr "Ativar secção de _Histórico"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "Ativar a secção _Favoritos"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Sincronização de favoritos:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -765,7 +768,7 @@ msgstr "_Máximo de itens de locais:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Comportamento"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -773,7 +776,7 @@ msgstr "_Memorizar último modo selecionado"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Vista"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -833,28 +836,28 @@ msgstr "Mostrar _descrição das aplicações"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Grelha transparente"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Linha principal"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Posição da barra de pesquisa:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
 msgid "Top"
-msgstr ""
+msgstr "Em cima"
 
 #: panel-plugin/ui/properties/search-bar.cpp:58
 msgid "Bottom"
-msgstr ""
+msgstr "Em baixo"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "Mostrar o _perfil:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -870,7 +873,7 @@ msgstr "Imagem quadrada"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Correspondência aproximada:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -886,24 +889,28 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Encontra aplicações mesmo que escreva mal uma palavra.\n"
+"Exemplo: «firfox» continua a encontrar o Firefox.\n"
+"Máx. de erros 0 significa automático (1 para pesquisas curtas e 2 para as "
+"mais longas)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Dar prioridade aos favoritos:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Nível de prioridade:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Peso da utilização recente (%):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
-msgstr ""
+msgstr "Prioridade segundo a utilização"
 
 #: panel-plugin/ui/properties/search-bar.cpp:247
 msgid ""
@@ -911,16 +918,21 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Dá prioridade às aplicações que utiliza com frequência ou marcou como "
+"favoritas.\n"
+"O peso da utilização recente determina o equilíbrio entre o tempo decorrido"
+" desde a última execução\n"
+"e a frequência de execução da aplicação."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Aplicação"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Nomes alternativos (separados por vírgulas)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -933,12 +945,12 @@ msgstr "_Remover"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Escolher uma aplicação"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Nomes alternativos"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -958,17 +970,17 @@ msgstr "Remover ação selecionada"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Editar a ação selecionada…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Ações de pesquisa"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Ativar a barra lateral"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -985,7 +997,7 @@ msgstr "Tamanho do ícone da categ_oria:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Posição"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -993,15 +1005,16 @@ msgstr "_Posição da barra lateral:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:139
 msgid "Left"
-msgstr ""
+msgstr "Esquerda"
 
 #: panel-plugin/ui/properties/sidebar.cpp:140
 msgid "Right"
-msgstr ""
+msgstr "Direita"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
+# Source-equivalent: Horizontal also names this orientation in the European Portuguese sidebar selector.
 msgid "Horizontal"
-msgstr ""
+msgstr "Horizontal"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1013,31 +1026,31 @@ msgstr "Ordenar ca_tegorias"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Categoria predefinida"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Usadas recentemente"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "Máximo de _itens:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "Incluir os _favoritos em «Usadas recentemente»"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Controlos da sessão"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "Mostrar os controlos da _sessão:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1045,7 +1058,7 @@ msgstr "Mostrar janela de c_onfirmação"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Comandos da sessão"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1211,16 +1224,17 @@ msgstr "Falha ao editar o perfil."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Personalizado"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The European Portuguese engine selector retains Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "Calculadora do GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1228,11 +1242,11 @@ msgstr "Aplicações"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "FAVORITOS"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "USADAS RECENTEMENTE"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1266,43 +1280,48 @@ msgstr "Mostrar informação da versão e sair"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Disposição compacta tradicional com a barra lateral à direita e as aplicações numa lista."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Disposição moderna com cantos arredondados, categorias à esquerda e mudança"
+" de categoria ao passar o ponteiro."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "O lançador ocupa todo o ecrã, com uma grelha centrada e as categorias à esquerda."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Lançador compacto e simples, sem barra lateral, perfil ou botões de sessão."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Esta predefinição utiliza definições de disposição de uma versão anterior "
+"do MeowMenu e não pode ser importada."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Mostrar um menu de fácil acesso às aplicações instaladas"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The European Portuguese Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Menu moderno para lançar aplicações a partir do painel do Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1311,3 +1330,8 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"O MeowMenu é um suplemento para lançar aplicações a partir do painel do "
+"ambiente de trabalho Xfce. É um projeto independente que nasceu como uma "
+"ramificação do Whisker Menu do Xfce. Mantém a forma familiar de lançar "
+"aplicações a partir do painel, com um aspeto moderno mais simples e uma "
+"barra de pesquisa com mais funcionalidades."

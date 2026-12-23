@@ -8,9 +8,8 @@
 # gk <genghiskhan@gmx.ca>, 2013
 # gk <genghiskhan@gmx.ca>, 2013-2016
 # gk <genghiskhan@gmx.ca>, 2013
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -36,7 +35,7 @@ msgstr "כל היישומים"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "כל היישומים"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -76,11 +75,11 @@ msgstr "מועדפים"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "העברה למעלה"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "העברה למטה"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -137,11 +136,11 @@ msgstr "גדול מאוד"
 msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
-msgstr ""
+msgstr "כדי להציג שוב את היישום יש למחוק ידנית את הקובץ ״%s״ או לפתוח אותו ולהסיר את השורה ״%s״."
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "הסתרת יישום"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
@@ -166,12 +165,12 @@ msgstr "הוסף לתוך לוח"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "הוספה להפעלה אוטומטית"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "הסרה מהפעלה אוטומטית"
 
 
 #: panel-plugin/launcher/page.cpp:847
@@ -195,7 +194,7 @@ msgstr "לא ניתן לערוך את המפעיל."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (חסר)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -203,17 +202,17 @@ msgstr "לא ניתן להוסיף קישור לשולחן העבודה."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "הפריט הנבחר"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "לא ניתן היה לפתוח את המיקום"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "לא ניתן לפתוח את ״%s״: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -254,6 +253,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"קובץ החדשות לא נמצא.\n"
+"כדי להפוך אותו לזמין, יש להריץ ״meson install״."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -296,23 +297,23 @@ msgstr "פעולת חיפוש"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "לא נמצאו יישומים"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "נדרשת החבילה bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: נדרשת החבילה bc"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -325,21 +326,21 @@ msgstr "_סגור"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "כללי"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "הפעלה"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "סרגל חיפוש"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "תצוגת תוצאות"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -353,7 +354,7 @@ msgstr "מיקומים"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "תוספות"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -376,7 +377,7 @@ msgstr "להסיר את פעולה \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "עריכת פעולת חיפוש"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -393,7 +394,7 @@ msgstr "פ_קודה:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "ביטוי _רגולרי"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -403,7 +404,7 @@ msgstr "לא יכול לפתוח כתובת url הבאה: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "התאמה אישית שלא נשמרה"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -422,25 +423,25 @@ msgstr "מודרני"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "מסך מלא"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "מינימלי"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "שינוי האטימות דורש שמנהל קומפוזיציה יהיה פעיל. בלעדיו התפריט תמיד אטום."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
-msgstr ""
+msgstr "מצב מסך מלא ב־Wayland דורש את gtk-layer-shell. התפריט ייפתח בחלון רגיל."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -457,22 +458,22 @@ msgstr "הגדרה מוגדרת מראש(_P):"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "הצגת תיאור ההגדרה שנבחרה"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_איפוס ההגדרה המוגדרת מראש"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_איפוס"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "כל ההתאמות האישיות יבוטלו וערכי ההגדרה המוגדרת מראש ישוחזרו."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -495,13 +496,13 @@ msgstr "שמירה(_S)"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "_שם:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "כבר קיימת הגדרה בשם זה או שהשם ריק."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -525,13 +526,13 @@ msgstr "לא ניתן לשנות את שם ההגדרה המוגדרת מראש"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "הגדרה זו תימחק לצמיתות."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "למחוק את ההגדרה ״%s״?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -598,7 +599,7 @@ msgstr "איפוס לברירות מחדל(_d)"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "כל ההגדרות יאופסו לברירת המחדל ותוחל ההגדרה ״מודרני״."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -606,24 +607,24 @@ msgstr "איפוס כל ההגדרות לברירות המחדל?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "תוסף ללוח"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "הצגת _כותרת הכפתור בלוח"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "כו_תרת:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "הצגת _סמל הכפתור בלוח"
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
@@ -633,12 +634,12 @@ msgstr "סמל(_o):"
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "שימוש ב_שורה אחת בלוח"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "הגדרות כלליות של התפריט"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -651,7 +652,7 @@ msgstr "עגון"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "ממורכז"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -665,12 +666,12 @@ msgstr "מרווח לוח(_P):"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "_רוחב התפריט:"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "_גובה התפריט:"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -682,36 +683,36 @@ msgstr "רדיוס פינה(_C):"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_אטימות התפריט:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
 msgid "Stay _visible when focus is lost"
-msgstr ""
+msgstr "הישארות _גלויה לאחר איבוד המיקוד"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(לא מותקן)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "מחשבון"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_מנוע חישוב:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_גודל גופן התוצאה:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "אוטומטי"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "מספר _ספרות מרבי אחרי הנקודה:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
@@ -723,7 +724,7 @@ msgstr "הפעלת מיקומים(_P)"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "הצגת _סמלים"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -735,11 +736,11 @@ msgstr "הפעלת קטע ההיסטוריה(_H)"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "הפעלת מקטע _מועדפים"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_סנכרון מועדפים:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -756,7 +757,7 @@ msgstr "מקסימום פריטי מיקומים(_i):"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "התנהגות"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -764,19 +765,19 @@ msgstr "זכירת המצב האחרון שנבחר(_R)"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "תצוגה"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
-msgstr ""
+msgstr "הצגה כ_סמלים"
 
 #: panel-plugin/ui/properties/results-view.cpp:81
 msgid "Show as lis_t"
-msgstr ""
+msgstr "הצגה כ_רשימה"
 
 #: panel-plugin/ui/properties/results-view.cpp:94
 msgid "Show as t_ree"
-msgstr ""
+msgstr "הצגה כ_עץ"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
 msgid "Layout"
@@ -805,7 +806,7 @@ msgstr "גבוה"
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
 msgid "Application icon si_ze:"
-msgstr ""
+msgstr "_גודל סמל היישום:"
 
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
@@ -824,15 +825,15 @@ msgstr "הצג _תיאורי יישום"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "רשת שקופה"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "שורה ראשית"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_מיקום סרגל החיפוש:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -845,7 +846,7 @@ msgstr "למטה"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "הצגת _פרופיל:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -853,15 +854,15 @@ msgstr "צורת אווטאר(_s):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "תמונה עגולה"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "תמונה מרובעת"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_התאמה מקורבת:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -877,19 +878,23 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"מוצא יישומים גם אם הוקלדה מילה בשגיאה.\n"
+"לדוגמה, ״firfox״ עדיין מוצא את Firefox.\n"
+"מספר שגיאות מרבי 0 פירושו בחירה אוטומטית (1 לחיפושים קצרים ו־2 לארוכים "
+"יותר)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_מתן עדיפות למועדפים:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_רמת העדיפות:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_משקל שימוש אחרון (%):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -901,16 +906,19 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"נותן עדיפות ליישומים שהופעלו לעיתים קרובות או שסומנו כמועדפים.\n"
+"משקל השימוש האחרון קובע את האיזון בין הזמן שחלף מאז ההפעלה האחרונה\n"
+"לתדירות ההפעלה של היישום."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "יישום"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "כינויים (מופרדים בפסיקים)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -923,12 +931,12 @@ msgstr "הסרה(_R)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "בחירת יישום"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "כינויים"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -948,17 +956,17 @@ msgstr "הסרת פעולה נבחרת"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "עריכת הפעולה שנבחרה…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "פעולות חיפוש"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_הפעלת סרגל הצד"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -975,7 +983,7 @@ msgstr "גודל איקון _קטגוריה:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "מיקום"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -991,7 +999,7 @@ msgstr "ימין"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "אופקי"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -999,41 +1007,41 @@ msgstr "העבר בין קטגוריות על ידי _מיקום עליהן"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "_מיון קטגוריות"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "קטגוריית ברירת מחדל"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "בשימוש לאחרונה"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "מספר _פריטים מרבי:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "הכללת _מועדפים ב״בשימוש לאחרונה״"
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "פקדי הפעלה"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "הצגת פקדי _הפעלה:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
-msgstr ""
+msgstr "הצגת חלון _אישור"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "פקודות הפעלה"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1046,11 +1054,11 @@ msgstr "עמודי Man"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "חיפוש באינטרנט"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "חיפוש קבצים"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
@@ -1066,7 +1074,7 @@ msgstr "פתח URI"
 
 #: panel-plugin/settings.cpp:152
 msgid "_Settings Manager"
-msgstr ""
+msgstr "מנהל ה_הגדרות"
 
 #: panel-plugin/settings.cpp:154
 msgid "Failed to open settings manager."
@@ -1082,11 +1090,11 @@ msgstr "נכשל לנעול מסך."
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "החלפת _משתמש"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "לא ניתן להחליף משתמש."
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1111,7 +1119,7 @@ msgstr "ה_פעל מחדש"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "לא ניתן להפעיל מחדש."
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
@@ -1128,7 +1136,7 @@ msgstr "_כבה"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "לא ניתן לכבות."
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
@@ -1141,11 +1149,11 @@ msgstr "מכבה מחשב בעוד %d שניות."
 
 #: panel-plugin/settings.cpp:188
 msgid "Suspe_nd"
-msgstr ""
+msgstr "ה_שהיה"
 
 #: panel-plugin/settings.cpp:190
 msgid "Failed to suspend."
-msgstr ""
+msgstr "לא ניתן להשהות את המחשב."
 
 #: panel-plugin/settings.cpp:191
 msgid "Do you want to suspend to RAM?"
@@ -1162,7 +1170,7 @@ msgstr "ה_רדם"
 
 #: panel-plugin/settings.cpp:197
 msgid "Failed to hibernate."
-msgstr ""
+msgstr "לא ניתן להעביר את המחשב למצב תרדמה."
 
 #: panel-plugin/settings.cpp:198
 msgid "Do you want to suspend to disk?"
@@ -1175,7 +1183,7 @@ msgstr "מרדים מחשב בעוד %d שניות."
 
 #: panel-plugin/settings.cpp:202
 msgid "Log Ou_t..."
-msgstr ""
+msgstr "י_ציאה..."
 
 #: panel-plugin/settings.cpp:207
 msgid "_Edit Applications"
@@ -1199,16 +1207,17 @@ msgstr "נכשל לערוך פרופיל."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "מותאם אישית"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Hebrew engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "המחשבון של GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1216,11 +1225,11 @@ msgstr "אפליקציות"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "מועדפים"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "בשימוש לאחרונה"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1236,16 +1245,16 @@ msgstr "תפריט קופץ באזור העכבר הנוכחי"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "פתיחת התפריט במרכז המסך"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "הדפסת מזהי מופעי התפריט הזמינים"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "בחירת התפריט לפתיחה לפי מזהה מופע"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
@@ -1255,43 +1264,44 @@ msgstr "הדפס את מידע הגרסה וצא"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "פריסה מסורתית דחוסה עם סרגל צד מימין ויישומים ברשימה."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
-msgstr ""
+msgstr "פריסה מודרנית עם פינות מעוגלות, קטגוריות משמאל והחלפת קטגוריה בעת מעבר הסמן."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "המשגר ממלא את כל המסך עם רשת ממורכזת וקטגוריות משמאל."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "משגר דחוס ונקי, ללא סרגל צד, פרופיל וכפתורי הפעלה."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
-msgstr ""
+msgstr "הגדרה זו משתמשת בהגדרות פריסה מגרסה קודמת של MeowMenu, ולכן לא ניתן לייבא אותה."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "הצג תפריט כדי לגשת בקלות אל יישומים מותקנים"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Hebrew Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "תפריט מודרני להפעלת יישומים מהלוח של Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1300,3 +1310,6 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu הוא תוסף ללוח של שולחן העבודה Xfce להפעלת יישומים. זהו מיזם עצמאי "
+"שהתחיל כפיצול של Whisker Menu של Xfce. הוא שומר על אופן ההפעלה המוכר מהלוח "
+"ומוסיף מראה מודרני נקי יותר וסרגל חיפוש רב־יכולת."

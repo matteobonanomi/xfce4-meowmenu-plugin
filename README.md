@@ -82,9 +82,9 @@ Xfconf and can be changed through the graphical preferences. See the
 - [Security policy](.github/SECURITY.md)
 - [Translation review](docs/translations.md)
 
-MeowMenu includes 56 gettext catalogs. Technical validity, translation
-coverage, fallback behavior, and fluent review are reported separately. Italian
-and British English are currently pending maintainer fluent review; review by
+MeowMenu includes 56 gettext catalogs. Technical validity, accepted translation
+coverage, the English fallback, and fluent review are reported separately.
+Italian and British English are pending maintainer fluent review; review by
 fluent speakers is welcome for every language.
 
 ## License and credits
@@ -94,3 +94,4 @@ any later version. Original Whisker Menu was created by Graeme Gott; its
 [source remains available from Xfce](https://gitlab.xfce.org/panel-plugins/xfce4-whiskermenu-plugin).
 
 MeowMenu was developed with AI assistance; every change is maintainer-reviewed.
+[Read the full policy](docs/ai-policy.md).

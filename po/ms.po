@@ -4,9 +4,8 @@
 #
 # Translators:
 # abuyop <abuyop@gmail.com>, 2013-2015,2017-2020
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -31,7 +30,7 @@ msgstr "Semua Aplikasi"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "SEMUA APLIKASI"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -55,6 +54,7 @@ msgstr "_Batal"
 
 #: panel-plugin/ui/command-edit.cpp:79 panel-plugin/settings-dialog.cpp:211
 #: panel-plugin/settings-dialog.cpp:384
+# Source-equivalent: OK is a familiar Malay dialog confirmation label and retains the O mnemonic.
 msgid "_OK"
 msgstr "_OK"
 
@@ -71,11 +71,11 @@ msgstr "Kegemaran"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "Alih ke atas"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "Alih ke bawah"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -163,12 +163,12 @@ msgstr "Tambah ke Panel"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "Tambah pada mula automatik"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "Buang daripada mula automatik"
 
 
 #: panel-plugin/launcher/page.cpp:847
@@ -192,7 +192,7 @@ msgstr "Tidak boleh sunting pelancar."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (tiada)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -200,17 +200,17 @@ msgstr "Tidak dapat menambah pautan desktop."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "item yang dipilih"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "lokasi tidak dapat dibuka"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Tidak dapat membuka “%s”: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -251,6 +251,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Fail berita tidak ditemui.\n"
+"Jalankan “meson install” supaya fail tersedia."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -293,23 +295,23 @@ msgstr "Gelintar Tindakan"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "Tiada aplikasi ditemui"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "Pakej bc diperlukan"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: pakej bc diperlukan"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -322,21 +324,21 @@ msgstr "_Tutup"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Umum"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Sesi"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Bar Carian"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Paparan Hasil"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -350,7 +352,7 @@ msgstr "Lokasi"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Tambahan"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -373,7 +375,7 @@ msgstr "Buang tindakan \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Sunting tindakan carian"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -390,7 +392,7 @@ msgstr "P_erintah:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "Ungkapan _nalar"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -400,7 +402,7 @@ msgstr "Tidak dapat buka url berikut: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Penyesuaian belum disimpan"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -419,25 +421,27 @@ msgstr "Moden"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Skrin Penuh"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minimum"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "Kelegapan hanya boleh dilaraskan jika kompositor sedang berjalan. Tanpanya, menu sentiasa legap."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
 msgstr ""
+"Mod skrin penuh pada Wayland memerlukan gtk-layer-shell. Menu sebaliknya "
+"dibuka dalam tetingkap biasa."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -454,22 +458,22 @@ msgstr "_Pratetapan:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Tunjukkan keterangan pratetapan yang dipilih"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Tetapkan semula pratetapan"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Tetapkan semula"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Semua penyesuaian akan dibuang dan nilai pratetapan dipulihkan."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -492,13 +496,13 @@ msgstr "_Simpan"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "Na_ma:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Pratetapan dengan nama itu sudah wujud atau nama masih kosong."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -522,13 +526,13 @@ msgstr "Tidak dapat menamakan semula pratetapan"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Pratetapan ini akan dipadam secara kekal."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Padam pratetapan “%s”?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -553,6 +557,7 @@ msgid "Could not export preset."
 msgstr "Tidak dapat mengeksport pratetapan."
 
 #: panel-plugin/ui/properties/general.cpp:378
+# Source-equivalent: Import is the Malay verb for adding a preset from a file, with an ellipsis for the file chooser.
 msgid "_Import…"
 msgstr "_Import…"
 
@@ -562,6 +567,7 @@ msgstr "Import pratetapan"
 
 #: panel-plugin/ui/properties/general.cpp:388
 #: panel-plugin/ui/properties/general.cpp:437
+# Source-equivalent: Import is the Malay verb on the file chooser’s confirmation button. The I mnemonic is retained.
 msgid "_Import"
 msgstr "_Import"
 
@@ -595,7 +601,7 @@ msgstr "Set semula ke _lalai"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Semua tetapan akan dikembalikan kepada lalai dan pratetapan Moden akan digunakan."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -603,40 +609,40 @@ msgstr "Set semula semua tetapan ke lalai?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Pemalam panel"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "Tunjukkan _tajuk butang panel"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "T_ajuk:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "Tunjukkan _ikon butang panel"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "Ik_on:"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Guna satu _baris panel"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Tetapan umum menu"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -649,7 +655,7 @@ msgstr "Ditambat"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Di tengah"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -663,12 +669,12 @@ msgstr "_Jurang panel:"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "_Lebar menu:"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "_Tinggi menu:"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -680,7 +686,7 @@ msgstr "_Jejari sudut:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_Kelegapan menu:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -689,31 +695,31 @@ msgstr "Kekal _tampak sekiranya kehilangan fokus"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(tidak dipasang)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Kalkulator"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Enjin:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_Saiz fon hasil:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Automatik"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Bilangan _perpuluhan maksimum:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Mod Lokasi"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -721,7 +727,7 @@ msgstr "Dayakan _lokasi"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "Tunjukkan _ikon"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -734,11 +740,11 @@ msgstr "Dayakan bahagian _Sejarah"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "Dayakan bahagian _Kegemaran"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Segerakkan kegemaran:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -755,7 +761,7 @@ msgstr "Maksimum _item lokasi:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Tingkah laku"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -763,7 +769,7 @@ msgstr "_Ingat mod terakhir yang dipilih"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Paparan"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -823,15 +829,15 @@ msgstr "Tunjuk _keterangan aplikasi"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Grid lutsinar"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Baris utama"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Kedudukan bar carian:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -844,7 +850,7 @@ msgstr "Bawah"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "Tunjukkan _profil:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -852,15 +858,15 @@ msgstr "_Bentuk avatar:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "Gambar bulat"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "Gambar segi empat sama"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Padanan kabur:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -876,19 +882,23 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Menemui aplikasi walaupun anda tersalah taip perkataan.\n"
+"Contoh: “firfox” masih menemui Firefox.\n"
+"Maks. ralat 0 bermakna pilihan automatik (1 untuk carian pendek, 2 untuk "
+"carian lebih panjang)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Utamakan kegemaran:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Tahap keutamaan:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Wajaran penggunaan terkini (%):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -900,16 +910,21 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Mengutamakan aplikasi yang kerap digunakan atau ditandakan sebagai "
+"kegemaran.\n"
+"Wajaran penggunaan terkini mengawal imbangan antara bila aplikasi kali "
+"terakhir dilancarkan\n"
+"dan kekerapan aplikasi itu dilancarkan."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Aplikasi"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Alias (dipisahkan dengan koma)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -922,12 +937,12 @@ msgstr "_Buang"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Pilih aplikasi"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Alias"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -947,17 +962,17 @@ msgstr "Buang tindakan terpilih"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Sunting tindakan yang dipilih…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Tindakan carian"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Dayakan bar sisi"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -974,7 +989,7 @@ msgstr "Saiz ikon kateg_ori:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Kedudukan"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -990,7 +1005,7 @@ msgstr "Kanan"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Mendatar"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -998,34 +1013,34 @@ msgstr "Tukar kategori mengikut pe_ngapungan"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "_Isih kategori"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Kategori lalai"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Diguna Baru-baru Ini"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "Bilangan _item maksimum:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "Masukkan _kegemaran dalam “Diguna Baru-baru Ini”"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Kawalan sesi"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "Tunjukkan kawalan _sesi:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1033,7 +1048,7 @@ msgstr "Tunjuk dialog pen_gesahan"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Perintah sesi"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1046,13 +1061,14 @@ msgstr "Halaman Man"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "Cari di web"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "Cari fail"
 
 #: panel-plugin/settings.cpp:93
+# Source-equivalent: The Malay search action uses Wikipedia as the encyclopedia’s name.
 msgid "Wikipedia"
 msgstr "Wikipedia"
 
@@ -1199,16 +1215,17 @@ msgstr "Gagal menyunting profil."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Tersuai"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Malay engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "Kalkulator GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1216,11 +1233,11 @@ msgstr "Apl"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "KEGEMARAN"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "DIGUNA BARU-BARU INI"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1236,16 +1253,16 @@ msgstr "Menu popup pada kedudukan tetikus sekarang"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "Buka menu di tengah skrin"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "Cetak ID tika menu yang tersedia"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "Pilih menu yang hendak dibuka melalui ID tika"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
@@ -1255,43 +1272,48 @@ msgstr "Papar maklumat versi dan keluar"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Susun atur padat tradisional dengan bar sisi di kanan dan aplikasi dalam senarai."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Susun atur moden dengan bucu bulat, kategori di kiri dan pertukaran "
+"kategori apabila penuding melaluinya."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Pelancar memenuhi seluruh skrin dengan grid di tengah dan kategori di kiri."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Pelancar padat dan ringkas tanpa bar sisi, profil atau butang sesi."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Pratetapan ini menggunakan tetapan susun atur daripada versi MeowMenu yang "
+"lebih lama dan tidak boleh diimport."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Tunjuk menu untuk capai aplikasi terpasang dengan mudah"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Malay Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Menu pelancar aplikasi moden untuk panel Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1300,3 +1322,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu ialah pemalam pelancar aplikasi untuk panel desktop Xfce. Ia "
+"projek bebas yang bermula sebagai cabang Whisker Menu Xfce. Ia mengekalkan "
+"cara pelancaran yang biasa dari panel dengan rupa moden yang lebih kemas "
+"dan bar carian yang lebih berupaya."

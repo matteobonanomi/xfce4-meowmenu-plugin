@@ -82,6 +82,29 @@ WORKFLOW_FORBIDDEN = (
     )),
 )
 TEST_SOURCE_REFERENCE_RE = re.compile(r"\btest_[A-Za-z0-9_-]+\.cpp\b")
+LOCALIZATION_ASSISTANCE_RE = re.compile(
+    r"\b(?:AI|LLM|machine(?:[- ](?:assisted|translated|generated))?|"
+    r"automated|automatically)\b[^.!?\n]{0,100}\b(?:translat\w*|"
+    r"locali[sz]\w*|languages?)\b|"
+    r"\b(?:translat\w*|locali[sz]\w*|languages?)\b"
+    r"[^.!?\n]{0,100}\b(?:AI|LLM|machine(?:[- ](?:assisted|translated|"
+    r"generated))?|automated|automatically)\b",
+    re.IGNORECASE,
+)
+AUTOMATED_FLUENCY_RE = re.compile(
+    r"\b(?:automated|automatically|AI|LLM|machine[- ]generated)\b"
+    r"[^.!?\n]{0,100}\b(?:fluent(?:ly)?|fluency|linguistic(?:ally)? "
+    r"approved|language quality)\b|"
+    r"\b(?:fluent(?:ly)?|fluency|linguistic(?:ally)? approved|"
+    r"language quality)\b[^.!?\n]{0,100}\b(?:automated|automatically|"
+    r"AI|LLM|machine[- ]generated)\b",
+    re.IGNORECASE,
+)
+NEGATED_CLAIM_RE = re.compile(
+    r"\b(?:not|never|no|cannot|can't|doesn't|don't|do not|does not|"
+    r"isn't|aren't|are not)\b",
+    re.IGNORECASE,
+)
 
 
 def fallback_repository_files(root: Path):
@@ -255,6 +278,47 @@ def normalized_fingerprint(line):
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
+def po_message_body(content):
+    """Return active PO entries after the translator-owned catalog header."""
+    lines = content.splitlines(keepends=True)
+    header_seen = False
+    for index, line in enumerate(lines):
+        if line.strip() == 'msgid ""':
+            header_seen = True
+        elif header_seen and line.startswith('msgid "'):
+            return "".join(lines[index:]), index
+    return content, 0
+
+
+def localization_claim_violations(relative, content):
+    """Reject public claims about assisted locale text or automated fluency."""
+    if relative == "docs/ai-policy.md":
+        return []
+    line_offset = 0
+    if relative.startswith("po/") and relative.endswith(".po"):
+        content, line_offset = po_message_body(content)
+    errors = []
+    for label, expression in (
+        ("localization assistance provenance", LOCALIZATION_ASSISTANCE_RE),
+        ("automated fluent-quality claim", AUTOMATED_FLUENCY_RE),
+    ):
+        for match in expression.finditer(content):
+            if label == "automated fluent-quality claim":
+                sentence_start = max(
+                    content.rfind(mark, 0, match.start()) for mark in ".!?"
+                ) + 1
+                sentence_endings = [
+                    ending for mark in ".!?"
+                    if (ending := content.find(mark, match.end())) >= 0
+                ]
+                sentence_end = min(sentence_endings, default=len(content))
+                if NEGATED_CLAIM_RE.search(content[sentence_start:sentence_end]):
+                    continue
+            line = line_offset + content.count("\n", 0, match.start()) + 1
+            errors.append(f"{relative}:{line}: {label}: {match.group(0)}")
+    return errors
+
+
 def workflow_residue(root: Path):
     """Load bounded containment references allowed by normalized content."""
     residue = {}
@@ -340,6 +404,9 @@ def violations(root: Path):
         if relative in SELF_EXCLUDES:
             continue
         content = path.read_text(encoding="utf-8", errors="replace")
+        scanned_content = content
+        if relative.startswith("po/") and relative.endswith(".po"):
+            scanned_content, _line_offset = po_message_body(content)
         for label, expression in forbidden:
             for match in expression.finditer(content):
                 line = content.count("\n", 0, match.start()) + 1
@@ -347,12 +414,11 @@ def violations(root: Path):
         for match in method_terms.finditer(content):
             line = content.count("\n", 0, match.start()) + 1
             errors.append(f"{relative}:{line}: internal methodology: {match.group(0)}")
-        if assistance_terms.search(content):
-            allowed = relative == "README.md" or (
-                relative.startswith("po/") and relative.endswith(".po")
-            )
-            if not allowed:
-                errors.append(f"{relative}: assistance disclosure is not allowed here")
+        if (
+                relative not in {"README.md", "docs/ai-policy.md"}
+                and assistance_terms.search(scanned_content)):
+            errors.append(f"{relative}: assistance disclosure is not allowed here")
+        errors.extend(localization_claim_violations(relative, content))
 
     errors.extend(workflow_reference_violations(root))
     errors.extend(current_state_violations(root))

@@ -2,10 +2,12 @@
 """Generate the public translation status from the current POT intersection."""
 
 import argparse
+import ast
 import os
 import re
 import subprocess
 from pathlib import Path
+from typing import NamedTuple
 
 
 EXPECTED_LOCALES = (
@@ -44,13 +46,166 @@ coverage, and fluent review are separate properties. English is the safe
 fallback when a translated value is absent or has not been accepted.
 
 To improve a language, edit `po/<locale>.po`, run
-`msgfmt --check --check-format -o /dev/null po/<locale>.po`, and
+`msgfmt --check --check-format -o /dev/null po/<locale>.po`, then
 [open a pull request](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/pulls).
 """
 
 
 class CatalogError(RuntimeError):
     """Raised when a catalog cannot be checked or reconciled."""
+
+
+FIELD = re.compile(r'(msgctxt|msgid_plural|msgid|msgstr(?:\[(\d+)\])?)\s+(".*")')
+PLURAL_COUNT = re.compile(r"(?:^|;)\s*nplurals\s*=\s*([1-9]\d*)\s*;")
+SOURCE_EQUIVALENT = re.compile(r"^#\s+Source-equivalent:\s*(.*)$")
+
+
+class PoEntry(NamedTuple):
+    values: dict
+    flags: frozenset
+    source_equivalent_reasons: tuple
+
+    @property
+    def source_equivalent_reason(self):
+        if len(self.source_equivalent_reasons) == 1:
+            return self.source_equivalent_reasons[0]
+        return ""
+
+
+class PoCatalog(NamedTuple):
+    entries: dict
+    nplurals: int
+
+
+def po_blocks(path):
+    """Yield entry lines with their own comments, even without blank separators."""
+    lines = []
+    complete = False
+    obsolete = False
+    for raw in Path(path).read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        starts_identity = line.startswith(("msgctxt ", "msgid "))
+        starts_comment = line.startswith("#") and not line.startswith("#~")
+        if (not line or (complete and (starts_identity or line.startswith("#")))
+                or (obsolete and (starts_identity or starts_comment))):
+            if lines:
+                yield lines
+            lines = []
+            complete = False
+            obsolete = False
+        if line:
+            lines.append(line)
+            complete |= line.startswith(("msgstr ", "msgstr["))
+            obsolete |= line.startswith("#~")
+    if lines:
+        yield lines
+
+
+def read_catalog(path):
+    """Read active gettext entries keyed by context, singular and plural.
+
+    The gettext header is metadata and never becomes a message identity.
+    """
+    entries = {}
+    nplurals = 0
+    for lines in po_blocks(path):
+        fields = {}
+        values = {}
+        flags = set()
+        reasons = []
+        fragments = None
+        for line in lines:
+            match = FIELD.fullmatch(line)
+            try:
+                if match:
+                    name, index, quoted = match.groups()
+                    fragments = [ast.literal_eval(quoted)]
+                    if name.startswith("msgstr"):
+                        values[int(index) if index is not None else None] = fragments
+                    else:
+                        fields[name] = fragments
+                elif fragments is not None and line.startswith('"'):
+                    fragments.append(ast.literal_eval(line))
+            except (SyntaxError, ValueError) as error:
+                raise CatalogError(f"{path}: invalid PO string {line!r}") from error
+            if line.startswith("#,"):
+                flags.update(flag.strip() for flag in line[2:].split(","))
+            marker = SOURCE_EQUIVALENT.fullmatch(line)
+            if marker:
+                reasons.append(marker[1].strip())
+        if "msgid" not in fields:
+            continue
+        context, msgid, plural = (
+            "".join(fields[name]) if name in fields else None
+            for name in ("msgctxt", "msgid", "msgid_plural")
+        )
+        values = {index: "".join(value) for index, value in values.items()}
+        if msgid == "" and context is None:
+            header = next(
+                (line.partition(":")[2] for line in values.get(None, "").splitlines()
+                 if line.startswith("Plural-Forms:")),
+                "",
+            )
+            count = PLURAL_COUNT.search(header)
+            nplurals = int(count[1]) if count else 0
+            continue
+        identity = (context, msgid, plural)
+        if identity in entries:
+            raise CatalogError(f"{path}: duplicate identity {identity!r}")
+        entries[identity] = PoEntry(values, frozenset(flags), tuple(reasons))
+    return PoCatalog(entries, nplurals)
+
+
+def checked_catalog(path):
+    """Check gettext syntax and format, including indices on empty plurals."""
+    _run(["msgfmt", "--check", "--check-format", "-o", os.devnull, str(path)])
+    catalog = read_catalog(path)
+    if not any(identity[2] is not None for identity in catalog.entries):
+        return catalog
+    if not catalog.nplurals:
+        raise CatalogError(f"{path}: plural identities require a valid nplurals header")
+    required = set(range(catalog.nplurals))
+    for identity, entry in catalog.entries.items():
+        if identity[2] is not None and entry.values.keys() != required:
+            raise CatalogError(f"{path}: incorrect plural indices for {identity!r}")
+    return catalog
+
+
+def catalog_states(identities, catalog, *, pre_marker=False):
+    """Classify each source identity by completeness and translator intent.
+
+    The pre-marker count retains unmarked copies only to measure the baseline
+    from which existing source-equivalent decisions are migrated.
+    """
+    states = {}
+    for identity in identities:
+        _, msgid, plural = identity
+        entry = catalog.entries.get(identity)
+        if entry is None:
+            states[identity] = "absent"
+            continue
+        if "fuzzy" in entry.flags:
+            states[identity] = "review-needed"
+            continue
+        if plural is None:
+            values = [entry.values.get(None)]
+        else:
+            values = [entry.values.get(index) for index in range(catalog.nplurals)]
+        if not values or not all(values):
+            states[identity] = "untranslated"
+        elif all(value in (msgid, plural) for value in values):
+            if entry.source_equivalent_reason:
+                states[identity] = "accepted-source-equivalent"
+            else:
+                states[identity] = "accepted-equal-unmarked" if pre_marker else "review-needed"
+        else:
+            states[identity] = "accepted-localized"
+    return states
+
+
+def coverage_percent(accepted, total):
+    """Round accepted coverage to the nearest whole percent, halves upward."""
+    return (200 * accepted + total) // (2 * total) if total else 0
 
 
 def _run(command, input_text=None):
@@ -132,23 +287,28 @@ def inventory(root):
         raise CatalogError("; ".join(errors))
     po_dir = root / "po"
     pot = po_dir / "xfce4-meowmenu-plugin.pot"
-    pot_stats = _msgfmt_statistics(pot)
-    pot_total = sum(pot_stats.values())
+    _run(["msgfmt", "--check", "--check-format", "-o", os.devnull, str(pot)])
+    identities = tuple(read_catalog(pot).entries)
+    pot_total = len(identities)
     records = []
     for locale in EXPECTED_LOCALES:
-        stats = catalog_statistics(po_dir / f"{locale}.po", pot)
-        counted = sum(stats.values())
-        absent = pot_total - counted
-        if absent < 0:
-            raise CatalogError(f"{locale}: catalog counts exceed POT total")
+        catalog = checked_catalog(po_dir / f"{locale}.po")
+        states = catalog_states(identities, catalog)
+        accepted = sum(state in {"accepted-localized", "accepted-source-equivalent"}
+                       for state in states.values())
+        review_needed = sum(state == "review-needed" for state in states.values())
+        untranslated = sum(state == "untranslated" for state in states.values())
+        absent = sum(state == "absent" for state in states.values())
+        if accepted + review_needed + untranslated + absent != pot_total:
+            raise CatalogError(f"{locale}: catalog states do not match POT inventory")
         records.append({
             "locale": locale,
             "technical": "Pass",
-            "translated": stats["translated"],
-            "review_needed": stats["review_needed"],
-            "untranslated": stats["untranslated"],
+            "accepted": accepted,
+            "review_needed": review_needed,
+            "untranslated": untranslated,
             "absent": absent,
-            "coverage": round(100 * stats["translated"] / pot_total) if pot_total else 0,
+            "coverage": coverage_percent(accepted, pot_total),
             "fluent_review": FLUENT_REVIEW.get(locale, "Not reviewed"),
             "inventory_total": pot_total,
         })
@@ -163,18 +323,23 @@ def generated_section(records):
     rows = [
         BEGIN_MARKER,
         "",
-        f"The current generated inventory contains {total} message identities.",
-        "Coverage is the only percentage shown: translated messages divided by "
-        "that complete inventory. Review-needed, untranslated, and absent "
-        "messages remain separate counts; retired catalog material earns no "
-        "credit.",
+        f"The current inventory of {total} message identities is the denominator.",
+        "Accepted counts complete, non-fuzzy localized wording and source "
+        "wording kept with exactly one locale-specific `Source-equivalent:` "
+        "comment. Equal source wording without that decision stays "
+        "review-needed. Fuzzy values are review-needed; empty or partial values "
+        "and absent identities earn no credit. Retired catalog entries are "
+        "excluded. Coverage is accepted divided by the current inventory, "
+        "rounded to the nearest whole percent with exact halves upward. Empty "
+        "or missing values display the source English fallback. Technical "
+        "validity and accepted coverage do not establish fluent review.",
         "",
-        "| Locale | Technical | Translated | Review needed | Untranslated | Absent | Coverage | Fluent review |",
+        "| Locale | Technical | Accepted | Review needed | Untranslated | Absent | Coverage | Fluent review |",
         "|---|---|---:|---:|---:|---:|---:|---|",
     ]
     rows.extend(
         f"| `{record['locale']}` | {record['technical']} | "
-        f"{record['translated']} | {record['review_needed']} | "
+        f"{record['accepted']} | {record['review_needed']} | "
         f"{record['untranslated']} | {record['absent']} | "
         f"{record['coverage']}% | {record['fluent_review']} |"
         for record in records

@@ -56,6 +56,7 @@ msgstr "_Annulla"
 
 #: panel-plugin/ui/command-edit.cpp:79 panel-plugin/settings-dialog.cpp:211
 #: panel-plugin/settings-dialog.cpp:384
+# Source-equivalent: OK is a common and natural confirmation label in Italian user interfaces.
 msgid "_OK"
 msgstr "_OK"
 
@@ -92,7 +93,7 @@ msgstr "Cronologia"
 
 #: panel-plugin/places/home-section.cpp:61
 msgid "Home"
-msgstr "Home"
+msgstr "Cartella personale"
 
 #: panel-plugin/ui/icon-size.cpp:68 panel-plugin/ui/properties/extras.cpp:91
 #: panel-plugin/calculator/calculator-engine.cpp:24
@@ -313,7 +314,7 @@ msgstr "bc: è richiesto il pacchetto bc"
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr "Meow Menu"
+msgstr "MeowMenu"
 
 #: panel-plugin/settings-dialog.cpp:72
 msgid "_Help"
@@ -446,12 +447,12 @@ msgstr ""
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
-msgstr "Preset"
+msgstr "Preimpostazione"
 
 #. --- Selector row (row 0): combo in C1; "?" help control in C2. ---
 #: panel-plugin/ui/properties/general.cpp:128
 msgid "_Preset:"
-msgstr "_Preset:"
+msgstr "_Preimpostazione:"
 
 #. "?" help control: reveals the active preset's description on hover/focus,
 #. replacing the former always-visible inline description paragraph. Its
@@ -790,6 +791,7 @@ msgid "Show as t_ree"
 msgstr "Mostra come _albero"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
+# Source-equivalent: Layout is an established Italian interface term for a screen arrangement.
 msgid "Layout"
 msgstr "Layout"
 
@@ -1056,7 +1058,7 @@ msgstr "Applicazioni"
 
 #: panel-plugin/settings.cpp:84
 msgid "Man Pages"
-msgstr "Man Pages"
+msgstr "Pagine man"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
@@ -1067,6 +1069,7 @@ msgid "Search for Files"
 msgstr "Ricerca file"
 
 #: panel-plugin/settings.cpp:93
+# Source-equivalent: Wikipedia is the encyclopedia’s official name in Italian.
 msgid "Wikipedia"
 msgstr "Wikipedia"
 
@@ -1216,6 +1219,7 @@ msgid "Custom"
 msgstr "Personalizzato"
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: Qalculate is the calculator engine’s official name in Italian.
 msgid "Qalculate"
 msgstr "Qalculate"
 
@@ -1305,6 +1309,7 @@ msgid "Show a menu to easily access installed applications"
 msgstr "Mostra un menu per accedere facilmente alle applicazioni installate"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: MeowMenu is the product name used in Italian.
 msgid "MeowMenu"
 msgstr "MeowMenu"
 

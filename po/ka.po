@@ -7,9 +7,8 @@
 # ზურაბი დავითაშვილი <zurabi@tuta.io>, 2018-2019
 # ზურაბი დავითაშვილი <zurabi@tuta.io>, 2019-2020
 # ზურაბი დავითაშვილი <zurabi@tuta.io>, 2021
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -34,7 +33,7 @@ msgstr "ყველა პროგრამა"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "ᲧᲕᲔᲚᲐ ᲞᲠᲝᲒᲠᲐᲛᲐ"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -74,11 +73,11 @@ msgstr "რჩეულები"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "აწევა"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "ჩამოწევა"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -193,7 +192,7 @@ msgstr "გამშვების რედაქტირება შეუ�
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (ვერ მოიძებნა)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -201,17 +200,17 @@ msgstr "სამუშაო მაგიდის ბმულის დამ
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "არჩეული ელემენტი"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "მდებარეობის გახსნა ვერ მოხერხდა"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "„%s“ ვერ გაიხსნა: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -252,6 +251,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"სიახლეების ფაილი ვერ მოიძებნა.\n"
+"ხელმისაწვდომობისთვის გაუშვით „meson install“."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -300,16 +301,16 @@ msgstr "აპლიკაციები აღმოჩენილი არ�
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "საჭიროა bc პაკეტი"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: საჭიროა bc პაკეტი"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -322,21 +323,21 @@ msgstr "დახურვა"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "ზოგადი"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "სესია"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "ძიების ზოლი"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "შედეგების ხედი"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -350,7 +351,7 @@ msgstr "ადგილები"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "დამატებითი"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -373,7 +374,7 @@ msgstr "მოცილდეს მოქმედება \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "ძიების მოქმედების ჩასწორება"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -390,7 +391,7 @@ msgstr "ბრძანება:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "რეგულარული გამოსახულება(_R)"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -400,7 +401,7 @@ msgstr "შემდეგი ვებ-მისამართის გახ
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "შეუნახავი მორგებები"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -419,14 +420,14 @@ msgstr "თანამედროვე"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "სრული ეკრანი"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "მინიმალური"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
@@ -454,17 +455,17 @@ msgstr "წინასწარი პარამეტრი(_P):"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "არჩეული წინასწარი პარამეტრის აღწერის ჩვენება"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "წინასწარი პარამეტრის ჩამოყრა(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "ჩამოყრა(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
@@ -492,13 +493,13 @@ msgstr "შენახვა(_S)"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "სახელი(_N):"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "ამ სახელით წინასწარი პარამეტრი უკვე არსებობს, ან სახელი ცარიელია."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -522,13 +523,13 @@ msgstr "წინასწარი პარამეტრის სახე�
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "ეს წინასწარი პარამეტრი სამუდამოდ წაიშლება."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "წაიშალოს წინასწარი პარამეტრი „%s“?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -596,6 +597,8 @@ msgstr "ნაგულისხმევზე გადაყენება(_
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
 msgstr ""
+"ყველა პარამეტრი ნაგულისხმევ მნიშვნელობას დაუბრუნდება და გამოყენებული იქნება"
+" წინასწარი პარამეტრი „თანამედროვე“."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -603,40 +606,40 @@ msgstr "ყველა პარამეტრის ნაგულისხ�
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "პანელის დამატება"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "პანელის ღილაკის სათაურის ჩვენება(_T)"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "სათაური(_L):"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "პანელის ღილაკის ხატულის ჩვენება(_I)"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "ხატულა(_O):"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "პანელის ერთი მწკრივის გამოყენება(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "მენიუს ზოგადი პარამეტრები"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -649,7 +652,7 @@ msgstr "მიერთებული"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "ცენტრში"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -680,7 +683,7 @@ msgstr "კუთხის რადიუსი(_C):"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "მენიუს გაუმჭვირვალობა(_O):"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -689,31 +692,31 @@ msgstr "ფოკუსის დაკარგვის შემდეგ, �
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(დაყენებული არაა)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "კალკულატორი"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "ძრავა(_E):"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "შედეგის შრიფტის ზომა(_S):"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "ავტომატური"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "ათწილადი ციფრების მაქსიმალური რაოდენობა(_D):"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "ადგილების რეჟიმი"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -721,7 +724,7 @@ msgstr "ადგილების ჩართვა(_P)"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "ხატულების ჩვენება(_I)"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -734,11 +737,11 @@ msgstr "ისტორიის სექციის ჩართვა(_H)"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "რჩეულების განყოფილების ჩართვა(_F)"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "რჩეულების სინქრონიზაცია(_S):"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -755,7 +758,7 @@ msgstr "ადგილების მაქსიმალური ელე�
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "ქცევა"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -763,7 +766,7 @@ msgstr "ბოლოს არჩეული რეჟიმის დამა
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "ხედი"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -823,15 +826,15 @@ msgstr "პროგრამების აღწერის ჩვენე�
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "გამჭვირვალე ბადე"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "ძირითადი მწკრივი"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "ძიების ზოლის მდებარეობა(_S):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -844,7 +847,7 @@ msgstr "ქვევით"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "პროფილის ჩვენება(_P):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -860,7 +863,7 @@ msgstr "ოთხკუთხედი სურათი"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "ბუნდოვანი დამთხვევა(_F):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -879,21 +882,21 @@ msgstr ""
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "რჩეულების პრიორიტეტი(_B):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "პრიორიტეტის დონე(_L):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "ბოლო გამოყენების წონა (%)(_W):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
-msgstr ""
+msgstr "პრიორიტეტი გამოყენების მიხედვით"
 
 #: panel-plugin/ui/properties/search-bar.cpp:247
 msgid ""
@@ -905,12 +908,12 @@ msgstr ""
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "პროგრამა"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "სხვა სახელები (მძიმით გამოყოფილი)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -923,12 +926,12 @@ msgstr "წაშლა(_R)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "პროგრამის არჩევა"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "სხვა სახელები"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -948,17 +951,17 @@ msgstr "არჩეული მოქმედების მოცილე�
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "არჩეული მოქმედების ჩასწორება…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "ძიების მოქმედებები"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "გვერდითი პანელის ჩართვა(_E)"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -975,7 +978,7 @@ msgstr "კატეგორიის ხატულას ზომა:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "მდებარეობა"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -991,7 +994,7 @@ msgstr "მარჯვნივ"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "ჰორიზონტალური"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1003,31 +1006,31 @@ msgstr "კა_ტეგორიების დალაგება"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "ნაგულისხმევი კატეგორია"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "ახლახანს გამოყენებული"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "ელემენტების მაქსიმალური რაოდენობა(_I):"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "რჩეულების დამატება „ახლახანს გამოყენებულში“(_F)"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "სესიის მართვა"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "სესიის მართვის ღილაკების ჩვენება(_S):"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1035,7 +1038,7 @@ msgstr "დადასტურების დიალოგის ჩვე�
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "სესიის ბრძანებები"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1201,16 +1204,17 @@ msgstr "პროფილის რედაქტირება ვერ მ
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "მორგებული"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Georgian engine selector retains Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME-ის კალკულატორი"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1218,11 +1222,11 @@ msgstr "აპლიკაციები"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "ᲠᲩᲔᲣᲚᲔᲑᲘ"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "ᲐᲮᲚᲐᲮᲐᲜᲡ ᲒᲐᲛᲝᲧᲔᲜᲔᲑᲣᲚᲘ"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1256,7 +1260,7 @@ msgstr "ვერსიის ინფორმაციის გამოტ�
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "ტრადიციული კომპაქტური განლაგება გვერდითი პანელით მარჯვნივ და პროგრამების სიით."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
@@ -1268,31 +1272,34 @@ msgstr ""
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "გამშვები მთელ ეკრანს ავსებს. ბადე ცენტრშია, კატეგორიები კი მარცხნივ."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "კომპაქტური გამშვები გვერდითი პანელის, პროფილისა და სესიის ღილაკების გარეშე."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"ეს წინასწარი პარამეტრი იყენებს MeowMenu-ის ძველი ვერსიის განლაგების "
+"პარამეტრებს და მისი შემოტანა შეუძლებელია."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "დაყენებული პროგრამების ადვილად მისაწვდომად, მენიუს გამოჩენა"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Georgian Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "თანამედროვე პროგრამების გამშვები მენიუ Xfce-ის პანელისთვის"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""

@@ -34,11 +34,11 @@ confirmed defects.
 - **Automated versus live coverage:** builds and unit tests do not prove panel
   placement, compositor behavior, or end-to-end desktop use. The
   [support page](support) keeps automated and live evidence separate.
-- **Translations:** catalog syntax, current-inventory coverage, untranslated
-  entries, and absent entries are measured separately. Empty or unavailable
-  translations use the source English fallback. Italian and British English
-  are currently pending maintainer fluent review; no language is treated as
-  linguistically approved by automated checks. See the
+- **Translations:** catalog syntax validity, accepted coverage, review-needed,
+  untranslated, and absent entries are reported separately. Empty or missing
+  values display the source English fallback. Italian and British English are
+  pending maintainer fluent review; automated checks do not assign fluent
+  review. See the
   [translation status](translations).
 - **Calculator:** inline results depend on an available `bc`, `qalc`, or
   `gcalccmd` engine. When no selected engine is available, normal launcher

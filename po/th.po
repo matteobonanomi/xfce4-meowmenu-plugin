@@ -5,9 +5,8 @@
 # Translators:
 # Warut Bunprasert <warut.b@disroot.org>, 2025
 # Warut Bunprasert <warut.b@disroot.org>, 2021
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -32,7 +31,7 @@ msgstr "โปรแกรมทั้งหมด"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "แอปพลิเคชันทั้งหมด"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -72,11 +71,11 @@ msgstr "รายการโปรด"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "เลื่อนขึ้น"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "เลื่อนลง"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -189,7 +188,7 @@ msgstr "ไม่สามารถแก้ไขปุ่มเรียกไ
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (หาย)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -197,17 +196,17 @@ msgstr "ไม่สามารถเพิ่มลิงก์บนเดส
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "รายการที่เลือก"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "ไม่สามารถเปิดสถานที่ได้"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "ไม่สามารถเปิด \"%s\": %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -248,6 +247,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"ไม่พบไฟล์ข่าว\n"
+"เรียกใช้ 'meson install' เพื่อให้พร้อมใช้งาน"
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -296,16 +297,16 @@ msgstr "ไม่พบแอปพลิเคชันใด ๆ"
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "จำเป็นต้องมีแพ็คเกจ bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: จำเป็นต้องมีแพ็คเกจ bc"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -318,21 +319,21 @@ msgstr "_ปิด"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "ทั่วไป"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "การประชุม"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "แถบค้นหา"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "ดูผลลัพธ์"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -346,7 +347,7 @@ msgstr "สถานที่"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "บริการพิเศษ"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -369,7 +370,7 @@ msgstr "ลบการกระทำ \"%s\" หรือไม่"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "แก้ไขการดำเนินการค้นหา"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -386,7 +387,7 @@ msgstr "_คำสั่ง:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_เป็นการแสดงออกปกติ"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -396,7 +397,7 @@ msgstr "ไม่สามารถเปิดตามที่อยู่ ur
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "กำหนดเองที่ไม่ได้บันทึก"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -415,25 +416,25 @@ msgstr "ทันสมัย"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "เต็มจอ"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "น้อยที่สุด"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "การปรับความทึบแสงต้องใช้ตัวจัดการการประกอบหน้าต่างที่กำลังทำงาน มิฉะนั้นเมนูจะทึบแสงเสมอ"
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
-msgstr ""
+msgstr "โหมดเต็มหน้าจอต้องใช้ gtk-layer-shell บน Wayland เมนูจะเปิดเป็นหน้าต่างปกติแทน"
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -450,22 +451,22 @@ msgstr "ค่าที่ตั้งไว้ล่วงหน้า(_P):"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "แสดงคำอธิบายของค่าที่ตั้งไว้ที่เลือก"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_รีเซ็ตค่าที่ตั้งล่วงหน้า"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_รีเซ็ต"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "การปรับแต่งทั้งหมดจะถูกยกเลิกและค่าที่ตั้งไว้ล่วงหน้าจะกลับคืนมา"
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -488,13 +489,13 @@ msgstr "บันทึก(_S)"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "_ชื่อ:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "มีการตั้งค่าล่วงหน้าที่มีชื่อนั้นอยู่แล้วหรือชื่อว่างเปล่า"
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -518,13 +519,13 @@ msgstr "ไม่สามารถเปลี่ยนชื่อค่าท
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "ค่าที่กำหนดล่วงหน้านี้จะถูกลบออกอย่างถาวร"
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "ลบพรีเซ็ต \"%s\" หรือไม่"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -591,7 +592,7 @@ msgstr "รีเซ็ตเป็นค่าเริ่มต้น(_d)"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "การตั้งค่าทั้งหมดจะถูกรีเซ็ตเป็นค่าเริ่มต้น และค่าที่ตั้งไว้ล่วงหน้าสมัยใหม่จะถูกนำไปใช้"
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -599,40 +600,40 @@ msgstr "รีเซ็ตการตั้งค่าทั้งหมดเ
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "ปลั๊กอินแผง"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "_แสดงชื่อปุ่มแผง"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "_ชื่อ:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "_แสดงไอคอนปุ่มแผง"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "_ไอคอน:"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "_ใช้แถวแผงเดียว"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "การตั้งค่าเมนูทั่วไป"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -645,7 +646,7 @@ msgstr "เทียบท่า"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "อยู่ตรงกลาง"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -676,7 +677,7 @@ msgstr "รัศมีมุม(_C):"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_ความทึบของเมนู:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -685,31 +686,31 @@ msgstr "คงแสดงอยู่แม้ไม่ได้โฟกัส
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(ไม่ได้ติดตั้ง)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "เครื่องคิดเลข"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_เครื่องยนต์:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_ขนาดตัวอักษรผลลัพธ์:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "อัตโนมัติ"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "_ตำแหน่งทศนิยมสูงสุด:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "โหมดสถานที่"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -717,7 +718,7 @@ msgstr "เปิดใช้สถานที่(_P)"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "_แสดงไอคอน"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -730,11 +731,11 @@ msgstr "เปิดใช้ส่วนประวัติ(_H)"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "_เปิดใช้งานส่วนรายการโปรด"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_การซิงค์ที่ชื่นชอบ:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -751,7 +752,7 @@ msgstr "จำนวนสถานที่สูงสุด(_i):"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "พฤติกรรม"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -759,7 +760,7 @@ msgstr "จดจำโหมดที่เลือกล่าสุด(_R)"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "ดู"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -819,15 +820,15 @@ msgstr "แสดง_คำอธิบายโปรแกรม"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "ตารางโปร่งใส"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "แถวหลัก"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_ตำแหน่งแถบค้นหา:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -840,7 +841,7 @@ msgstr "ล่าง"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "_แสดงโปรไฟล์:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -856,7 +857,7 @@ msgstr "รูปเหลี่ยม"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_การจับคู่แบบคลุมเครือ:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -872,24 +873,27 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"ค้นหาแอปแม้ในขณะที่คุณพิมพ์คำผิด ตัวอย่าง\n"
+": \"firfox\" ยังคงค้นหา Firefox ข้อผิดพลาดสูงสุด\n"
+"0 = อัตโนมัติ (1 สำหรับการสืบค้นแบบสั้น และ 2 สำหรับการสืบค้นที่ยาวกว่า)"
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_เพิ่มรายการโปรด:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_ระดับบูสต์:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_น้ำหนักความใหม่ (%):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
-msgstr ""
+msgstr "บูสต์การใช้งาน"
 
 #: panel-plugin/ui/properties/search-bar.cpp:247
 msgid ""
@@ -897,16 +901,19 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"โปรโมตแอปที่คุณใช้บ่อยหรือทำเครื่องหมายเป็นรายการโปรด น้ำหนักความใหม่ของ\n"
+"ควบคุมความสมดุลระหว่างความถี่ล่าสุดกับ\n"
+"ความถี่ที่คุณเปิดแอป"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "แอปพลิเคชัน"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "นามแฝง (คั่นด้วยเครื่องหมายจุลภาค)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -919,12 +926,12 @@ msgstr "นำออก(_R)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "เลือกแอปพลิเคชัน"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "นามแฝง"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -944,17 +951,17 @@ msgstr "ลบการกระทำที่เลือก"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "แก้ไขการกระทำที่เลือก..."
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "การดำเนินการค้นหา"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_เปิดใช้งานแถบด้านข้าง"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -971,7 +978,7 @@ msgstr "_ขนาดไอคอนหมวดหมู่:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "ตำแหน่ง"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -987,7 +994,7 @@ msgstr "ขวา"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "แนวนอน"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -999,31 +1006,31 @@ msgstr "เรียงเป็น_หมวดหมู่"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "หมวดหมู่เริ่มต้น"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "ใช้ล่าสุด"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "_รายการสูงสุด:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "_รวมรายการโปรดไว้ใน \"ล่าสุด\""
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "การควบคุมเซสชัน"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "_แสดงการควบคุมเซสชัน:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1031,7 +1038,7 @@ msgstr "แสดงข้อความ_ยืนยัน"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "คำสั่งเซสชัน"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1197,16 +1204,17 @@ msgstr "แก้ไขโปรไฟล์ไม่สำเร็จ"
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "กำหนดเอง"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: Qalculate is the official name of this calculator engine.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "เครื่องคิดเลข GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1214,11 +1222,11 @@ msgstr "แอป"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "รายการโปรด"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "ใช้ล่าสุด"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1252,43 +1260,44 @@ msgstr "แสดงข้อมูลเวอร์ชันและออก
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "รูปแบบกะทัดรัดแบบดั้งเดิมพร้อมแถบด้านข้างทางด้านขวาและแอปพลิเคชันอยู่ในรายการ"
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
-msgstr ""
+msgstr "เค้าโครงร่วมสมัยที่มีมุมโค้งมน หมวดหมู่ทางด้านซ้าย และเปิดใช้งานการเลื่อนเมาส์เพื่อสลับ"
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Launcher เติมทั้งหน้าจอด้วยตารางตรงกลางและหมวดหมู่ทางด้านซ้าย"
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Launcher ขนาดกะทัดรัด ไร้สิ่งกวนใจ โดยไม่มีแถบด้านข้าง โปรไฟล์ หรือปุ่มเซสชั่น"
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
-msgstr ""
+msgstr "ค่าที่ตั้งล่วงหน้านี้ใช้การตั้งค่าเค้าโครงจาก MeowMenu เวอร์ชันเก่าและไม่สามารถนำเข้าได้"
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "แสดงเมนูสำหรับการติดตั้งโปรแกรมแบบที่เข้าถึงง่าย"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: MeowMenu is the product name used in this locale.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "ปลั๊กอินตัวเรียกใช้เมนูสมัยใหม่สำหรับแผง Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1297,3 +1306,8 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu เป็นตัวเรียกใช้งานปลั๊กอินแผงสำหรับเดสก์ท็อป Xfce "
+"เป็นโปรเจ็กต์แบบสแตนด์อโลนที่มีต้นกำเนิดมาจากทางแยกของ Whisker Menu ของ "
+"Xfce และยังคงความรู้สึกของตัวเรียกใช้งานแผงควบคุมที่คุ้นเคย "
+"ขณะเดียวกันก็นำเสนอรูปลักษณ์ทันสมัยที่สะอาดตายิ่งขึ้น "
+"และแถบค้นหาที่มีความสามารถมากขึ้น"

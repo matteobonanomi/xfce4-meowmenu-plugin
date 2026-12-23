@@ -10,9 +10,8 @@
 # 2e8617a52e8bb85f9bdeda080db8fc56_1039314 <cae8ab6f2ebecac47bc6ff425a421db4_123376>, 2013
 # 2e8617a52e8bb85f9bdeda080db8fc56_1039314 <cae8ab6f2ebecac47bc6ff425a421db4_123376>, 2013
 # Саша Петровић <salepetronije@gmail.com>, 2013
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -34,11 +33,11 @@ msgstr ""
 #: panel-plugin/launcher/category.cpp:52
 #: panel-plugin/ui/properties/sidebar.cpp:243
 msgid "All Applications"
-msgstr ""
+msgstr "Sve aplikacije"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "SVI PROGRAMI"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -82,7 +81,7 @@ msgstr ""
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "Move Dovn"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -140,15 +139,17 @@ msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
 msgstr ""
+"Da biste ga otkrili, morate ručno da uklonite datoteku „%s“ ili otvorite "
+"datoteku i uklonite red „%s“."
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "Sakrij aplikaciju"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
 msgid "Are you sure you want to hide \"%s\"?"
-msgstr ""
+msgstr "Da li ste sigurni da želite da sakrijete „%s“?"
 
 #: panel-plugin/launcher/page.cpp:784 panel-plugin/places/places-page.cpp:889
 msgid "Add to Favorites"
@@ -168,12 +169,12 @@ msgstr "Dodaj na policu"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "Dodaj u Autostart"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "Uklonite iz automatskog pokretanja"
 
 
 #: panel-plugin/launcher/page.cpp:847
@@ -197,7 +198,7 @@ msgstr "Nisam uspjeo da izmjenim pokretac"
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (nedostaje)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -205,17 +206,17 @@ msgstr "Ne može da se doda veza na radnu površinu."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "izabranu stavku"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "lokacija nije mogla da se otvori"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Nije moguće otvoriti „%s“: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -256,6 +257,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Datoteka vesti nije pronađena.\n"
+"Pokrenite 'meson install' da biste je učinili dostupnim."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -298,23 +301,23 @@ msgstr "Radnje pretrage"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "Nije pronađena nijedna aplikacija"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "bc paket potreban"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: potreban je bc paket"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -327,7 +330,7 @@ msgstr "_Zatvori"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "general"
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
@@ -335,12 +338,12 @@ msgstr ""
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Traka za pretragu"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Prikaz rezultata"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -354,7 +357,7 @@ msgstr "Mesta"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Ektras"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -377,7 +380,7 @@ msgstr "Da li da uklonim radnju „%s“?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Izmenite radnju pretrage"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -394,7 +397,7 @@ msgstr "Naredba"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Je regularni izraz"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -404,7 +407,7 @@ msgstr "Nisam uspjeo da otvorim sljedeci url: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Nesačuvan običaj"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -430,18 +433,22 @@ msgstr ""
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minimalno"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
 msgstr ""
+"Za podešavanje neprozirnosti mora biti pokrenut kompozitni upravljač "
+"prozora; bez njega je meni uvek neproziran."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
 msgstr ""
+"Režim celog ekrana zahteva gtk-layer-shell na Vailand-u. Umesto toga, meni "
+"će se otvoriti kao običan prozor."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -458,16 +465,16 @@ msgstr "_Postavljeno:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Prikaži opis izabranog unapred podešenog"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Resetujte unapred podešeno"
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Resetuj"
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
@@ -496,13 +503,13 @@ msgstr "_Sačuvaj"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "_ime:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Podešavanje sa tim imenom već postoji ili je ime prazno."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -526,13 +533,13 @@ msgstr "Ne može da se preimenuje unapred postavljeno"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Ovo unapred podešeno biće trajno uklonjeno."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Izbrisati unapred podešeno „%s“?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -600,7 +607,7 @@ msgstr "Povrati na _podrazumevano"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Sva podešavanja će biti vraćena na podrazumevane vrednosti i primeniće se moderno unapred podešeno."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -614,18 +621,18 @@ msgstr ""
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "_Prikaži naslov dugmeta panela"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "_Naslov:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "_Prikaži ikonu dugmeta na panelu"
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
@@ -635,12 +642,12 @@ msgstr "_Ikona:"
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "_Koristite jedan red panela"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Opšta podešavanja menija"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -653,7 +660,7 @@ msgstr "Usidren"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Centrirano"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -667,12 +674,12 @@ msgstr "_Razmak ploče:"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "_Širina menija:"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "_Visina menija:"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -684,28 +691,28 @@ msgstr "_Radijus ugla:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_Prozirnost menija:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
 msgid "Stay _visible when focus is lost"
-msgstr ""
+msgstr "_Ostanite vidljivi kada se fokus izgubi"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(nije instalirano)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Kalkulator"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Motor:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_Veličina fonta rezultata:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
@@ -713,7 +720,7 @@ msgstr ""
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "_Maksimalni broj decimalnih mesta:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
@@ -725,7 +732,7 @@ msgstr "Omogući _mesta"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "_Prikaži ikone"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -737,11 +744,11 @@ msgstr "Omogući odeljak _Istorija"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "_Omogućite odeljak Favoriti"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Omiljena sinhronizacija:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -758,7 +765,7 @@ msgstr "Maksimalan broj _stavki mesta:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Ponašanje"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -766,19 +773,19 @@ msgstr "_Zapamti poslednji izabrani režim"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Viev"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
-msgstr ""
+msgstr "_Prikaži kao ikone"
 
 #: panel-plugin/ui/properties/results-view.cpp:81
 msgid "Show as lis_t"
-msgstr ""
+msgstr "_Prikaži kao listu"
 
 #: panel-plugin/ui/properties/results-view.cpp:94
 msgid "Show as t_ree"
-msgstr ""
+msgstr "_Prikaži kao drvo"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
 msgid "Layout"
@@ -807,7 +814,7 @@ msgstr "Visoko"
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
 msgid "Application icon si_ze:"
-msgstr ""
+msgstr "_Veličina ikone aplikacije:"
 
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
@@ -826,15 +833,15 @@ msgstr "Prikazuj _opise programa"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Transparentna mreža"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Primarni red"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Pozicija trake za pretragu:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -847,7 +854,7 @@ msgstr "Dole"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "_Prikaži profil:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -859,11 +866,11 @@ msgstr ""
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "Skuare Picture"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Neizrazito podudaranje:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -879,19 +886,22 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Pronalazi aplikacije čak i kada pogrešno unesete reč.\n"
+"Primer: „firfox“ i dalje pronalazi Firefox.\n"
+"Maksimalne greške 0 = automatski (1 za kratke upite, 2 za duže)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Boost favoriti:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Nivo pojačanja:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Nedavna težina (%):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -903,16 +913,20 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Promoviše aplikacije koje često koristite ili koje ste označili kao "
+"omiljene.\n"
+"Težina nedavnosti kontroliše ravnotežu između koliko ste nedavno i\n"
+" često pokretali aplikaciju."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Aplikacija"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Aliasi (razdvojeni zarezima)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -925,7 +939,7 @@ msgstr "_Ukloni"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Izaberite aplikaciju"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
@@ -950,17 +964,17 @@ msgstr "Ukloni označenu radnju"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Izmeni izabranu radnju…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Akcije pretrage"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Omogući bočnu traku"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -977,7 +991,7 @@ msgstr "Veličina ikonica _vrsta:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Položaj"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -993,7 +1007,7 @@ msgstr "Desno"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Horizontalno"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1001,41 +1015,41 @@ msgstr "Menjaj vrste _nadnošenjem miša"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "_Sortiraj kategorije"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Podrazumevana kategorija"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Nedavno korišćen"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "_Maksimalan broj stavki:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "_Uključi omiljene u „Nedavno“"
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Kontrole sesije"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "_Prikaži kontrole sesije:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
-msgstr ""
+msgstr "_Prikaži dijalog za potvrdu"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Komande sesije"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1048,11 +1062,11 @@ msgstr "Uputne stranice"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "Pretražite veb"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "Potražite datoteke"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
@@ -1068,7 +1082,7 @@ msgstr "Otvori adresu"
 
 #: panel-plugin/settings.cpp:152
 msgid "_Settings Manager"
-msgstr ""
+msgstr "_Menadžer podešavanja"
 
 #: panel-plugin/settings.cpp:154
 msgid "Failed to open settings manager."
@@ -1084,11 +1098,11 @@ msgstr "Nisam uspeo da zaključam ekran."
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "_Promeni korisnika"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "Promena korisnika nije uspela."
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1100,63 +1114,63 @@ msgstr "Nisam uspeo da se odjavim."
 
 #: panel-plugin/settings.cpp:170
 msgid "Are you sure you want to log out?"
-msgstr ""
+msgstr "Da li ste sigurni da želite da se odjavite?"
 
 #: panel-plugin/settings.cpp:171
 #, c-format
 msgid "Logging out in %d seconds."
-msgstr ""
+msgstr "Odjava za %d sekundi."
 
 #: panel-plugin/settings.cpp:174
 msgid "_Restart"
-msgstr ""
+msgstr "_Ponovo pokreni"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "Ponovo pokretanje nije uspelo."
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
-msgstr ""
+msgstr "Da li ste sigurni da želite da ponovo pokrenete?"
 
 #: panel-plugin/settings.cpp:178
 #, c-format
 msgid "Restarting computer in %d seconds."
-msgstr ""
+msgstr "Ponovo pokretanje računara za %d sekundi."
 
 #: panel-plugin/settings.cpp:181
 msgid "Shut _Down"
-msgstr ""
+msgstr "_Shut Dovn"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "Isključivanje nije uspelo."
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
-msgstr ""
+msgstr "Da li ste sigurni da želite da se isključite?"
 
 #: panel-plugin/settings.cpp:185
 #, c-format
 msgid "Turning off computer in %d seconds."
-msgstr ""
+msgstr "Isključivanje računara za %d sekundi."
 
 #: panel-plugin/settings.cpp:188
 msgid "Suspe_nd"
-msgstr ""
+msgstr "_Suspend"
 
 #: panel-plugin/settings.cpp:190
 msgid "Failed to suspend."
-msgstr ""
+msgstr "Obustavljanje nije uspelo."
 
 #: panel-plugin/settings.cpp:191
 msgid "Do you want to suspend to RAM?"
-msgstr ""
+msgstr "Da li želite da suspendujete RAM?"
 
 #: panel-plugin/settings.cpp:192
 #, c-format
 msgid "Suspending computer in %d seconds."
-msgstr ""
+msgstr "Suspendovanje računara za %d sekundi."
 
 #: panel-plugin/settings.cpp:195
 msgid "_Hibernate"
@@ -1164,20 +1178,20 @@ msgstr ""
 
 #: panel-plugin/settings.cpp:197
 msgid "Failed to hibernate."
-msgstr ""
+msgstr "Hibernacija nije uspela."
 
 #: panel-plugin/settings.cpp:198
 msgid "Do you want to suspend to disk?"
-msgstr ""
+msgstr "Da li želite da suspendujete na disku?"
 
 #: panel-plugin/settings.cpp:199
 #, c-format
 msgid "Hibernating computer in %d seconds."
-msgstr ""
+msgstr "Hibernacija računara za %d sekundi."
 
 #: panel-plugin/settings.cpp:202
 msgid "Log Ou_t..."
-msgstr ""
+msgstr "_Odjavi se..."
 
 #: panel-plugin/settings.cpp:207
 msgid "_Edit Applications"
@@ -1205,12 +1219,13 @@ msgstr ""
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: Qalculate is the official name of this calculator engine.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME kalkulator"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1218,11 +1233,11 @@ msgstr "Aplikacije"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "FAVORITI"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "NEDAVNO KORIŠĆENO"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1234,65 +1249,68 @@ msgstr "Pretraži aplikacije…"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:110
 msgid "Popup menu at current mouse position"
-msgstr ""
+msgstr "Iskačući meni na trenutnoj poziciji miša"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "Iskačući meni u centru ekrana"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "Odštampajte dostupne ID-ove instanci menija"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "Odaberite koji meni će se pojaviti prema ID-u instance"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
-msgstr ""
+msgstr "Odštampajte informacije o verziji i izađite"
 
 #: panel-plugin/presets/preset-builtins.cpp:64
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Tradicionalni kompaktni izgled sa bočnom trakom na desnoj strani i aplikacijama na listi."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
-msgstr ""
+msgstr "Savremeni izgled sa zaobljenim uglovima, kategorijama na levoj strani i omogućenim prelazak mišem."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Pokretač ispunjava ceo ekran centriranom mrežom i kategorijama sa leve strane."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Kompaktan pokretač bez ometanja, bez bočne trake, profila ili dugmadi za sesiju."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Ova unapred podešena podešavanja koristi postavke izgleda iz starije "
+"MeowMenu verzije i ne može se uvesti."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Prikazuj izbornik za brzi pristup ugrađenim programima"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: MeowMenu is the product name used in this locale.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Moderan dodatak za pokretanje menija za panel Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1301,3 +1319,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu je pokretač panela dodataka za radnu površinu Xfce. To je "
+"samostalni projekat koji je nastao kao viljuška od Xfce Whisker Menu i "
+"zadržava poznati osećaj pokretača panela dok donosi čistiji moderan izgled "
+"i sposobniju traku za pretragu."

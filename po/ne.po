@@ -5,9 +5,8 @@
 # Translators:
 # starryprabin <mr.prabin@gmail.com>, 2013-2020
 # Prabin Gautam <PRABINGAUTAM@gmail.com>, 2013-2014
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -32,7 +31,7 @@ msgstr "सबै अनुप्रयोगहरू"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "सबै अनुप्रयोगहरू"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -72,11 +71,11 @@ msgstr "मन पर्ने"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "माथि सार्नुहोस्"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "तल सार्नुहोस्"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -164,12 +163,12 @@ msgstr "पट्टीमा थप्नुहोस् "
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "स्वचालित सुरुआतमा थप्नुहोस्"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "स्वचालित सुरुआतबाट हटाउनुहोस्"
 
 
 #: panel-plugin/launcher/page.cpp:847
@@ -193,7 +192,7 @@ msgstr "प्रक्षेपकलाई सम्पादन गर्न 
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (फेला परेन)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -201,17 +200,17 @@ msgstr "डेस्कटप लिङ्क थप्न सकिएन।"
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "चयन गरिएको वस्तु"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "स्थान खोल्न सकिएन"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "«%s» खोल्न सकिएन: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -252,6 +251,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"समाचार फाइल फेला परेन।\n"
+"यसलाई उपलब्ध गराउन «meson install» चलाउनुहोस्।"
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -294,23 +295,23 @@ msgstr "कार्य खोज्नुहोस्"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "कुनै अनुप्रयोग फेला परेन"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "bc प्याकेज आवश्यक छ"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: bc प्याकेज आवश्यक छ"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -323,20 +324,20 @@ msgstr "बन्द"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "सामान्य"
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "सत्र"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "खोज पट्टी"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "नतिजा दृश्य"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -350,7 +351,7 @@ msgstr "स्थानहरू"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "अतिरिक्त"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -373,7 +374,7 @@ msgstr "के \"%s\" कार्य हटाउनु हुन्छ?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "खोज कार्य सम्पादन गर्नुहोस्"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -390,7 +391,7 @@ msgstr "आदेश:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "नियमित अभिव्यक्ति(_R)"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -400,7 +401,7 @@ msgstr "निम्न युआरएललाई खोल्न बिफल
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "बचत नगरिएका अनुकूलन"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -419,25 +420,25 @@ msgstr "आधुनिक"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "पूर्ण स्क्रिन"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "न्यूनतम"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "अपारदर्शिता मिलाउन कम्पोजिटर चलिरहेको हुनुपर्छ। त्यो नभए मेनु सधैँ अपारदर्शी हुन्छ।"
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
-msgstr ""
+msgstr "Wayland मा पूर्ण स्क्रिन प्रयोग गर्न gtk-layer-shell आवश्यक छ। मेनु सामान्य सञ्झ्यालमा खुल्नेछ।"
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -454,22 +455,22 @@ msgstr "पूर्वनिर्धारण(_P):"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "चयन गरिएको पूर्वनिर्धारणको विवरण देखाउनुहोस्"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "पूर्वनिर्धारण रिसेट गर्नुहोस्(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "रिसेट गर्नुहोस्(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "सबै अनुकूलन हटाइनेछन् र पूर्वनिर्धारणका मानहरू पुनर्स्थापित हुनेछन्।"
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -492,13 +493,13 @@ msgstr "सङ्ग्रह गर्नुस्(_S)"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "नाम(_N):"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "यो नामको पूर्वनिर्धारण पहिले नै छ वा नाम खाली छ।"
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -522,13 +523,13 @@ msgstr "पूर्वनिर्धारणको नाम परिवर�
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "यो पूर्वनिर्धारण स्थायी रूपमा मेटिनेछ।"
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "पूर्वनिर्धारण «%s» मेट्नुहुन्छ?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -595,7 +596,7 @@ msgstr "पूर्वनिर्धारितमा रिसेट गर�
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "सबै सेटिङ पूर्वनिर्धारित मानमा फर्काइनेछन् र «आधुनिक» पूर्वनिर्धारण लागू हुनेछ।"
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -603,40 +604,40 @@ msgstr "सबै सेटिङहरू पूर्वनिर्धार�
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "प्यानल प्लगइन"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "प्यानल बटनको शीर्षक देखाउनुहोस्(_T)"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "शीर्षक(_L):"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "प्यानल बटनको प्रतिमा देखाउनुहोस्(_I)"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "प्रतिमा(_O):"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "प्यानलको एउटा मात्र पङ्क्ति प्रयोग गर्नुहोस्(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "सामान्य मेनु सेटिङ"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -649,7 +650,7 @@ msgstr "डक गरिएको"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "केन्द्रित"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -663,12 +664,12 @@ msgstr "प्यानल खाली ठाउँ(_P):"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "मेनुको चौडाइ(_W):"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "मेनुको उचाइ(_H):"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -680,7 +681,7 @@ msgstr "कुना त्रिज्या(_C):"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "मेनुको अपारदर्शिता(_O):"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -689,31 +690,31 @@ msgstr " ध्यान हराउँदा दृश्यात्मक �
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(स्थापना गरिएको छैन)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "क्याल्कुलेटर"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "गणना इन्जिन(_E):"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "नतिजाको फन्ट आकार(_S):"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "स्वचालित"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "अधिकतम दशमलव स्थान(_D):"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "स्थानहरू मोड"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -721,7 +722,7 @@ msgstr "स्थानहरू सक्षम गर्नुस्(_P)"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "प्रतिमा देखाउनुहोस्(_I)"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -734,11 +735,11 @@ msgstr "इतिहास खण्ड सक्षम गर्नुस्(_H
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "मन पर्ने खण्ड सक्षम पार्नुहोस्(_F)"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "मन पर्ने वस्तुहरू समक्रमण गर्नुहोस्(_S):"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -755,7 +756,7 @@ msgstr "अधिकतम स्थान वस्तुहरू(_i):"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "व्यवहार"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -763,7 +764,7 @@ msgstr "अन्तिम चयन गरिएको मोड सम्झ�
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "दृश्य"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -823,15 +824,15 @@ msgstr "अनुप्रयोगका विवरण देखाउनु�
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "पारदर्शी ग्रिड"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "मुख्य पङ्क्ति"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "खोज पट्टीको स्थान(_S):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -844,7 +845,7 @@ msgstr "तल"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "प्रोफाइल देखाउनुहोस्(_P):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -852,15 +853,15 @@ msgstr "अवतार आकार(_s):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "गोलाकार तस्बिर"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "वर्गाकार तस्बिर"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "अस्पष्ट मिलान(_F):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -876,19 +877,22 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"शब्द टाइप गर्दा गल्ती भए पनि अनुप्रयोग फेला पार्छ।\n"
+"उदाहरण: «firfox» लेख्दा पनि Firefox भेटिन्छ।\n"
+"अधिकतम त्रुटि 0 भनेको स्वचालित हो (छोटो खोजका लागि 1, लामा खोजका लागि 2)।"
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "मन पर्ने अनुप्रयोगलाई प्राथमिकता दिनुहोस्(_B):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "प्राथमिकताको स्तर(_L):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "पछिल्लो प्रयोगको भार (%)(_W):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -900,16 +904,20 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"बारम्बार चलाइएका वा मन पर्ने भनी चिन्ह लगाइएका अनुप्रयोगलाई प्राथमिकता "
+"दिन्छ।\n"
+"पछिल्लो प्रयोगको भारले अनुप्रयोग अन्तिमपटक कहिले चलाइएको थियो\n"
+"र कति पटक चलाइएको थियो भन्नेबीच सन्तुलन मिलाउँछ।"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "अनुप्रयोग"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "उपनामहरू (अल्पविरामले छुट्याइएका)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -922,12 +930,12 @@ msgstr "हटाउनुस्(_R)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "अनुप्रयोग छान्नुहोस्"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "उपनामहरू"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -947,17 +955,17 @@ msgstr "चयन गरेको कार्य हटाउनुहोस्
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "चयन गरिएको कार्य सम्पादन गर्नुहोस्…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "खोज कार्यहरू"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "साइडबार सक्षम पार्नुहोस्(_E)"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -974,7 +982,7 @@ msgstr "वर्गमूर्तिको आकार: "
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "स्थान"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -990,7 +998,7 @@ msgstr "दायाँ"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "तेर्सो"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -998,34 +1006,34 @@ msgstr "मण्डराएर वर्गहरुलाई बदल्न�
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "कोटिहरू क्रमबद्ध गर्नुहोस्(_C)"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "पूर्वनिर्धारित कोटि"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "हालसालै प्रयोग भएका"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "अधिकतम वस्तुहरू(_I):"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "«हालसालै प्रयोग भएका» मा मन पर्ने वस्तुहरू समावेश गर्नुहोस्(_F)"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "सत्र नियन्त्रण"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "सत्र नियन्त्रण देखाउनुहोस्(_S):"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1033,7 +1041,7 @@ msgstr "पुष्टिकरण संवाद देखाउनुहो�
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "सत्र आदेशहरू"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1046,11 +1054,11 @@ msgstr "सहयोग पृष्ठहरु"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "वेबमा खोज्नुहोस्"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "फाइल खोज्नुहोस्"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
@@ -1199,16 +1207,17 @@ msgstr "पाश्र्वचित्र सम्पादन गर्न 
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "अनुकूलित"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Nepali engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME क्याल्कुलेटर"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1216,11 +1225,11 @@ msgstr "एपहरू"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "मन पर्ने"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "हालसालै प्रयोग भएका"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1232,65 +1241,66 @@ msgstr "एपहरू खोज्नुस्…"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:110
 msgid "Popup menu at current mouse position"
-msgstr ""
+msgstr "माउस सूचकको हालको स्थानमा मेनु खोल्नुहोस्"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "स्क्रिनको केन्द्रमा मेनु खोल्नुहोस्"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "उपलब्ध मेनु दृष्टान्तका ID देखाउनुहोस्"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "दृष्टान्तको ID का आधारमा खोल्ने मेनु छान्नुहोस्"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
-msgstr ""
+msgstr "संस्करण जानकारी देखाएर निस्कनुहोस्"
 
 #: panel-plugin/presets/preset-builtins.cpp:64
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "दायाँतिर साइडबार र सूचीमा अनुप्रयोग भएका परम्परागत सघन सजावट।"
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
-msgstr ""
+msgstr "गोलाकार कुना, बायाँतिर कोटि र सूचक राख्दा कोटि परिवर्तन हुने आधुनिक सजावट।"
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "लन्चरले पूरा स्क्रिन ओगट्छ। ग्रिड केन्द्रमा र कोटिहरू बायाँतिर हुन्छन्।"
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "साइडबार, प्रोफाइल वा सत्र बटन नभएको सघन र सरल लन्चर।"
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
-msgstr ""
+msgstr "यो पूर्वनिर्धारणले MeowMenu को पुरानो संस्करणको सजावट प्रयोग गर्छ र आयात गर्न सकिँदैन।"
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "स्थापित अनुप्रयोगहरुको सहज पहुचको लागी एक मेन्यू देखाउनुहोस्"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Nepali Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Xfce प्यानलका लागि आधुनिक अनुप्रयोग लन्चर मेनु"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1299,3 +1309,6 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu Xfce डेस्कटपको प्यानलबाट अनुप्रयोग चलाउने प्लगइन हो। यो Xfce को "
+"Whisker Menu बाट शाखा भएर सुरु भएको स्वतन्त्र परियोजना हो। यसले प्यानलबाट "
+"चलाउने परिचित तरिका कायम राखेर सफा आधुनिक रूप र अझ सक्षम खोज पट्टी दिन्छ।"

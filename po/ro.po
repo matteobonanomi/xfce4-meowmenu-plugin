@@ -7,9 +7,8 @@
 # Dexter Rufus, 2017
 # Dexter Rufus, 2017
 # Sebastian Brici <bricisebastian@gmail.com>, 2018
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -35,7 +34,7 @@ msgstr "Toate programele"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "TOATE APLICAȚIILE"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -60,7 +59,7 @@ msgstr "_Anulează"
 #: panel-plugin/ui/command-edit.cpp:79 panel-plugin/settings-dialog.cpp:211
 #: panel-plugin/settings-dialog.cpp:384
 msgid "_OK"
-msgstr "_OK"
+msgstr "_Bine"
 
 #: panel-plugin/launcher/element.cpp:98
 #, c-format
@@ -115,6 +114,7 @@ msgid "Small"
 msgstr "Mic"
 
 #: panel-plugin/ui/icon-size.cpp:72 panel-plugin/ui/properties/extras.cpp:110
+# Source-equivalent: Normal is an established interface term in ro.
 msgid "Normal"
 msgstr "Normal"
 
@@ -137,10 +137,12 @@ msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
 msgstr ""
+"Pentru a-l ascunde, trebuie să eliminați manual fișierul „%s” sau să "
+"deschideți fișierul și să eliminați linia „%s”."
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "Ascunde aplicația"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
@@ -165,12 +167,12 @@ msgstr "Adaugă la panou"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "Adăugați la Autostart"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "Eliminați din Autostart"
 
 
 #: panel-plugin/launcher/page.cpp:847
@@ -194,7 +196,7 @@ msgstr "Eșec la editarea lansatorului."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (lipsește)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -202,17 +204,17 @@ msgstr "Nu s-a putut adăuga legătura pe desktop."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "elementul selectat"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "locația nu a putut fi deschisă"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Nu se poate deschide „%s”: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -253,6 +255,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Fișierul de știri nu a fost găsit.\n"
+"Rulați „meson install” pentru a-l face disponibil."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -295,23 +299,23 @@ msgstr "Caută acțiune"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "Nu s-au găsit aplicații"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "este necesar pachetul bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: pachetul bc necesar"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -323,22 +327,23 @@ msgid "_Close"
 msgstr "Înch_ide"
 
 #: panel-plugin/settings-dialog.cpp:100
+# Source-equivalent: General is an established interface term in ro.
 msgid "General"
-msgstr ""
+msgstr "General"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Sesiune"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Bara de căutare"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Vizualizare rezultate"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -352,7 +357,7 @@ msgstr "Locații"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Suplimente"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -375,7 +380,7 @@ msgstr "Reliminați acțiunea „%s”?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Editați acțiunea de căutare"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -392,7 +397,7 @@ msgstr "C_omandă"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Este o expresie regulată"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -402,7 +407,7 @@ msgstr "Nu se poate deschide următorul url: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Personalizat nesalvat"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -414,6 +419,7 @@ msgstr "Clasic"
 #: panel-plugin/settings-dialog.cpp:821
 #: panel-plugin/presets/preset-builtins.cpp:95
 #: panel-plugin/presets/preset-builtins.cpp:96
+# Source-equivalent: Modern is an established interface term in ro.
 msgid "Modern"
 msgstr "Modern"
 
@@ -421,19 +427,19 @@ msgstr "Modern"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Ecran complet"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minim"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "Opacitatea necesită un compositor de ferestre activ; fără acesta, meniul este întotdeauna opac."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
@@ -445,12 +451,12 @@ msgstr ""
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
-msgstr "Preset"
+msgstr "Presetat"
 
 #. --- Selector row (row 0): combo in C1; "?" help control in C2. ---
 #: panel-plugin/ui/properties/general.cpp:128
 msgid "_Preset:"
-msgstr "_Preset:"
+msgstr "_Presetat:"
 
 #. "?" help control: reveals the active preset's description on hover/focus,
 #. replacing the former always-visible inline description paragraph. Its
@@ -458,22 +464,22 @@ msgstr "_Preset:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Afișează descrierea presetării selectate"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Resetează presetarea"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Resetați"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Toate personalizările vor fi eliminate, iar valorile prestabilite vor fi restaurate."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -496,13 +502,13 @@ msgstr "_Salvați"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "_Nume:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "O presetare cu acel nume există deja sau numele este gol."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -526,13 +532,13 @@ msgstr "Nu s-a putut redenumi presetul"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Această presetare va fi eliminată definitiv."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Ștergeți presetarea „%s”?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -609,24 +615,24 @@ msgstr "Resetați toate setările la valorile implicite?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Plugin de panou"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "_Afișează titlul butonului panoului"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "_Titlu:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "_Afișează pictograma butonului panoului"
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
@@ -636,12 +642,12 @@ msgstr "_Pictogramă:"
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "_Utilizați un singur rând de panouri"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Setări generale de meniu"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -654,7 +660,7 @@ msgstr "Andocat"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Centrat"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -668,12 +674,12 @@ msgstr "_Spațiul panoului:"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "_Lățimea meniului:"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "_Înălțimea meniului:"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -685,16 +691,16 @@ msgstr "_Raza colțului:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_Opacitatea meniului:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
 msgid "Stay _visible when focus is lost"
-msgstr ""
+msgstr "_Rămâneți vizibil atunci când focalizarea este pierdută"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(neinstalat)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
@@ -702,23 +708,24 @@ msgstr ""
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Motor:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_Dimensiunea fontului rezultat:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
+# Source-equivalent: Auto is an established interface term in ro.
 msgid "Auto"
-msgstr ""
+msgstr "Auto"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "_Numărul maxim de zecimale:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Modul Locuri"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -726,7 +733,7 @@ msgstr "Activați _Locații"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "_Afișați pictograme"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -738,11 +745,11 @@ msgstr "Activați secțiunea _Istoric"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "_Activați secțiunea Favorite"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Sincronizare preferată:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -759,7 +766,7 @@ msgstr "_Numărul maxim de elemente din locații:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Comportament"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -767,19 +774,19 @@ msgstr "_Memorizați ultimul mod selectat"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Vedere"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
-msgstr ""
+msgstr "_Afișați ca pictograme"
 
 #: panel-plugin/ui/properties/results-view.cpp:81
 msgid "Show as lis_t"
-msgstr ""
+msgstr "_Afișați ca listă"
 
 #: panel-plugin/ui/properties/results-view.cpp:94
 msgid "Show as t_ree"
-msgstr ""
+msgstr "_Arată ca arbore"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
 msgid "Layout"
@@ -808,7 +815,7 @@ msgstr "Ridicat"
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
 msgid "Application icon si_ze:"
-msgstr ""
+msgstr "_Dimensiunea pictogramei aplicației:"
 
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
@@ -827,15 +834,15 @@ msgstr "Arată _descrierile aplicațiilor"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Grilă transparentă"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Rândul principal"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Poziția barei de căutare:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -844,11 +851,11 @@ msgstr ""
 
 #: panel-plugin/ui/properties/search-bar.cpp:58
 msgid "Bottom"
-msgstr ""
+msgstr "Fund"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "_Arată profilul:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -856,15 +863,15 @@ msgstr "_Forma avatarului:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "Imagine rotundă"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "Imagine pătrată"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Potrivire neclară:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -880,19 +887,23 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Găsește aplicații chiar și atunci când tastați greșit un cuvânt.\n"
+"Exemplu: „firfox” încă găsește Firefox.\n"
+"Erori maxime 0 = automat (1 pentru interogări scurte, 2 pentru cele mai "
+"lungi)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Sporiți favoritele:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Nivel de creștere:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Greutate recentă (%):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -904,16 +915,21 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Promovează aplicațiile pe care le utilizați frecvent sau marcate ca "
+"favorite.\n"
+"Greutatea recentă controlează echilibrul dintre cât de recent ați lansat o "
+"aplicație față de\n"
+"."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Aplicație"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Aliasuri (separate prin virgulă)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -926,12 +942,12 @@ msgstr "_Eliminați"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Alegeți Aplicație"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Aliasuri"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -951,17 +967,17 @@ msgstr "Elimină acțiunea selectată"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Editați acțiunea selectată..."
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Acțiuni de căutare"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Activați bara laterală"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -978,7 +994,7 @@ msgstr "Mărimea iconiței categ_oriei:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Poziţie"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -986,15 +1002,15 @@ msgstr "_Poziția barei laterale:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:139
 msgid "Left"
-msgstr ""
+msgstr "Stânga"
 
 #: panel-plugin/ui/properties/sidebar.cpp:140
 msgid "Right"
-msgstr ""
+msgstr "Corect"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Orizontală"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1002,42 +1018,42 @@ msgstr "Schimbă categoriile _planând cursorul"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "_Sortați categoriile"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Categorie implicită"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Folosit recent"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "_Numărul maxim de articole:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "_Includeți favoritele în „Recent”"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Controale de sesiune"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "_Afișați comenzile sesiunii:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
-msgstr ""
+msgstr "_Afișează dialogul de confirmare"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Comenzi de sesiune"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1050,13 +1066,14 @@ msgstr "Pagini Man"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "Căutați pe Web"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "Căutați fișiere"
 
 #: panel-plugin/settings.cpp:93
+# Source-equivalent: Wikipedia is an established interface term in ro.
 msgid "Wikipedia"
 msgstr "Wikipedia"
 
@@ -1070,7 +1087,7 @@ msgstr "Deschide URL"
 
 #: panel-plugin/settings.cpp:152
 msgid "_Settings Manager"
-msgstr ""
+msgstr "_Manager de setări"
 
 #: panel-plugin/settings.cpp:154
 msgid "Failed to open settings manager."
@@ -1086,11 +1103,11 @@ msgstr "A eșuat blocarea ecranului."
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "_Schimbați utilizator"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "Schimbarea utilizatorului a eșuat."
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1115,7 +1132,7 @@ msgstr "_Repornire"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "Repornirea eșuată."
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
@@ -1132,7 +1149,7 @@ msgstr "_Oprire"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "Închiderea eșuată."
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
@@ -1145,11 +1162,11 @@ msgstr "Calculatorul va fi oprit în %d secunde."
 
 #: panel-plugin/settings.cpp:188
 msgid "Suspe_nd"
-msgstr ""
+msgstr "_Suspenda"
 
 #: panel-plugin/settings.cpp:190
 msgid "Failed to suspend."
-msgstr ""
+msgstr "Nu s-a putut suspenda."
 
 #: panel-plugin/settings.cpp:191
 msgid "Do you want to suspend to RAM?"
@@ -1166,7 +1183,7 @@ msgstr "_Hibernare"
 
 #: panel-plugin/settings.cpp:197
 msgid "Failed to hibernate."
-msgstr ""
+msgstr "Hibernarea eșuată."
 
 #: panel-plugin/settings.cpp:198
 msgid "Do you want to suspend to disk?"
@@ -1179,7 +1196,7 @@ msgstr "Calculatorul va intra în hibernare în %d secunde."
 
 #: panel-plugin/settings.cpp:202
 msgid "Log Ou_t..."
-msgstr ""
+msgstr "_Deconectați-vă..."
 
 #: panel-plugin/settings.cpp:207
 msgid "_Edit Applications"
@@ -1203,16 +1220,17 @@ msgstr "A eșuat editarea profilului."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Personalizat"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: Qalculate is the official name of this calculator engine.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "Calculator GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1220,11 +1238,11 @@ msgstr "Aplicații"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "PREFERATE"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "FOLOSIT RECENT"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1240,16 +1258,16 @@ msgstr "Deschide meniul la poziția cursorului de maus"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "Meniu pop-up în centrul ecranului"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "Imprimați ID-urile instanțelor de meniu disponibile"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "Alegeți ce meniu să apară după ID-ul instanței"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
@@ -1259,43 +1277,46 @@ msgstr "Arată versiunea detaliată și ieși"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Aspect compact tradițional, cu bara laterală în dreapta și aplicații într-o listă."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
-msgstr ""
+msgstr "Aspect contemporan cu colțuri rotunjite, categorii în stânga și trecerea cu mouse-ul activată."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Lansatorul umple întregul ecran cu o grilă centrată și categorii în stânga."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Lansator compact, fără distracție, fără bară laterală, profil sau butoane de sesiune."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Această presetare utilizează setări de aspect dintr-o versiune mai veche a "
+"MeowMenu și nu poate fi importată."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Arată un meniu pentru a accesa ușor aplicații instalate"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: MeowMenu is the product name used in this locale.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Plugin modern de lansare a meniului pentru panoul Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1304,3 +1325,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu este un lansator de plugin-uri pentru desktopul Xfce. Este un "
+"proiect de sine stătător care a apărut ca o furcă a lui Xfce Whisker Menu "
+"și păstrează senzația familiară de lansare de panouri, aducând în același "
+"timp un aspect modern mai curat și o bară de căutare mai capabilă."
