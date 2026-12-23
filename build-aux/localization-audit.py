@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Run the maintainer-facing localization inventory and catalog audit."""
 
-import ast
+import argparse
 import csv
+import hashlib
 import importlib.util
+import json
 import os
 import re
 import subprocess
@@ -81,41 +83,9 @@ def _run(command, cwd=None, check=True):
     return result
 
 
-def _field_value(lines, token):
-    values = []
-    for index, line in enumerate(lines):
-        if line.startswith(token + " "):
-            values.append(ast.literal_eval(line[len(token) + 1:].strip()))
-            cursor = index + 1
-            while cursor < len(lines) and lines[cursor].startswith('"'):
-                values.append(ast.literal_eval(lines[cursor].strip()))
-                cursor += 1
-            return "".join(values)
-    return None
-
-
 def po_identities(path):
     """Return gettext identities, excluding the header and obsolete blocks."""
-    identities = set()
-    content = Path(path).read_text(encoding="utf-8")
-    for block_text in content.split("\n\n"):
-        lines = block_text.splitlines()
-        msgid = _field_value(lines, "msgid")
-        if not msgid:
-            continue
-        context = _field_value(lines, "msgctxt")
-        plural = _field_value(lines, "msgid_plural")
-        identities.add((context, msgid, plural))
-    return identities
-
-
-def po_blocks(path):
-    """Yield active PO blocks for fuzzy and previous-source checks."""
-    content = Path(path).read_text(encoding="utf-8")
-    for block_text in content.split("\n\n"):
-        if "#~ msgid " in block_text:
-            continue
-        yield block_text.splitlines()
+    return set(STATUS.read_catalog(path).entries)
 
 
 def potfiles(root):
@@ -200,10 +170,11 @@ def catalog_diagnostics(root):
             errors.append(f"missing catalog: {path.relative_to(root)}")
             continue
         try:
-            STATUS.catalog_statistics(path, pot)
+            catalog = STATUS.checked_catalog(path)
         except STATUS.CatalogError as error:
             errors.append(str(error))
-        retired = po_identities(path) - current
+            continue
+        retired = catalog.entries.keys() - current
         errors.extend(
             f"{locale}: retired active identity: {identity[1]}"
             for identity in sorted(retired, key=str)
@@ -213,36 +184,290 @@ def catalog_diagnostics(root):
             errors.append(f"{locale}: obsolete catalog entries remain")
         if re.search(r"^#\| msgid ", content, re.MULTILINE):
             errors.append(f"{locale}: previous-source blocks remain")
-        for block in po_blocks(path):
-            if any(line.startswith("#,") and "fuzzy" in line for line in block):
-                msgid = _field_value(block, "msgid")
-                errors.append(f"{locale}: unresolved fuzzy identity: {msgid}")
+        errors.extend(
+            f"{locale}: unresolved fuzzy identity: {identity!r}"
+            for identity, entry in catalog.entries.items()
+            if "fuzzy" in entry.flags
+        )
     return errors
 
 
-def ledger_diagnostics(root):
-    """Ensure focused review rows carry a reproducible final disposition."""
-    path = (
-        Path(root) / (".spec" + "ify") / "specs" / "065-localization-update"
-        / "translation-review.csv"
-    )
-    if not path.is_file():
-        return [f"missing review ledger: {path}"]
-    required = {
-        "locale", "context", "msgid", "plural", "baseline_state",
-        "candidate_origin", "technical_check", "context_check",
-        "terminology_check", "self_evaluation", "final_state", "note",
-    }
-    errors = []
+REVIEW_FIELDS = (
+    "locale", "context", "msgid", "plural", "baseline_scope", "baseline_state",
+    "candidate_origin", "technical_check", "context_check", "terminology_check",
+    "confidence", "disposition", "justification",
+)
+SUMMARY_FIELDS = (
+    "locale", "inventory_total", "baseline_accepted", "baseline_gaps",
+    "final_accepted", "final_review_needed", "final_untranslated", "final_absent",
+    "accepted_delta", "no_increase_reason", "fluent_review",
+)
+BASELINE_FIELDS = REVIEW_FIELDS[:6]
+SUMMARY_BASELINE_FIELDS = SUMMARY_FIELDS[:4]
+ACCEPTED_STATES = {"accepted-localized", "accepted-source-equivalent"}
+CHECK_FIELDS = ("technical_check", "context_check", "terminology_check")
+DISPOSITION_STATES = {
+    "localized": {"accepted-localized"},
+    "source-equivalent": {"accepted-source-equivalent"},
+    "fallback": {"untranslated", "absent"},
+}
+
+
+def fingerprint(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def baseline_path(ledger):
+    return ledger.with_name(ledger.name + ".baseline.json")
+
+
+def row_values(row, fields):
+    return tuple(str(row[field]) for field in fields)
+
+
+def identity_key(identity):
+    return tuple(field if field is not None else "" for field in identity)
+
+
+def snapshot_payload(snapshot):
+    return json.dumps(snapshot, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+
+
+def read_evidence_csv(path, fields):
+    """Read an exact evidence schema and reject missing or extra cells."""
     with path.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream)
-        if reader.fieldnames is None or set(reader.fieldnames) != required:
-            return ["review ledger has an unexpected header"]
-        for number, row in enumerate(reader, start=2):
-            if not row["locale"] or not row["msgid"]:
-                errors.append(f"review ledger row {number} lacks an identity")
-            if row["final_state"] not in {"translated", "untranslated", "removed"}:
-                errors.append(f"review ledger row {number} lacks a final disposition")
+        reader = csv.DictReader(stream, strict=True)
+        if tuple(reader.fieldnames or ()) != fields:
+            raise ValueError(f"{path}: unexpected CSV header")
+        rows = list(reader)
+        for number, row in enumerate(rows, start=2):
+            if None in row or None in row.values():
+                raise ValueError(f"{path}:{number}: wrong number of CSV fields")
+    return rows
+
+
+def summary_values(locale, states, prior_accepted):
+    """Derive summary fields from strict counts and explicit review evidence."""
+    counts = {
+        "final_accepted": sum(state in ACCEPTED_STATES for state in states.values()),
+        "final_review_needed": sum(state == "review-needed" for state in states.values()),
+        "final_untranslated": sum(state == "untranslated" for state in states.values()),
+        "final_absent": sum(state == "absent" for state in states.values()),
+    }
+    counts["accepted_delta"] = counts["final_accepted"] - prior_accepted
+    counts["fluent_review"] = STATUS.FLUENT_REVIEW.get(locale, "Not reviewed")
+    return counts
+
+
+def initialize_review(root, ledger, summary):
+    """Freeze original POT/PO fingerprints, target identities and locale counts.
+
+    Keep the frozen fields beside the editable evidence so removing a review
+    row or changing its baseline cannot silently shrink the assessment scope.
+    """
+    ledger, summary = Path(ledger), Path(summary)
+    snapshot = baseline_path(ledger)
+    paths = (ledger, summary, snapshot)
+    if len({path.resolve() for path in paths}) != len(paths):
+        raise ValueError("review ledger, locale summary and baseline must use distinct paths")
+    for path in paths:
+        if os.path.lexists(path):
+            raise ValueError(f"baseline output already exists: {path}")
+
+    errors = STATUS.validate_locale_set(root)
+    if errors:
+        raise ValueError("\n".join(errors))
+    po = Path(root) / "po"
+    pot = po / "xfce4-meowmenu-plugin.pot"
+    pot_fingerprint = fingerprint(pot.read_bytes())
+    identities = STATUS.read_catalog(pot).entries
+    if len({identity_key(identity) for identity in identities}) != len(identities):
+        raise ValueError("POT identities cannot be distinguished in evidence CSV")
+    review_rows = []
+    summary_rows = []
+    catalogs = {}
+    for locale in STATUS.EXPECTED_LOCALES:
+        catalog_path = po / f"{locale}.po"
+        catalogs[locale] = fingerprint(catalog_path.read_bytes())
+        catalog = STATUS.checked_catalog(catalog_path)
+        states = STATUS.catalog_states(identities, catalog, pre_marker=True)
+        accepted = sum(state.startswith("accepted-") for state in states.values())
+        for identity, state in states.items():
+            if state in ACCEPTED_STATES:
+                continue
+            scope = "equal-value-migration" if state == "accepted-equal-unmarked" else "gap"
+            review_rows.append(dict(zip(
+                BASELINE_FIELDS, (locale, *identity_key(identity), scope, state)
+            )))
+        strict_states = STATUS.catalog_states(identities, catalog)
+        summary_rows.append({
+            "locale": locale,
+            "inventory_total": len(identities),
+            "baseline_accepted": accepted,
+            "baseline_gaps": len(identities) - accepted,
+            **summary_values(locale, strict_states, accepted),
+        })
+
+    if pot_fingerprint != fingerprint(pot.read_bytes()) or any(
+        digest != fingerprint((po / f"{locale}.po").read_bytes())
+        for locale, digest in catalogs.items()
+    ):
+        raise ValueError("POT or catalogs changed during baseline capture")
+    frozen = {
+        "pot_fingerprint": pot_fingerprint,
+        "catalog_fingerprints": catalogs,
+        "targets": [row_values(row, BASELINE_FIELDS) for row in review_rows],
+        "locales": [row_values(row, SUMMARY_BASELINE_FIELDS) for row in summary_rows],
+    }
+    sealed = {"baseline": frozen, "fingerprint": fingerprint(snapshot_payload(frozen).encode())}
+
+    # Create exclusively and undo files created by this invocation upon failure.
+    created = []
+    try:
+        for path, fields, rows in (
+            (ledger, REVIEW_FIELDS, review_rows),
+            (summary, SUMMARY_FIELDS, summary_rows),
+        ):
+            with path.open("x", encoding="utf-8", newline="") as stream:
+                created.append(path)
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+        with snapshot.open("x", encoding="utf-8") as stream:
+            created.append(snapshot)
+            stream.write(snapshot_payload(sealed))
+    except OSError:
+        for path in created:
+            path.unlink()
+        raise
+    return len(review_rows), len(summary_rows)
+
+
+def read_baseline(ledger, pot):
+    """Verify the captured scope against its stored fingerprint."""
+    path = baseline_path(ledger)
+    with path.open(encoding="utf-8") as stream:
+        sealed = json.load(stream)
+    try:
+        frozen = sealed["baseline"]
+        valid = sealed["fingerprint"] == fingerprint(snapshot_payload(frozen).encode())
+        pot_matches = frozen["pot_fingerprint"] == fingerprint(pot.read_bytes())
+        catalogs_match = set(frozen["catalog_fingerprints"]) == set(STATUS.EXPECTED_LOCALES)
+        targets = {tuple(row[:4]): tuple(row) for row in frozen["targets"]}
+        summaries = {row[0]: tuple(row) for row in frozen["locales"]}
+        valid = valid and catalogs_match and len(targets) == len(frozen["targets"])
+        valid = valid and tuple(summaries) == STATUS.EXPECTED_LOCALES
+    except (KeyError, TypeError, IndexError) as error:
+        raise ValueError(f"{path}: malformed baseline") from error
+    if not valid:
+        raise ValueError(f"{path}: changed baseline fingerprint or locale set")
+    if not pot_matches:
+        raise ValueError(f"{path}: changed POT fingerprint")
+    return targets, summaries
+
+
+def review_error(row, state, entry):
+    """Reconcile a final disposition with the current catalog and its checks."""
+    disposition = row["disposition"]
+    if not disposition:
+        return "unfinished review disposition"
+    if disposition not in DISPOSITION_STATES:
+        return f"unknown disposition {disposition!r}"
+    if row["candidate_origin"] not in {"inherited", "contributor", "machine-assisted", "none"}:
+        return "unknown candidate origin"
+    confidence = row["confidence"]
+    if confidence not in {"optimal", "non-ambiguous", "low-confidence", "n-a"}:
+        return "unknown confidence"
+    checks = {row[field] for field in CHECK_FIELDS}
+    if not checks <= {"pass", "fail", "n-a"}:
+        return "unknown review check result"
+    if disposition != "fallback":
+        if checks != {"pass"}:
+            return "accepted wording checks must pass"
+        if row["candidate_origin"] == "none":
+            return "accepted wording requires a candidate"
+        if confidence == "low-confidence" or (
+            row["candidate_origin"] == "machine-assisted" and confidence == "n-a"
+        ):
+            return "accepted wording has low confidence or lacks a confidence judgment"
+    if state not in DISPOSITION_STATES[disposition]:
+        return f"{disposition} disposition conflicts with catalog state {state}"
+    if disposition == "source-equivalent" and (
+        " ".join(entry.source_equivalent_reason.split()) != " ".join(row["justification"].split())
+    ):
+        return "source-equivalent marker reason does not match review justification"
+    return ""
+
+
+def ledger_diagnostics(root, ledger, summary, *, locale=None):
+    """Validate frozen scope globally and final decisions for the selected locales."""
+    ledger, summary = Path(ledger), Path(summary)
+    po = Path(root) / "po"
+    pot = po / "xfce4-meowmenu-plugin.pot"
+    try:
+        targets, baseline_summaries = read_baseline(ledger, pot)
+        review_rows = read_evidence_csv(ledger, REVIEW_FIELDS)
+        summaries = read_evidence_csv(summary, SUMMARY_FIELDS)
+        identities = {
+            identity_key(identity): identity for identity in STATUS.read_catalog(pot).entries
+        }
+    except (OSError, ValueError, csv.Error, STATUS.CatalogError) as error:
+        return [str(error)]
+
+    errors = []
+    review_by_locale = {name: [] for name in STATUS.EXPECTED_LOCALES}
+    seen = set()
+    for row in review_rows:
+        key = row_values(row, REVIEW_FIELDS[:4])
+        name, *identity_fields = key
+        if key in seen:
+            errors.append(f"{key!r}: duplicate review identity")
+        elif key not in targets or tuple(identity_fields) not in identities:
+            errors.append(f"{key!r}: unknown baseline target")
+        elif row_values(row, BASELINE_FIELDS) != targets[key]:
+            errors.append(f"{key!r}: changed baseline fields")
+        else:
+            review_by_locale[name].append((identities[tuple(identity_fields)], row))
+        seen.add(key)
+    errors.extend(f"{key!r}: missing baseline target" for key in targets.keys() - seen)
+
+    if tuple(row["locale"] for row in summaries) != STATUS.EXPECTED_LOCALES:
+        errors.append("locale summary must contain every supported locale once in order")
+        return errors
+    for row in summaries:
+        name = row["locale"]
+        baseline = baseline_summaries[name]
+        if row_values(row, SUMMARY_BASELINE_FIELDS) != baseline:
+            errors.append(f"{name}: changed baseline summary fields")
+            continue
+        if locale is not None and locale != name:
+            continue
+        errors.extend(locale_review_diagnostics(po, row, review_by_locale[name], identities.values()))
+    return errors
+
+
+def locale_review_diagnostics(po, summary, review, identities):
+    """Compare final locale values, decisions and derived counts with the evidence."""
+    locale = summary["locale"]
+    try:
+        catalog = STATUS.checked_catalog(po / f"{locale}.po")
+    except (OSError, STATUS.CatalogError) as error:
+        return [str(error)]
+    states = STATUS.catalog_states(identities, catalog)
+    errors = []
+    for identity, row in review:
+        detail = review_error(row, states[identity], catalog.entries.get(identity))
+        if detail:
+            errors.append(f"{locale} {identity!r}: {detail}")
+    expected = summary_values(locale, states, int(summary["baseline_accepted"]))
+    for field, value in expected.items():
+        if summary[field] != str(value):
+            errors.append(f"{locale}: {field} must be {value!r} for the current catalog")
+    delta = expected["accepted_delta"]
+    if delta < 0:
+        errors.append(f"{locale}: accepted coverage decreased by {-delta} messages")
+    elif delta == 0 and int(summary["baseline_gaps"]) and not summary["no_increase_reason"].strip():
+        errors.append(f"{locale}: missing reason for unchanged accepted coverage")
     return errors
 
 
@@ -266,13 +491,12 @@ def all_diagnostics(root):
     errors.extend(inventory_diagnostics(root))
     errors.extend(STATUS.validate_locale_set(root))
     errors.extend(catalog_diagnostics(root))
-    errors.extend(ledger_diagnostics(root))
     errors.extend(status_diagnostics(root))
     return errors
 
 
 def _fixture_catalog(language="xx", translated=True):
-    value = "known" if translated else ""
+    value = "Known" if translated else ""
     return (
         'msgid ""\nmsgstr ""\n'
         f'"Language: {language}\\n"\n'
@@ -289,9 +513,6 @@ def run_self_test():
         (root / "po").mkdir()
         (root / "data/metainfo").mkdir(parents=True)
         (root / "docs").mkdir()
-        (
-            root / (".spec" + "ify") / "specs" / "065-localization-update"
-        ).mkdir(parents=True)
         files = list(KNOWN_MESSAGE_SOURCES)
         for relative in files:
             path = root / relative
@@ -313,13 +534,7 @@ def run_self_test():
         (root / "docs/translations.md").write_text(
             STATUS.update_document("# Status\n", records), encoding='utf-8'
         )
-        (
-            root / (".spec" + "ify") / "specs" / "065-localization-update"
-            / "translation-review.csv"
-        ).write_text(
-            "locale,context,msgid,plural,baseline_state,candidate_origin,technical_check,context_check,terminology_check,self_evaluation,final_state,note\n",
-            encoding='utf-8',
-        )
+        assert not all_diagnostics(root)
 
         potfiles = (root / "po/POTFILES").read_text(encoding='utf-8')
         (root / "po/POTFILES").write_text(
@@ -365,19 +580,47 @@ def run_self_test():
             pass
         else:
             raise AssertionError("invalid placeholder was not detected")
+        invalid.unlink()
+
+        ledger, summary = root / "review.csv", root / "locales.csv"
+        count, locales = initialize_review(root, ledger, summary)
+        assert count == 0 and locales == len(STATUS.EXPECTED_LOCALES)
+        assert not ledger_diagnostics(root, ledger, summary)
     return True
 
 
 def main():
-    parser = __import__('argparse').ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--self-test', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--self-test', action='store_true')
+    mode.add_argument('--initialize-review-ledger', type=Path)
+    mode.add_argument('--review-ledger', type=Path)
+    parser.add_argument('--locale-summary', type=Path)
+    parser.add_argument('--locale', choices=STATUS.EXPECTED_LOCALES,
+                        help='validate final decisions for one locale')
     args = parser.parse_args()
+    ledger = args.initialize_review_ledger or args.review_ledger
+    if bool(ledger) != bool(args.locale_summary):
+        parser.error('review ledger and locale summary must be supplied together')
+    if args.locale and not args.review_ledger:
+        parser.error('--locale requires --review-ledger')
     if args.self_test:
         run_self_test()
         print('localization audit self-test passed')
         return 0
-    errors = all_diagnostics(args.root)
+    try:
+        if args.initialize_review_ledger:
+            count, locales = initialize_review(args.root, ledger, args.locale_summary)
+            print(f'Frozen baseline contains {count} review targets across {locales} locales')
+            return 0
+        errors = [] if args.locale else all_diagnostics(args.root)
+        if args.review_ledger:
+            errors.extend(ledger_diagnostics(
+                args.root, ledger, args.locale_summary, locale=args.locale
+            ))
+    except (OSError, ValueError, RuntimeError) as error:
+        raise SystemExit(str(error)) from error
     if errors:
         raise SystemExit("\n".join(errors))
     print('localization audit passed; visible-surface review remains a maintainer check')

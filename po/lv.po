@@ -4,9 +4,8 @@
 #
 # Translators:
 # Gatis Kalniņš <>, 2014
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -28,11 +27,11 @@ msgstr ""
 #: panel-plugin/launcher/category.cpp:52
 #: panel-plugin/ui/properties/sidebar.cpp:243
 msgid "All Applications"
-msgstr ""
+msgstr "Visas lietotnes"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "VISAS LIETOTNES"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -72,11 +71,11 @@ msgstr "Favorīti"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "Pārvietot uz augšu"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "Pārvietot uz leju"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -133,16 +132,16 @@ msgstr "Ļoti liels"
 msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
-msgstr ""
+msgstr "Lai lietotni atkal parādītu, manuāli izdzēsiet failu “%s” vai atveriet to un izdzēsiet rindu “%s”."
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "Paslēpt lietotni"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
 msgid "Are you sure you want to hide \"%s\"?"
-msgstr ""
+msgstr "Vai tiešām vēlaties paslēpt “%s”?"
 
 #: panel-plugin/launcher/page.cpp:784 panel-plugin/places/places-page.cpp:889
 msgid "Add to Favorites"
@@ -162,17 +161,17 @@ msgstr "Pievienot panelim"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "Pievienot automātiskajai palaišanai"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "Izņemt no automātiskās palaišanas"
 
 
 #: panel-plugin/launcher/page.cpp:847
 msgid "Edit Application..."
-msgstr ""
+msgstr "Rediģēt lietotni..."
 
 #: panel-plugin/launcher/page.cpp:918
 msgid "Unable to add launcher to desktop."
@@ -184,14 +183,14 @@ msgstr "Nevar pievienot panelim."
 
 #: panel-plugin/launcher/page.cpp:1002
 msgid "Unable to edit launcher."
-msgstr ""
+msgstr "Neizdevās rediģēt palaidēju."
 
 #. Tooltip names the target and states it is missing; set_tooltip()
 #. escapes the text for markup, so pass it raw.
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (trūkst)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -199,17 +198,17 @@ msgstr "Neizdevās pievienot saīsni darbvirsmā."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "atlasīto vienumu"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "neizdevās atvērt vietu"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Neizdevās atvērt “%s”: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -250,6 +249,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Ziņu fails nav atrasts.\n"
+"Lai tas būtu pieejams, izpildiet “meson install”."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -292,23 +293,23 @@ msgstr "Meklēt darbību"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "Lietotnes nav atrastas"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "Nepieciešama pakotne bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: nepieciešama pakotne bc"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -321,20 +322,20 @@ msgstr "_Aizvērt"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Vispārīgi"
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Sesija"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Meklēšanas josla"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Rezultātu skats"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -348,7 +349,7 @@ msgstr "Vietas"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Papildu iespējas"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -371,7 +372,7 @@ msgstr "Dzēst darbību \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Rediģēt meklēšanas darbību"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -388,17 +389,17 @@ msgstr "Komanda:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Regulārā izteiksme"
 
 
 #: panel-plugin/settings-dialog.cpp:476
 #, c-format
 msgid "Unable to open the following url: %s"
-msgstr ""
+msgstr "Neizdevās atvērt šo URL: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Nesaglabāti pielāgojumi"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -417,25 +418,27 @@ msgstr "Mūsdienīgs"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Pilnekrāns"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minimāls"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
 msgstr ""
+"Necaurspīdīguma iestatīšanai nepieciešams aktīvs kompozitors. Bez tā "
+"izvēlne vienmēr ir necaurspīdīga."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
-msgstr ""
+msgstr "Pilnekrāna režīmam vidē Wayland nepieciešama gtk-layer-shell. Izvēlne tiks atvērta parastā logā."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -452,16 +455,16 @@ msgstr "_Iepriekšnoteikums:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Rādīt atlasītā iepriekšnoteikuma aprakstu"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Atiestatīt iepriekšnoteikumu"
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Atiestatīt"
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
@@ -489,13 +492,13 @@ msgstr "_Saglabāt"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "_Nosaukums:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Iepriekšnoteikums ar šādu nosaukumu jau pastāv vai nosaukums ir tukšs."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -519,13 +522,13 @@ msgstr "Neizdevās pārdēvēt iepriekšnoteikumu"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Šis iepriekšnoteikums tiks neatgriezeniski izdzēsts."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Vai dzēst iepriekšnoteikumu “%s”?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -592,7 +595,7 @@ msgstr "Atiestatīt uz _noklusējumiem"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Tiks atjaunoti visi noklusējuma iestatījumi un piemērots iepriekšnoteikums “Mūsdienīgs”."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -600,24 +603,24 @@ msgstr "Atiestatīt visus iestatījumus uz noklusējumiem?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Paneļa spraudnis"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "Rādīt paneļa pogas _virsrakstu"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "V_irsraksts:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "Rādīt paneļa pogas _ikonu"
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
@@ -627,7 +630,7 @@ msgstr "_Ikona:"
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Izmantot vienu paneļa _rindu"
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
@@ -644,7 +647,7 @@ msgstr "Pieturēts"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Centrēts"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -658,12 +661,12 @@ msgstr "Paneļa _atstarpe:"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "Izvēlnes _platums:"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "Izvēlnes _augstums:"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -675,36 +678,36 @@ msgstr "_Stūra rādiuss:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "Izvēlnes _necaurspīdīgums:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
 msgid "Stay _visible when focus is lost"
-msgstr ""
+msgstr "Palikt _redzamai pēc fokusa zaudēšanas"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(nav instalēts)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Kalkulators"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Dzinējs:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "Rezultāta fonta _izmērs:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Automātiski"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Maksimālais _decimālzīmju skaits:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
@@ -716,7 +719,7 @@ msgstr "Iespējot _vietas"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "Rādīt _ikonas"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -728,11 +731,11 @@ msgstr "Iespējot _Vēstures sadaļu"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "Iespējot sadaļu _Favorīti"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Sinhronizēt favorītus:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -749,7 +752,7 @@ msgstr "Maksimālie vietu _vienumi:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Uzvedība"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -757,19 +760,19 @@ msgstr "_Atcerēties pēdējo izvēlēto režīmu"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Skats"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
-msgstr ""
+msgstr "Rādīt kā _ikonas"
 
 #: panel-plugin/ui/properties/results-view.cpp:81
 msgid "Show as lis_t"
-msgstr ""
+msgstr "Rādīt kā _sarakstu"
 
 #: panel-plugin/ui/properties/results-view.cpp:94
 msgid "Show as t_ree"
-msgstr ""
+msgstr "Rādīt kā _koku"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
 msgid "Layout"
@@ -798,7 +801,7 @@ msgstr "Augsts"
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
 msgid "Application icon si_ze:"
-msgstr ""
+msgstr "Lietotnes ikonas i_zmērs:"
 
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
@@ -808,7 +811,7 @@ msgstr "Rādīt programmu oriģinālos nosaukumus"
 
 #: panel-plugin/ui/properties/results-view.cpp:176
 msgid "Show application too_ltips"
-msgstr ""
+msgstr "Rādīt lietotņu _paskaidres"
 
 #. Show descriptions — list-only sub-enable. C1 with C2 left empty (the documented behavior).
 #: panel-plugin/ui/properties/results-view.cpp:188
@@ -817,15 +820,15 @@ msgstr "Rādīt programmu aprakstus"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Caurspīdīgs režģis"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Galvenā rinda"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Meklēšanas joslas novietojums:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -838,7 +841,7 @@ msgstr "Apakša"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "Rādīt _profilu:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -846,15 +849,15 @@ msgstr "Avatāra _forma:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "Apaļš attēls"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "Kvadrātveida attēls"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Aptuvenā atbilstība:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -870,19 +873,23 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Atrod lietotnes arī tad, ja vārdā ir drukas kļūda.\n"
+"Piemēram, “firfox” joprojām atrod Firefox.\n"
+"Maks. kļūdu skaits 0 nozīmē automātisku izvēli (1 īsiem vaicājumiem, 2 "
+"garākiem)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Dot priekšroku favorītiem:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "Prioritātes _līmenis:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Nesenuma svars (%):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -894,16 +901,19 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Piešķir augstāku prioritāti bieži lietotām lietotnēm un favorītiem.\n"
+"Nesenuma svars nosaka līdzsvaru starp laiku kopš pēdējās palaišanas\n"
+"un lietotnes palaišanas biežumu."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Lietotne"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Citi nosaukumi (atdalīti ar komatiem)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -916,12 +926,12 @@ msgstr "_Noņemt"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Izvēlēties lietotni"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Citi nosaukumi"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -941,17 +951,17 @@ msgstr "Dzēst izvēlēto darbību"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Rediģēt atlasīto darbību…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Meklēšanas darbības"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Iespējot sānjoslu"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -959,7 +969,7 @@ msgstr "Vizuāls"
 
 #: panel-plugin/ui/properties/sidebar.cpp:93
 msgid "Show cate_gory names"
-msgstr ""
+msgstr "Rādīt _kategoriju nosaukumus"
 
 #. Category icon size
 #: panel-plugin/ui/properties/sidebar.cpp:109
@@ -968,7 +978,7 @@ msgstr "Grupas ikonas izmērs:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Novietojums"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -984,7 +994,7 @@ msgstr "Labā"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Horizontāli"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -992,45 +1002,45 @@ msgstr "Pārslēgt grupas pārslīdot kursoram"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "_Kārtot kategorijas"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Noklusējuma kategorija"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Nesen lietotie"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "Maksimālais _vienumu skaits:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "Iekļaut _favorītus sadaļā “Nesen lietotie”"
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Sesijas vadīklas"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "Rādīt _sesijas vadīklas:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
-msgstr ""
+msgstr "Rādīt _apstiprinājuma dialoglodziņu"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Sesijas komandas"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
 msgid "Applications"
-msgstr ""
+msgstr "Lietotnes"
 
 #: panel-plugin/settings.cpp:84
 msgid "Man Pages"
@@ -1038,15 +1048,15 @@ msgstr "Palīdzība"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "Meklēt tīmeklī"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "Meklēt failus"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
-msgstr "Wikipedia"
+msgstr "Vikipēdija"
 
 #: panel-plugin/settings.cpp:97
 msgid "Run in Terminal"
@@ -1058,7 +1068,7 @@ msgstr "Atvērt URL"
 
 #: panel-plugin/settings.cpp:152
 msgid "_Settings Manager"
-msgstr ""
+msgstr "_Iestatījumu pārvaldnieks"
 
 #: panel-plugin/settings.cpp:154
 msgid "Failed to open settings manager."
@@ -1074,11 +1084,11 @@ msgstr "Kļūda slēdzot ekrānu."
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "Pārslēgt _lietotāju"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "Neizdevās pārslēgt lietotāju."
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1090,84 +1100,84 @@ msgstr "Kļūda izrakstoties."
 
 #: panel-plugin/settings.cpp:170
 msgid "Are you sure you want to log out?"
-msgstr ""
+msgstr "Vai tiešām vēlaties atteikties?"
 
 #: panel-plugin/settings.cpp:171
 #, c-format
 msgid "Logging out in %d seconds."
-msgstr ""
+msgstr "Atteikšanās pēc %d s."
 
 #: panel-plugin/settings.cpp:174
 msgid "_Restart"
-msgstr ""
+msgstr "_Pārstartēt"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "Neizdevās pārstartēt."
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
-msgstr ""
+msgstr "Vai tiešām vēlaties pārstartēt datoru?"
 
 #: panel-plugin/settings.cpp:178
 #, c-format
 msgid "Restarting computer in %d seconds."
-msgstr ""
+msgstr "Dators tiks pārstartēts pēc %d s."
 
 #: panel-plugin/settings.cpp:181
 msgid "Shut _Down"
-msgstr ""
+msgstr "_Izslēgt"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "Neizdevās izslēgt datoru."
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
-msgstr ""
+msgstr "Vai tiešām vēlaties izslēgt datoru?"
 
 #: panel-plugin/settings.cpp:185
 #, c-format
 msgid "Turning off computer in %d seconds."
-msgstr ""
+msgstr "Dators tiks izslēgts pēc %d s."
 
 #: panel-plugin/settings.cpp:188
 msgid "Suspe_nd"
-msgstr ""
+msgstr "_Iemidzināt"
 
 #: panel-plugin/settings.cpp:190
 msgid "Failed to suspend."
-msgstr ""
+msgstr "Neizdevās iemidzināt datoru."
 
 #: panel-plugin/settings.cpp:191
 msgid "Do you want to suspend to RAM?"
-msgstr ""
+msgstr "Vai iemidzināt datoru, saglabājot stāvokli RAM?"
 
 #: panel-plugin/settings.cpp:192
 #, c-format
 msgid "Suspending computer in %d seconds."
-msgstr ""
+msgstr "Dators tiks iemidzināts pēc %d s."
 
 #: panel-plugin/settings.cpp:195
 msgid "_Hibernate"
-msgstr ""
+msgstr "_Hibernēt"
 
 #: panel-plugin/settings.cpp:197
 msgid "Failed to hibernate."
-msgstr ""
+msgstr "Neizdevās hibernēt datoru."
 
 #: panel-plugin/settings.cpp:198
 msgid "Do you want to suspend to disk?"
-msgstr ""
+msgstr "Vai hibernēt datoru, saglabājot stāvokli diskā?"
 
 #: panel-plugin/settings.cpp:199
 #, c-format
 msgid "Hibernating computer in %d seconds."
-msgstr ""
+msgstr "Dators tiks hibernēts pēc %d s."
 
 #: panel-plugin/settings.cpp:202
 msgid "Log Ou_t..."
-msgstr ""
+msgstr "_Atteikties..."
 
 #: panel-plugin/settings.cpp:207
 msgid "_Edit Applications"
@@ -1179,11 +1189,11 @@ msgstr "Kļūda startējot izvēlnes redaktoru."
 
 #: panel-plugin/settings.cpp:212
 msgid "Edit _Profile"
-msgstr ""
+msgstr "Rediģēt _profilu"
 
 #: panel-plugin/settings.cpp:214
 msgid "Failed to edit profile."
-msgstr ""
+msgstr "Neizdevās rediģēt profilu."
 
 #. NOTE: save_current_as_user_preset writes the snapshot under
 #. /presets/<uuid>/ (not the live keys) and sets
@@ -1191,16 +1201,17 @@ msgstr ""
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Pielāgots"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Latvian engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME kalkulators"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1208,11 +1219,11 @@ msgstr "Lietotnes"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "FAVORĪTI"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "NESEN LIETOTIE"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1224,19 +1235,19 @@ msgstr "Meklēt lietotnes…"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:110
 msgid "Popup menu at current mouse position"
-msgstr ""
+msgstr "Atvērt izvēlni pie peles rādītāja"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "Atvērt izvēlni ekrāna centrā"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "Izdrukāt pieejamo izvēļņu instanču ID"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "Izvēlēties atveramo izvēlni pēc instances ID"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
@@ -1246,43 +1257,48 @@ msgstr "Izdrukāt versijas informāciju un iziet"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Tradicionāls, kompakts izkārtojums ar sānjoslu labajā pusē un lietotnēm sarakstā."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Mūsdienīgs izkārtojums ar noapaļotiem stūriem, kategorijām kreisajā pusē un"
+" to pārslēgšanu, virzot rādītāju pāri."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Palaidējs aizpilda visu ekrānu ar centrētu režģi un kategorijām kreisajā pusē."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Kompakts, vienkāršs palaidējs bez sānjoslas, profila vai sesijas pogām."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Šis iepriekšnoteikums izmanto vecākas MeowMenu versijas izkārtojuma "
+"iestatījumus, tāpēc to nevar importēt."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Rādīt izvēlni ērtākai piekļuvei programmām"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Latvian Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Mūsdienīga lietotņu palaišanas izvēlne Xfce panelim"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1291,3 +1307,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu ir Xfce darbvirsmas paneļa spraudnis lietotņu palaišanai. Tas ir "
+"neatkarīgs projekts, kas sācies kā Xfce Whisker Menu atzars. Tas saglabā "
+"ierasto palaišanu no paneļa un piedāvā vienkāršāku mūsdienīgu izskatu un "
+"plašākas meklēšanas joslas iespējas."

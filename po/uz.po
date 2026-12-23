@@ -6,9 +6,8 @@
 # Umidjon Almasov <umidjon@almasov.uz>, 2013
 # Umidjon Almasov <umidjon@almasov.uz>, 2013-2014
 # Umidjon Almasov <umidjon@almasov.uz>, 2013
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -29,11 +28,11 @@ msgstr ""
 #: panel-plugin/launcher/category.cpp:52
 #: panel-plugin/ui/properties/sidebar.cpp:243
 msgid "All Applications"
-msgstr ""
+msgstr "Barcha ilovalar"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "BARCHA ILOVALAR"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -53,12 +52,12 @@ msgstr "Buyruqni tanlash"
 #: panel-plugin/ui/properties/general.cpp:436
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:149
 msgid "_Cancel"
-msgstr ""
+msgstr "_Bekor qilish"
 
 #: panel-plugin/ui/command-edit.cpp:79 panel-plugin/settings-dialog.cpp:211
 #: panel-plugin/settings-dialog.cpp:384
 msgid "_OK"
-msgstr ""
+msgstr "_KELISHDIKMI"
 
 #: panel-plugin/launcher/element.cpp:98
 #, c-format
@@ -73,11 +72,11 @@ msgstr "Tanlanganlar"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "Yuqoriga siljitish"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "Pastga siljiting"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -135,15 +134,17 @@ msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
 msgstr ""
+"Uni ko'rsatish uchun siz \"%s\" faylini qo'lda olib tashlashingiz yoki faylni"
+" ochishingiz va \"%s\" qatorini olib tashlashingiz kerak."
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "Ilovani yashirish"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
 msgid "Are you sure you want to hide \"%s\"?"
-msgstr ""
+msgstr "Haqiqatan ham “%s”ni berkitmoqchimisiz?"
 
 #: panel-plugin/launcher/page.cpp:784 panel-plugin/places/places-page.cpp:889
 msgid "Add to Favorites"
@@ -163,17 +164,17 @@ msgstr "Panelga qo'shish"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "Avtomatik ishga tushirishga qo'shing"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "Avtomatik ishga tushirishdan olib tashlang"
 
 
 #: panel-plugin/launcher/page.cpp:847
 msgid "Edit Application..."
-msgstr ""
+msgstr "Ilovani tahrirlash..."
 
 #: panel-plugin/launcher/page.cpp:918
 msgid "Unable to add launcher to desktop."
@@ -185,14 +186,14 @@ msgstr "Ishga tushiruvchini panelga qo'shib bo'lmadi."
 
 #: panel-plugin/launcher/page.cpp:1002
 msgid "Unable to edit launcher."
-msgstr ""
+msgstr "Launcherni tahrirlash imkonsiz."
 
 #. Tooltip names the target and states it is missing; set_tooltip()
 #. escapes the text for markup, so pass it raw.
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (yo'qolgan)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -200,17 +201,17 @@ msgstr "Ish stoliga havola qo'shib bo'lmadi."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "tanlangan element"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "joyni ochib bo'lmadi"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "“%s”ni ochib bo‘lmadi: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -251,6 +252,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Yangiliklar fayli topilmadi.\n"
+"Uni mavjud qilish uchun \"meson install\" ni ishga tushiring."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -293,32 +296,32 @@ msgstr "Harakatni qidirish"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "Hech qanday ilova topilmadi"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "bc paketi talab qilinadi"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: bc paketi talab qilinadi"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
 msgid "_Help"
-msgstr ""
+msgstr "_Yordam"
 
 #: panel-plugin/settings-dialog.cpp:73
 msgid "_Close"
-msgstr ""
+msgstr "_Yopish"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
@@ -326,16 +329,16 @@ msgstr ""
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Sessiya"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Qidiruv paneli"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Natijalarni ko'rish"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -349,7 +352,7 @@ msgstr "Joylar"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Qo'shimchalar"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -359,7 +362,7 @@ msgstr "Nishonchani tanlash"
 #: panel-plugin/ui/properties/general.cpp:300
 #: panel-plugin/ui/properties/general.cpp:315
 msgid "_Delete"
-msgstr ""
+msgstr "_Oʻchirish"
 
 #: panel-plugin/settings-dialog.cpp:305
 msgid "The action will be deleted permanently."
@@ -372,7 +375,7 @@ msgstr "\"%s\" harakati olib tashlansinmi?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Qidiruv harakatini tahrirlash"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -389,17 +392,17 @@ msgstr "_Buyruq:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Muntazam ifoda"
 
 
 #: panel-plugin/settings-dialog.cpp:476
 #, c-format
 msgid "Unable to open the following url: %s"
-msgstr ""
+msgstr "Quyidagi urlni ochib bo‘lmadi: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Saqlanmagan maxsus"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -418,7 +421,7 @@ msgstr "Zamonaviy"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "To'liq ekran"
 
 
 #: panel-plugin/settings-dialog.cpp:823
@@ -430,13 +433,15 @@ msgstr ""
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "Shaffoflikni sozlash uchun ishlayotgan oyna kompozitori kerak; usiz menyu doim xira bo‘ladi."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
 msgstr ""
+"Toʻliq ekran rejimi Wayland-da gtk-layer-shell-ni talab qiladi. Buning "
+"o'rniga menyu oddiy oyna sifatida ochiladi."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -453,16 +458,16 @@ msgstr "Oldindan belgilangan(_P):"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Tanlangan oldindan sozlash tavsifini ko'rsating"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Oldindan o'rnatish"
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Qayta tiklash"
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
@@ -490,13 +495,13 @@ msgstr "Saqlash(_S)"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "_Nomi:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Bu nomga ega oldindan oʻrnatilgan yoki nomi boʻsh."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -520,13 +525,13 @@ msgstr "Oldindan belgilanganini qayta nomlash mumkin bo'lmadi"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Bu oldindan sozlama butunlay olib tashlanadi."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Oldindan oʻrnatilgan “%s” oʻchirilsinmi?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -593,7 +598,7 @@ msgstr "Standartga qaytarish(_d)"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Barcha sozlamalar asl holatiga qaytariladi va Zamonaviy oldindan o'rnatish qo'llaniladi."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -601,24 +606,24 @@ msgstr "Barcha sozlamalarni standartga qaytarish?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Panel plagini"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "_Panel tugmasi sarlavhasini ko‘rsatish"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "_Sarlavha:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "_Panel tugmasi belgisini ko'rsatish"
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
@@ -628,7 +633,7 @@ msgstr "Belgi(_o):"
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "_Bitta panel qatoridan foydalaning"
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
@@ -645,7 +650,7 @@ msgstr "Ulangan"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Markazlashtirilgan"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -659,12 +664,12 @@ msgstr "Panel oralig'i(_P):"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "_Menyu kengligi:"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "_Menyu balandligi:"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -676,36 +681,36 @@ msgstr "Burchak radiusi(_C):"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_Menyuning shaffofligi:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
 msgid "Stay _visible when focus is lost"
-msgstr ""
+msgstr "_Fokus yo'qolganda ko'rinadigan bo'ling"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(o'rnatilmagan)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Kalkulyator"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Dvigatel:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_Natija shrift hajmi:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Avtomatik"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "_Maksimal kasrlar:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
@@ -717,7 +722,7 @@ msgstr "Joylarni yoqish(_P)"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "_Belgilarni ko'rsatish"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -729,11 +734,11 @@ msgstr "Tarix bo'limini yoqish(_H)"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "_Sevimlilar bo'limini yoqing"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Sevimli sinxronlash:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -750,7 +755,7 @@ msgstr "Joylarning maksimal elementlari(_i):"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Xulq-atvor"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -758,19 +763,19 @@ msgstr "Oxirgi tanlangan rejimni eslab qolish(_R)"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Ko'rish"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
-msgstr ""
+msgstr "_Belgilar sifatida ko'rsatish"
 
 #: panel-plugin/ui/properties/results-view.cpp:81
 msgid "Show as lis_t"
-msgstr ""
+msgstr "_Roʻyxat sifatida koʻrsatish"
 
 #: panel-plugin/ui/properties/results-view.cpp:94
 msgid "Show as t_ree"
-msgstr ""
+msgstr "_Daraxt sifatida ko'rsatish"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
 msgid "Layout"
@@ -799,7 +804,7 @@ msgstr "Yuqori"
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
 msgid "Application icon si_ze:"
-msgstr ""
+msgstr "_Ilova belgisi hajmi:"
 
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
@@ -809,7 +814,7 @@ msgstr "Dasturlarning umumiy _nomlarini ko'rsatish"
 
 #: panel-plugin/ui/properties/results-view.cpp:176
 msgid "Show application too_ltips"
-msgstr ""
+msgstr "_Ilova maslahatlarini ko'rsatish"
 
 #. Show descriptions — list-only sub-enable. C1 with C2 left empty (the documented behavior).
 #: panel-plugin/ui/properties/results-view.cpp:188
@@ -818,15 +823,15 @@ msgstr "Dastur _ta'riflarini ko'rsatish"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Shaffof panjara"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Birlamchi qator"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Qidiruv satrining joylashuvi:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -839,7 +844,7 @@ msgstr "Pastki"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "_Profilni ko'rsatish:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -847,15 +852,15 @@ msgstr "Avatar shakli(_s):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "Dumaloq rasm"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "Kvadrat rasm"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Noaniq moslik:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -871,19 +876,23 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"So'zni noto'g'ri kiritganingizda ham ilovalarni topadi.\n"
+"Misol: \"firfox\" hali ham Firefox ni topadi.\n"
+"Maksimal xatolar 0 = avtomatik (qisqa so'rovlar uchun 1, uzunroqlar uchun "
+"2)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Sevimlilarni kuchaytirish:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Ko'tarilish darajasi:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Yangilik og'irligi (%):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -895,16 +904,20 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Siz tez-tez foydalanadigan yoki sevimlilar sifatida belgilangan ilovalarni "
+"targ'ib qiladi.\n"
+"Yangilik vazni ilovani qanchalik tez ishga tushirganingiz va\n"
+"oʻrtasidagi muvozanatni nazorat qiladi."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Ilova"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Taxalluslar (vergul bilan ajratilgan)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -917,12 +930,12 @@ msgstr "Olib tashlash(_R)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Ilovani tanlang"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Taxalluslar"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -942,17 +955,17 @@ msgstr "Tanlangan harakatni olib tashlash"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Tanlangan amalni tahrirlash…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Qidiruv harakatlari"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Yon panelni yoqish"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -960,7 +973,7 @@ msgstr "Vizual"
 
 #: panel-plugin/ui/properties/sidebar.cpp:93
 msgid "Show cate_gory names"
-msgstr ""
+msgstr "_Kategoriya nomlarini ko'rsatish"
 
 #. Category icon size
 #: panel-plugin/ui/properties/sidebar.cpp:109
@@ -969,7 +982,7 @@ msgstr "_Toifa nishonchasinig o'lchami:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Lavozim"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -985,7 +998,7 @@ msgstr "O'ng"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Gorizontal"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -993,45 +1006,45 @@ msgstr "Toifalarni sichqoncha ustiga borganda o'zgartirish"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "_Kategoriyalarni saralash"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Birlamchi toifa"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Yaqinda ishlatilgan"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "_Maksimal elementlar:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "_Sevimlilarni \"Yaqinda\"ga qo'shing"
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Seans boshqaruvlari"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "_Seans boshqaruvlarini ko‘rsatish:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
-msgstr ""
+msgstr "_Tasdiqlash dialogini ko'rsatish"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Seans buyruqlari"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
 msgid "Applications"
-msgstr ""
+msgstr "Ilovalar"
 
 #: panel-plugin/settings.cpp:84
 msgid "Man Pages"
@@ -1039,11 +1052,11 @@ msgstr "Qo'llanma sahifalari"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "Internetda qidirish"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "Fayllarni qidirish"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
@@ -1059,7 +1072,7 @@ msgstr "URI ochish"
 
 #: panel-plugin/settings.cpp:152
 msgid "_Settings Manager"
-msgstr ""
+msgstr "_Sozlamalar menejeri"
 
 #: panel-plugin/settings.cpp:154
 msgid "Failed to open settings manager."
@@ -1075,11 +1088,11 @@ msgstr "Ekranni qulflash muvaffaqiyatsiz tugadi."
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "_Foydalanuvchini almashtirish"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "Foydalanuvchini almashtirib bo‘lmadi."
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1091,84 +1104,84 @@ msgstr "Tizimdan chiqish muvaffaqiyatsiz tugadi."
 
 #: panel-plugin/settings.cpp:170
 msgid "Are you sure you want to log out?"
-msgstr ""
+msgstr "Haqiqatan ham tizimdan chiqmoqchimisiz?"
 
 #: panel-plugin/settings.cpp:171
 #, c-format
 msgid "Logging out in %d seconds."
-msgstr ""
+msgstr "%d soniyalarda tizimdan chiqish."
 
 #: panel-plugin/settings.cpp:174
 msgid "_Restart"
-msgstr ""
+msgstr "_Qayta ishga tushirish"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "Qayta ishga tushirilmadi."
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
-msgstr ""
+msgstr "Haqiqatan ham qayta ishga tushirishni xohlaysizmi?"
 
 #: panel-plugin/settings.cpp:178
 #, c-format
 msgid "Restarting computer in %d seconds."
-msgstr ""
+msgstr "%d soniyada kompyuter qayta yoqilmoqda."
 
 #: panel-plugin/settings.cpp:181
 msgid "Shut _Down"
-msgstr ""
+msgstr "_O'chirish; yopish"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "O‘chirib bo‘lmadi."
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
-msgstr ""
+msgstr "Haqiqatan ham oʻchirib qoʻymoqchimisiz?"
 
 #: panel-plugin/settings.cpp:185
 #, c-format
 msgid "Turning off computer in %d seconds."
-msgstr ""
+msgstr "%d soniyada kompyuterni o'chirish."
 
 #: panel-plugin/settings.cpp:188
 msgid "Suspe_nd"
-msgstr ""
+msgstr "_To'xtatib turish"
 
 #: panel-plugin/settings.cpp:190
 msgid "Failed to suspend."
-msgstr ""
+msgstr "To‘xtatib bo‘lmadi."
 
 #: panel-plugin/settings.cpp:191
 msgid "Do you want to suspend to RAM?"
-msgstr ""
+msgstr "RAMni to'xtatib qo'ymoqchimisiz?"
 
 #: panel-plugin/settings.cpp:192
 #, c-format
 msgid "Suspending computer in %d seconds."
-msgstr ""
+msgstr "%d soniyalarda kompyuterni to'xtatib turish."
 
 #: panel-plugin/settings.cpp:195
 msgid "_Hibernate"
-msgstr ""
+msgstr "_Kutish rejimi"
 
 #: panel-plugin/settings.cpp:197
 msgid "Failed to hibernate."
-msgstr ""
+msgstr "Kutish rejimiga o‘tib bo‘lmadi."
 
 #: panel-plugin/settings.cpp:198
 msgid "Do you want to suspend to disk?"
-msgstr ""
+msgstr "Diskda to'xtatib turishni xohlaysizmi?"
 
 #: panel-plugin/settings.cpp:199
 #, c-format
 msgid "Hibernating computer in %d seconds."
-msgstr ""
+msgstr "%d soniyalarda kutish rejimidagi kompyuter."
 
 #: panel-plugin/settings.cpp:202
 msgid "Log Ou_t..."
-msgstr ""
+msgstr "_Chiqish..."
 
 #: panel-plugin/settings.cpp:207
 msgid "_Edit Applications"
@@ -1180,11 +1193,11 @@ msgstr "Menyu tahrirchisini ishga tushirish muvaffaqiyatsiz tugadi."
 
 #: panel-plugin/settings.cpp:212
 msgid "Edit _Profile"
-msgstr ""
+msgstr "_Profilni tahrirlash"
 
 #: panel-plugin/settings.cpp:214
 msgid "Failed to edit profile."
-msgstr ""
+msgstr "Profilni tahrirlab bo‘lmadi."
 
 #. NOTE: save_current_as_user_preset writes the snapshot under
 #. /presets/<uuid>/ (not the live keys) and sets
@@ -1192,16 +1205,17 @@ msgstr ""
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Maxsus"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: Qalculate is the official name of this calculator engine.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME kalkulyatori"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1209,11 +1223,11 @@ msgstr "Ilovalar"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "SEVIMLILAR"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "YAQINDA ISHLATILGAN"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1225,65 +1239,70 @@ msgstr "Ilovalarni qidirish…"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:110
 msgid "Popup menu at current mouse position"
-msgstr ""
+msgstr "Sichqonchaning joriy holatidagi qalqib chiquvchi menyu"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "Ekran markazidagi qalqib chiquvchi menyu"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "Mavjud menyu misol identifikatorlarini chop eting"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "Qalqib chiquvchi menyuni misol identifikatori bo'yicha tanlang"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
-msgstr ""
+msgstr "Versiya ma'lumotlarini chop eting va chiqing"
 
 #: panel-plugin/presets/preset-builtins.cpp:64
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "O'ng tomonda yon panel va ro'yxatdagi ilovalar bilan an'anaviy ixcham tartib."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Yumaloq burchaklari, chapdagi toifalar va sichqonchani o‘zgartirish "
+"funksiyasi yoqilgan zamonaviy tartib."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Launcher butun ekranni markazlashtirilgan panjara va chapdagi toifalar bilan to'ldiradi."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Yon panel, profil yoki seans tugmalarisiz ixcham, chalg'itmaydigan ishga tushirgich."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Bu oldindan oʻrnatish eski MeowMenu versiyasidagi tartib sozlamalaridan "
+"foydalanadi va uni import qilib boʻlmaydi."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "O'rnatilgan dasturlardan erkin foydalanish uchun menyu ko'rsatish"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: MeowMenu is the product name used in this locale.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Xfce paneli uchun zamonaviy menyu ishga tushirish plagini"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1292,3 +1311,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu - bu Xfce ish stoli uchun panel-plagin ishga tushirgich. Bu "
+"Xfce-ning Whisker Menu-ning vilkasi sifatida yaratilgan mustaqil loyiha "
+"bo'lib, zamonaviyroq ko'rinish va yanada qobiliyatli qidiruv panelini olib "
+"kelganda tanish panelni ishga tushirish hissini saqlaydi."

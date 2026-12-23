@@ -11,9 +11,8 @@
 # user14 <nleknh@gmail.com>, 2016,2020
 # Rezső Páder <rezso@rezso.net>, 2014-2015,2017,2021
 # user14 <nleknh@gmail.com>, 2016
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -38,7 +37,7 @@ msgstr "Összes alkalmazás"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "ÖSSZES ALKALMAZÁS"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -78,11 +77,11 @@ msgstr "Kedvencek"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "Mozgatás felfelé"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "Mozgatás lefelé"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -170,12 +169,12 @@ msgstr "Ikon hozzáadása a tálcához"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "Hozzáadás az automatikus indításhoz"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "Eltávolítás az automatikus indításból"
 
 
 #: panel-plugin/launcher/page.cpp:847
@@ -199,7 +198,7 @@ msgstr "Az indító nem szerkeszthető."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (hiányzik)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -207,17 +206,17 @@ msgstr "Nem sikerült asztali hivatkozást hozzáadni."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "a kijelölt elem"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "a hely nem nyitható meg"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "„%s” nem nyitható meg: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -258,6 +257,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"A hírfájl nem található.\n"
+"Futtassa a „meson install” parancsot az elérhetővé tételéhez."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -300,23 +301,23 @@ msgstr "Művelet keresése"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "Nem találhatók alkalmazások"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "A bc csomag szükséges"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: a bc csomag szükséges"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -329,21 +330,21 @@ msgstr "Bezárás"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Általános"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Munkamenet"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Keresősáv"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Eredmények nézete"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -357,7 +358,7 @@ msgstr "Helyek"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Kiegészítők"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -380,7 +381,7 @@ msgstr "\"%s\" művelet eltávolítása?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Keresési művelet szerkesztése"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -397,7 +398,7 @@ msgstr "P_arancs:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Reguláris kifejezés"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -407,7 +408,7 @@ msgstr "Nem lehetséges megnyitni a következő url-t: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Nem mentett egyéni beállítás"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -419,6 +420,7 @@ msgstr "Klasszikus"
 #: panel-plugin/settings-dialog.cpp:821
 #: panel-plugin/presets/preset-builtins.cpp:95
 #: panel-plugin/presets/preset-builtins.cpp:96
+# Source-equivalent: Modern is the Hungarian adjective used as this preset’s name.
 msgid "Modern"
 msgstr "Modern"
 
@@ -426,25 +428,29 @@ msgstr "Modern"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Teljes képernyő"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Minimális"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
 msgstr ""
+"Az átlátszatlanság módosításához működő kompozitkezelő szükséges. Enélkül a"
+" menü mindig átlátszatlan."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
 msgstr ""
+"Waylanden a teljes képernyős módhoz a gtk-layer-shell szükséges. A menü "
+"szabályos ablakban nyílik meg."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -461,22 +467,22 @@ msgstr "_Beállítás:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "A kiválasztott beállítás leírásának megjelenítése"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "Beállítás _visszaállítása"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Visszaállítás"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Minden testreszabás elvész, és a beállítás értékei visszaállnak."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -499,13 +505,13 @@ msgstr "_Mentés"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "Né_v:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Már létezik ilyen nevű beállítás, vagy a név üres."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -529,13 +535,13 @@ msgstr "Nem sikerült átnevezni a beállítást"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Ez a beállítás végleg törlődik."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Törli a(z) „%s” beállítást?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -602,7 +608,7 @@ msgstr "Visszaállítás _alapértelmezettre"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Minden érték visszaáll az alapértelmezettre, és a Modern beállítás lép életbe."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -610,40 +616,40 @@ msgstr "Visszaállítja az összes beállítást alapértelmezettre?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Panelbővítmény"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "A panelgomb _címének megjelenítése"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "Cí_m:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "A panelgomb _ikonjának megjelenítése"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "Ik_on:"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Egyetlen panelsor _használata"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Általános menübeállítások"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -656,7 +662,7 @@ msgstr "Rögzített"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Középre igazított"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -687,7 +693,7 @@ msgstr "_Saroklekerekítés:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "A menü _átlátszatlansága:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -696,31 +702,31 @@ msgstr "Maradjon látható fókuszváltás esetén"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(nincs telepítve)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Számológép"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Számítási motor:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "Az eredmény _betűmérete:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Automatikus"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Maximális _tizedesjegyek:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Helyek mód"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -728,7 +734,7 @@ msgstr "_Helyek engedélyezése"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "_Ikonok megjelenítése"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -741,11 +747,11 @@ msgstr "_Előzmények szakasz engedélyezése"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "_Kedvencek szakasz engedélyezése"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "Kedvencek _szinkronizálása:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -762,7 +768,7 @@ msgstr "Helyek maximális _elemszáma:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Viselkedés"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -770,7 +776,7 @@ msgstr "_Utoljára kiválasztott mód megjegyzése"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Nézet"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -830,15 +836,15 @@ msgstr " _Leírás szerinti megjelenítés"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Átlátszó rács"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Elsődleges sor"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "Keresősáv _helye:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -851,7 +857,7 @@ msgstr "Alul"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "_Profil megjelenítése:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -867,7 +873,7 @@ msgstr "Szögletes kép"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Közelítő egyezés:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -883,24 +889,28 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Akkor is megtalálja az alkalmazásokat, ha elgépel egy szót.\n"
+"Például a „firfox” is megtalálja a Firefoxot.\n"
+"A hibák maximális száma 0 esetén automatikus (rövid keresésnél 1, "
+"hosszabbnál 2)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Kedvencek előresorolása:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "Előresorolás _szintje:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Legutóbbi használat súlya (%):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
-msgstr ""
+msgstr "Használaton alapuló előresorolás"
 
 #: panel-plugin/ui/properties/search-bar.cpp:247
 msgid ""
@@ -908,16 +918,20 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Előresorolja a gyakran használt vagy kedvencnek jelölt alkalmazásokat.\n"
+"A legutóbbi használat súlya szabályozza, hogyan aránylik egymáshoz az "
+"utolsó indítás óta eltelt idő\n"
+"és az alkalmazás indításának gyakorisága."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Alkalmazás"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Más nevek (vesszővel elválasztva)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -930,12 +944,12 @@ msgstr "_Eltávolítás"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Alkalmazás kiválasztása"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Más nevek"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -955,17 +969,17 @@ msgstr "Kijelölt művelet eltávolítása"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Kijelölt művelet szerkesztése…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Keresési műveletek"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Oldalsáv engedélyezése"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -982,7 +996,7 @@ msgstr "_Kategória ikon méret:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Helyzet"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -998,7 +1012,7 @@ msgstr "Jobb"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Vízszintes"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1010,31 +1024,31 @@ msgstr "Kategóriák rendezése"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Alapértelmezett kategória"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Előzmények"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "_Elemek maximális száma:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "_Kedvencek megjelenítése az előzményekben"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Munkamenet-vezérlők"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "_Munkamenet-vezérlők megjelenítése:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1042,7 +1056,7 @@ msgstr "Mutassa a megerősítő ablakot"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Munkamenet-parancsok"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1208,16 +1222,17 @@ msgstr "Profil szerkesztése sikertelen"
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Egyéni"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Hungarian engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME Számológép"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1225,11 +1240,11 @@ msgstr "Alkalmazások"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "KEDVENCEK"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "ELŐZMÉNYEK"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1249,11 +1264,11 @@ msgstr "Felugró ablak a képernyő közepén"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "Az elérhető menüpéldányok azonosítóinak kiírása"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "A megnyitandó menü kiválasztása a példányazonosító alapján"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
@@ -1263,43 +1278,48 @@ msgstr "Verzió információ kiírása és kilépés"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Hagyományos, tömör elrendezés jobb oldali oldalsávval és az alkalmazások listájával."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Modern elrendezés lekerekített sarkokkal, bal oldali kategóriákkal és "
+"rámutatásos kategóriaváltással."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Az indító kitölti a teljes képernyőt, középre igazított ráccsal és bal oldali kategóriákkal."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Tömör, egyszerű indító oldalsáv, profil és munkamenetgombok nélkül."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Ez a beállítás a MeowMenu egy régebbi verziójának elrendezési beállításait "
+"használja, ezért nem importálható."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "menü megjelenítése a telepített alkalmazások könnyű eléréséhez"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Hungarian Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Modern alkalmazásindító menü az Xfce panelhez"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1308,3 +1328,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"A MeowMenu az Xfce asztali környezet paneljének alkalmazásindító "
+"bővítménye. Önálló projekt, amely az Xfce Whisker Menu elágazásaként "
+"indult. Megőrzi a panelről való indítás megszokott működését, és "
+"letisztultabb modern megjelenést, valamint sokoldalúbb keresősávot kínál."

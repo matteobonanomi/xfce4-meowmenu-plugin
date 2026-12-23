@@ -45,7 +45,6 @@ contains the missing favourites, or add the applications again manually.
 
 Yes — edit the relevant `po/<lang>.po` file, run
 `msgfmt --check --check-format -o /dev/null po/<lang>.po`, and open a pull request.
-The status page
-separates technical validity, translated text, intentional English fallback,
-and fluent review; no language is marked fluent-reviewed before maintainer
-review. See [translation status](translations).
+The status page separates technical validity, accepted coverage, the English
+fallback, and fluent review. No language is marked fluent-reviewed until a
+maintainer records that review. See [translation status](translations).

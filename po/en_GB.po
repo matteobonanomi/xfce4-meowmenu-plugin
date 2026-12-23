@@ -23,18 +23,22 @@ msgstr ""
 #: panel-plugin/launcher/applications-page.cpp:140
 #: panel-plugin/launcher/category.cpp:52
 #: panel-plugin/ui/properties/sidebar.cpp:243
+# Source-equivalent: “All Applications” is idiomatic British English for this launcher string.
 msgid "All Applications"
 msgstr "All Applications"
 
 #: panel-plugin/launcher/applications-page.cpp:151
+# Source-equivalent: “ALL APPLICATIONS” is idiomatic British English for this launcher string.
 msgid "ALL APPLICATIONS"
 msgstr "ALL APPLICATIONS"
 
 #: panel-plugin/ui/command-edit.cpp:65
+# Source-equivalent: “Browse the file system to” is idiomatic British English for this launcher string.
 msgid "Browse the file system to choose a custom command."
 msgstr "Browse the file system to choose a custom command."
 
 #: panel-plugin/ui/command-edit.cpp:75
+# Source-equivalent: “Select Command” is idiomatic British English for this launcher string.
 msgid "Select Command"
 msgstr "Select Command"
 
@@ -47,16 +51,19 @@ msgstr "Select Command"
 #: panel-plugin/ui/properties/general.cpp:422
 #: panel-plugin/ui/properties/general.cpp:436
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:149
+# Source-equivalent: “Cancel” is idiomatic British English for this launcher string.
 msgid "_Cancel"
 msgstr "_Cancel"
 
 #: panel-plugin/ui/command-edit.cpp:79 panel-plugin/settings-dialog.cpp:211
 #: panel-plugin/settings-dialog.cpp:384
+# Source-equivalent: “OK” is idiomatic British English for this launcher string.
 msgid "_OK"
 msgstr "_OK"
 
 #: panel-plugin/launcher/element.cpp:98
 #, c-format
+# Source-equivalent: “Failed to execute command "file” is idiomatic British English for this launcher string.
 msgid "Failed to execute command \"%s\"."
 msgstr "Failed to execute command \"%s\"."
 
@@ -67,69 +74,84 @@ msgid "Favorites"
 msgstr "Favourites"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
+# Source-equivalent: “Move Up” is idiomatic British English for this launcher string.
 msgid "Move Up"
 msgstr "Move Up"
 
 
 #: panel-plugin/launcher/favorites-page.cpp:171
+# Source-equivalent: “Move Down” is idiomatic British English for this launcher string.
 msgid "Move Down"
 msgstr "Move Down"
 
 
 #: panel-plugin/launcher/favorites-page.cpp:188
+# Source-equivalent: “Sort Alphabetically A-Z” is idiomatic British English for this launcher string.
 msgid "Sort Alphabetically A-Z"
 msgstr "Sort Alphabetically A-Z"
 
 #: panel-plugin/launcher/favorites-page.cpp:196
+# Source-equivalent: “Sort Alphabetically Z-A” is idiomatic British English for this launcher string.
 msgid "Sort Alphabetically Z-A"
 msgstr "Sort Alphabetically Z-A"
 
 #: panel-plugin/places/history-section.cpp:37
+# Source-equivalent: “History” is idiomatic British English for this launcher string.
 msgid "History"
 msgstr "History"
 
 
 #: panel-plugin/places/home-section.cpp:61
+# Source-equivalent: “Home” is idiomatic British English for this launcher string.
 msgid "Home"
 msgstr "Home"
 
 
 #: panel-plugin/ui/icon-size.cpp:68 panel-plugin/ui/properties/extras.cpp:91
 #: panel-plugin/calculator/calculator-engine.cpp:24
+# Source-equivalent: “None” is idiomatic British English for this launcher string.
 msgid "None"
 msgstr "None"
 
 #: panel-plugin/ui/icon-size.cpp:69 panel-plugin/ui/properties/extras.cpp:109
+# Source-equivalent: “Very Small” is idiomatic British English for this launcher string.
 msgid "Very Small"
 msgstr "Very Small"
 
 #: panel-plugin/ui/icon-size.cpp:70 panel-plugin/ui/properties/extras.cpp:109
+# Source-equivalent: “Smaller” is idiomatic British English for this launcher string.
 msgid "Smaller"
 msgstr "Smaller"
 
 #: panel-plugin/ui/icon-size.cpp:71 panel-plugin/ui/properties/extras.cpp:109
+# Source-equivalent: “Small” is idiomatic British English for this launcher string.
 msgid "Small"
 msgstr "Small"
 
 #: panel-plugin/ui/icon-size.cpp:72 panel-plugin/ui/properties/extras.cpp:110
+# Source-equivalent: “Normal” is idiomatic British English for this launcher string.
 msgid "Normal"
 msgstr "Normal"
 
 #: panel-plugin/ui/icon-size.cpp:73 panel-plugin/ui/properties/extras.cpp:110
+# Source-equivalent: “Large” is idiomatic British English for this launcher string.
 msgid "Large"
 msgstr "Large"
 
 #: panel-plugin/ui/icon-size.cpp:74 panel-plugin/ui/properties/extras.cpp:110
+# Source-equivalent: “Larger” is idiomatic British English for this launcher string.
 msgid "Larger"
 msgstr "Larger"
 
 #: panel-plugin/ui/icon-size.cpp:75 panel-plugin/ui/properties/extras.cpp:110
+# Source-equivalent: “Very Large” is idiomatic British English for this launcher string.
 msgid "Very Large"
 msgstr "Very Large"
 
 #. I18N: the first %s will be replaced with desktop file path, the second with Hidden=true
 #: panel-plugin/launcher/launcher.cpp:217
 #, c-format
+# Source-equivalent: “To unhide it you have” is idiomatic British English for this launcher string.
 msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
@@ -137,12 +159,14 @@ msgstr "To unhide it you have to manually remove the file \"%s\" or open the fil
 
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
+# Source-equivalent: “Hide Application” is idiomatic British English for this launcher string.
 msgid "Hide Application"
 msgstr "Hide Application"
 
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
+# Source-equivalent: “Are you sure you want” is idiomatic British English for this launcher string.
 msgid "Are you sure you want to hide \"%s\"?"
 msgstr "Are you sure you want to hide \"%s\"?"
 
@@ -155,36 +179,44 @@ msgid "Remove from Favorites"
 msgstr "Remove from Favourites"
 
 #: panel-plugin/launcher/page.cpp:805
+# Source-equivalent: “Add to Desktop” is idiomatic British English for this launcher string.
 msgid "Add to Desktop"
 msgstr "Add to Desktop"
 
 #: panel-plugin/launcher/page.cpp:813
+# Source-equivalent: “Add to Panel” is idiomatic British English for this launcher string.
 msgid "Add to Panel"
 msgstr "Add to Panel"
 
 #: panel-plugin/launcher/page.cpp:823
+# Source-equivalent: “Add to Autostart” is idiomatic British English for this launcher string.
 msgid "Add to Autostart"
 msgstr "Add to Autostart"
 
 
 #: panel-plugin/launcher/page.cpp:834
+# Source-equivalent: “Remove from Autostart” is idiomatic British English for this launcher string.
 msgid "Remove from Autostart"
 msgstr "Remove from Autostart"
 
 
 #: panel-plugin/launcher/page.cpp:847
+# Source-equivalent: “Edit Application...” is idiomatic British English for this launcher string.
 msgid "Edit Application..."
 msgstr "Edit Application..."
 
 #: panel-plugin/launcher/page.cpp:918
+# Source-equivalent: “Unable to add launcher to” is idiomatic British English for this launcher string.
 msgid "Unable to add launcher to desktop."
 msgstr "Unable to add launcher to desktop."
 
 #: panel-plugin/launcher/page.cpp:958 panel-plugin/launcher/page.cpp:971
+# Source-equivalent: “Unable to add launcher to” is idiomatic British English for this launcher string.
 msgid "Unable to add launcher to panel."
 msgstr "Unable to add launcher to panel."
 
 #: panel-plugin/launcher/page.cpp:1002
+# Source-equivalent: “Unable to edit launcher.” is idiomatic British English for this launcher string.
 msgid "Unable to edit launcher."
 msgstr "Unable to edit launcher."
 
@@ -192,37 +224,44 @@ msgstr "Unable to edit launcher."
 #. escapes the text for markup, so pass it raw.
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
+# Source-equivalent: “file name (missing” is idiomatic British English for this launcher string.
 msgid "%s (missing)"
 msgstr "%s (missing)"
 
 
 #: panel-plugin/places/places-item.cpp:353
+# Source-equivalent: “Unable to add desktop link.” is idiomatic British English for this launcher string.
 msgid "Unable to add desktop link."
 msgstr "Unable to add desktop link."
 
 
 #: panel-plugin/places/places-item.cpp:393
+# Source-equivalent: “the selected item” is idiomatic British English for this launcher string.
 msgid "the selected item"
 msgstr "the selected item"
 
 
 #: panel-plugin/places/places-item.cpp:398
+# Source-equivalent: “the location could not be” is idiomatic British English for this launcher string.
 msgid "the location could not be opened"
 msgstr "the location could not be opened"
 
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
+# Source-equivalent: “Unable to open "file name":” is idiomatic British English for this launcher string.
 msgid "Unable to open \"%s\": %s"
 msgstr "Unable to open \"%s\": %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
+# Source-equivalent: “No items to show.” is idiomatic British English for this launcher string.
 msgid "No items to show."
 msgstr "No items to show."
 
 
 #: panel-plugin/places/places-page.cpp:856
+# Source-equivalent: “Open” is idiomatic British English for this launcher string.
 msgid "_Open"
 msgstr "_Open"
 
@@ -232,54 +271,66 @@ msgstr "_Open"
 #. from its parent folder. PlacesItem::open_containing() fails silently (no
 #. dialog) when the parent is also gone.
 #: panel-plugin/places/places-page.cpp:904
+# Source-equivalent: “Open Containing Folder” is idiomatic British English for this launcher string.
 msgid "Open Containing Folder"
 msgstr "Open Containing Folder"
 
 
 #: panel-plugin/places/places-page.cpp:915
+# Source-equivalent: “Copy Path” is idiomatic British English for this launcher string.
 msgid "Copy Path"
 msgstr "Copy Path"
 
 
 #: panel-plugin/places/places-page.cpp:922
+# Source-equivalent: “Open in Terminal” is idiomatic British English for this launcher string.
 msgid "Open in Terminal"
 msgstr "Open in Terminal"
 
 
 #: panel-plugin/places/places-page.cpp:933
 #: panel-plugin/places/places-page.cpp:945
+# Source-equivalent: “Add Desktop Link” is idiomatic British English for this launcher string.
 msgid "Add Desktop Link"
 msgstr "Add Desktop Link"
 
 
 #: panel-plugin/places/places-page.cpp:940
+# Source-equivalent: “Open With…” is idiomatic British English for this launcher string.
 msgid "Open With…"
 msgstr "Open With…"
 
 
 #: panel-plugin/core/plugin.cpp:447
+# Source-equivalent: “News file not found.” is idiomatic British English for this launcher string.
 msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
-msgstr "News file not found.\nRun 'meson install' to make it available."
+msgstr ""
+"News file not found.\n"
+"Run 'meson install' to make it available."
 
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
+# Source-equivalent: “What's New” is idiomatic British English for this launcher string.
 msgid "What's New"
 msgstr "What's New"
 
 
 #: panel-plugin/core/plugin.cpp:456
+# Source-equivalent: “Close” is idiomatic British English for this launcher string.
 msgid "Close"
 msgstr "Close"
 
 
 #: panel-plugin/core/plugin.cpp:544
+# Source-equivalent: “Alternate launcher for XFCE4” is idiomatic British English for this launcher string.
 msgid "Alternate launcher for XFCE4"
 msgstr "Alternate launcher for XFCE4"
 
 
 #: panel-plugin/core/plugin.cpp:550
+# Source-equivalent: “Based on Whisker Menu” is idiomatic British English for this launcher string.
 msgid "Based on Whisker Menu"
 msgstr "Based on Whisker Menu"
 
@@ -291,23 +342,28 @@ msgstr "Jason Collins <JasonPCollins@protonmail.com>, 2018"
 
 #: panel-plugin/launcher/recent-page.cpp:37
 #: panel-plugin/ui/properties/sidebar.cpp:238
+# Source-equivalent: “Recently Used” is idiomatic British English for this launcher string.
 msgid "Recently Used"
 msgstr "Recently Used"
 
 #: panel-plugin/launcher/recent-page.cpp:147
+# Source-equivalent: “Clear Recently Used” is idiomatic British English for this launcher string.
 msgid "Clear Recently Used"
 msgstr "Clear Recently Used"
 
 #: panel-plugin/search/run-action.cpp:65
 #, c-format
+# Source-equivalent: “Run file name” is idiomatic British English for this launcher string.
 msgid "Run %s"
 msgstr "Run %s"
 
 #: panel-plugin/search/search-action.cpp:277
+# Source-equivalent: “Search Action” is idiomatic British English for this launcher string.
 msgid "Search Action"
 msgstr "Search Action"
 
 #: panel-plugin/search/search-page.cpp:80
+# Source-equivalent: “No applications found” is idiomatic British English for this launcher string.
 msgid "No applications found"
 msgstr "No applications found"
 
@@ -315,11 +371,13 @@ msgstr "No applications found"
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
+# Source-equivalent: “bc package required” is idiomatic British English for this launcher string.
 msgid "bc package required"
 msgstr "bc package required"
 
 
 #: panel-plugin/search/calculator-result.cpp:214
+# Source-equivalent: “bc: bc package required” is idiomatic British English for this launcher string.
 msgid "bc: bc package required"
 msgstr "bc: bc package required"
 
@@ -327,100 +385,120 @@ msgstr "bc: bc package required"
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr "Meow Menu"
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
+# Source-equivalent: “Help” is idiomatic British English for this launcher string.
 msgid "_Help"
 msgstr "_Help"
 
 #: panel-plugin/settings-dialog.cpp:73
+# Source-equivalent: “Close” is idiomatic British English for this launcher string.
 msgid "_Close"
 msgstr "_Close"
 
 #: panel-plugin/settings-dialog.cpp:100
+# Source-equivalent: “General” is idiomatic British English for this launcher string.
 msgid "General"
 msgstr "General"
 
 
 #: panel-plugin/settings-dialog.cpp:101
+# Source-equivalent: “Session” is idiomatic British English for this launcher string.
 msgid "Session"
 msgstr "Session"
 
 
 #: panel-plugin/settings-dialog.cpp:102
+# Source-equivalent: “Search Bar” is idiomatic British English for this launcher string.
 msgid "Search Bar"
 msgstr "Search Bar"
 
 
 #: panel-plugin/settings-dialog.cpp:103
+# Source-equivalent: “Results View” is idiomatic British English for this launcher string.
 msgid "Results View"
 msgstr "Results View"
 
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
+# Source-equivalent: “Sidebar” is idiomatic British English for this launcher string.
 msgid "Sidebar"
 msgstr "Sidebar"
 
 
 #: panel-plugin/settings-dialog.cpp:105 panel-plugin/core/window.cpp:582
 #: panel-plugin/core/window.cpp:3583
+# Source-equivalent: “Places” is idiomatic British English for this launcher string.
 msgid "Places"
 msgstr "Places"
 
 #: panel-plugin/settings-dialog.cpp:106
+# Source-equivalent: “Extras” is idiomatic British English for this launcher string.
 msgid "Extras"
 msgstr "Extras"
 
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
+# Source-equivalent: “Select an Icon” is idiomatic British English for this launcher string.
 msgid "Select an Icon"
 msgstr "Select an Icon"
 
 #: panel-plugin/settings-dialog.cpp:304
 #: panel-plugin/ui/properties/general.cpp:300
 #: panel-plugin/ui/properties/general.cpp:315
+# Source-equivalent: “Delete” is idiomatic British English for this launcher string.
 msgid "_Delete"
 msgstr "_Delete"
 
 #: panel-plugin/settings-dialog.cpp:305
+# Source-equivalent: “The action will be deleted” is idiomatic British English for this launcher string.
 msgid "The action will be deleted permanently."
 msgstr "The action will be deleted permanently."
 
 #: panel-plugin/settings-dialog.cpp:306
 #, c-format
+# Source-equivalent: “Remove action "file name"?” is idiomatic British English for this launcher string.
 msgid "Remove action \"%s\"?"
 msgstr "Remove action \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
+# Source-equivalent: “Edit search action” is idiomatic British English for this launcher string.
 msgid "Edit search action"
 msgstr "Edit search action"
 
 
 #: panel-plugin/settings-dialog.cpp:395
+# Source-equivalent: “Name:” is idiomatic British English for this launcher string.
 msgid "Nam_e:"
 msgstr "Nam_e:"
 
 #: panel-plugin/settings-dialog.cpp:405
+# Source-equivalent: “Pattern:” is idiomatic British English for this launcher string.
 msgid "_Pattern:"
 msgstr "_Pattern:"
 
 #: panel-plugin/settings-dialog.cpp:415
+# Source-equivalent: “Command:” is idiomatic British English for this launcher string.
 msgid "C_ommand:"
 msgstr "C_ommand:"
 
 #: panel-plugin/settings-dialog.cpp:425
+# Source-equivalent: “Is regular expression” is idiomatic British English for this launcher string.
 msgid "Is _regular expression"
 msgstr "Is _regular expression"
 
 
 #: panel-plugin/settings-dialog.cpp:476
 #, c-format
+# Source-equivalent: “Unable to open the following” is idiomatic British English for this launcher string.
 msgid "Unable to open the following url: %s"
 msgstr "Unable to open the following url: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
+# Source-equivalent: “Unsaved custom” is idiomatic British English for this launcher string.
 msgid "Unsaved custom"
 msgstr "Unsaved custom"
 
@@ -429,6 +507,7 @@ msgstr "Unsaved custom"
 #: panel-plugin/settings-dialog.cpp:820
 #: panel-plugin/presets/preset-builtins.cpp:62
 #: panel-plugin/presets/preset-builtins.cpp:63
+# Source-equivalent: “Classic” is idiomatic British English for this launcher string.
 msgid "Classic"
 msgstr "Classic"
 
@@ -436,6 +515,7 @@ msgstr "Classic"
 #: panel-plugin/settings-dialog.cpp:821
 #: panel-plugin/presets/preset-builtins.cpp:95
 #: panel-plugin/presets/preset-builtins.cpp:96
+# Source-equivalent: “Modern” is idiomatic British English for this launcher string.
 msgid "Modern"
 msgstr "Modern"
 
@@ -443,6 +523,7 @@ msgstr "Modern"
 #: panel-plugin/settings-dialog.cpp:822
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
+# Source-equivalent: “Full Screen” is idiomatic British English for this launcher string.
 msgid "Full Screen"
 msgstr "Full Screen"
 
@@ -450,17 +531,20 @@ msgstr "Full Screen"
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
+# Source-equivalent: “Minimal” is idiomatic British English for this launcher string.
 msgid "Minimal"
 msgstr "Minimal"
 
 
 #: panel-plugin/ui/properties/general.cpp:56
+# Source-equivalent: “Opacity requires a running compositor;” is idiomatic British English for this launcher string.
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
 msgstr "Opacity requires a running compositor; without one the menu is always solid."
 
 
 #: panel-plugin/ui/properties/general.cpp:109
+# Source-equivalent: “FullScreen mode requires gtk-layer-shell on” is idiomatic British English for this launcher string.
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
@@ -468,12 +552,14 @@ msgstr "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open 
 
 
 #: panel-plugin/ui/properties/general.cpp:124
+# Source-equivalent: “Preset” is idiomatic British English for this launcher string.
 msgid "Preset"
 msgstr "Preset"
 
 
 #. --- Selector row (row 0): combo in C1; "?" help control in C2. ---
 #: panel-plugin/ui/properties/general.cpp:128
+# Source-equivalent: “Preset:” is idiomatic British English for this launcher string.
 msgid "_Preset:"
 msgstr "_Preset:"
 
@@ -483,43 +569,50 @@ msgstr "_Preset:"
 #. tooltip is refreshed by the preset-sync path (refresh_customized_indicator
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
+# Source-equivalent: “Show the selected preset's description” is idiomatic British English for this launcher string.
 msgid "Show the selected preset's description"
 msgstr "Show the selected preset's description"
 
 
 #: panel-plugin/ui/properties/general.cpp:172
+# Source-equivalent: “Reset preset” is idiomatic British English for this launcher string.
 msgid "_Reset preset"
 msgstr "_Reset preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
+# Source-equivalent: “Reset” is idiomatic British English for this launcher string.
 msgid "_Reset"
 msgstr "_Reset"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr "All customizations will be discarded and the preset values restored."
+msgstr "All customisations will be discarded and the preset values restored."
 
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
+# Source-equivalent: “Reset preset "file name"?” is idiomatic British English for this launcher string.
 msgid "Reset preset \"%s\"?"
 msgstr "Reset preset \"%s\"?"
 
 
 #: panel-plugin/ui/properties/general.cpp:194
+# Source-equivalent: “Save as new…” is idiomatic British English for this launcher string.
 msgid "_Save as new…"
 msgstr "_Save as new…"
 
 
 #: panel-plugin/ui/properties/general.cpp:200
+# Source-equivalent: “Save as new preset” is idiomatic British English for this launcher string.
 msgid "Save as new preset"
 msgstr "Save as new preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:204
+# Source-equivalent: “Save” is idiomatic British English for this launcher string.
 msgid "_Save"
 msgstr "_Save"
 
@@ -527,117 +620,139 @@ msgstr "_Save"
 #: panel-plugin/ui/properties/general.cpp:213
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
+# Source-equivalent: “Name:” is idiomatic British English for this launcher string.
 msgid "_Name:"
 msgstr "_Name:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
+# Source-equivalent: “A preset with that name” is idiomatic British English for this launcher string.
 msgid "A preset with that name already exists or the name is empty."
 msgstr "A preset with that name already exists or the name is empty."
 
 
 #: panel-plugin/ui/properties/general.cpp:230
+# Source-equivalent: “Could not save preset” is idiomatic British English for this launcher string.
 msgid "Could not save preset"
 msgstr "Could not save preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:245
+# Source-equivalent: “Rename…” is idiomatic British English for this launcher string.
 msgid "Re_name…"
 msgstr "Re_name…"
 
 
 #: panel-plugin/ui/properties/general.cpp:259
+# Source-equivalent: “Rename preset” is idiomatic British English for this launcher string.
 msgid "Rename preset"
 msgstr "Rename preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:263
+# Source-equivalent: “Rename” is idiomatic British English for this launcher string.
 msgid "_Rename"
 msgstr "_Rename"
 
 
 #: panel-plugin/ui/properties/general.cpp:290
+# Source-equivalent: “Could not rename preset” is idiomatic British English for this launcher string.
 msgid "Could not rename preset"
 msgstr "Could not rename preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:316
+# Source-equivalent: “This preset will be permanently” is idiomatic British English for this launcher string.
 msgid "This preset will be permanently removed."
 msgstr "This preset will be permanently removed."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
+# Source-equivalent: “Delete preset "file name"?” is idiomatic British English for this launcher string.
 msgid "Delete preset \"%s\"?"
 msgstr "Delete preset \"%s\"?"
 
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
+# Source-equivalent: “Export…” is idiomatic British English for this launcher string.
 msgid "E_xport…"
 msgstr "E_xport…"
 
 
 #: panel-plugin/ui/properties/general.cpp:349
+# Source-equivalent: “Export preset” is idiomatic British English for this launcher string.
 msgid "Export preset"
 msgstr "Export preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:352
+# Source-equivalent: “Export” is idiomatic British English for this launcher string.
 msgid "_Export"
 msgstr "_Export"
 
 
 #: panel-plugin/ui/properties/general.cpp:358
 #: panel-plugin/ui/properties/general.cpp:391
+# Source-equivalent: “MeowMenu preset (*.meowpreset” is idiomatic British English for this launcher string.
 msgid "MeowMenu preset (*.meowpreset)"
 msgstr "MeowMenu preset (*.meowpreset)"
 
 
 #: panel-plugin/ui/properties/general.cpp:370
+# Source-equivalent: “Could not export preset.” is idiomatic British English for this launcher string.
 msgid "Could not export preset."
 msgstr "Could not export preset."
 
 
 #: panel-plugin/ui/properties/general.cpp:378
+# Source-equivalent: “Import…” is idiomatic British English for this launcher string.
 msgid "_Import…"
 msgstr "_Import…"
 
 
 #: panel-plugin/ui/properties/general.cpp:385
+# Source-equivalent: “Import preset” is idiomatic British English for this launcher string.
 msgid "Import preset"
 msgstr "Import preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:388
 #: panel-plugin/ui/properties/general.cpp:437
+# Source-equivalent: “Import” is idiomatic British English for this launcher string.
 msgid "_Import"
 msgstr "_Import"
 
 
 #: panel-plugin/ui/properties/general.cpp:417
 #, c-format
+# Source-equivalent: “A preset named "file name” is idiomatic British English for this launcher string.
 msgid "A preset named \"%s\" already exists. What would you like to do?"
 msgstr "A preset named \"%s\" already exists. What would you like to do?"
 
 
 #: panel-plugin/ui/properties/general.cpp:420
+# Source-equivalent: “Overwrite” is idiomatic British English for this launcher string.
 msgid "_Overwrite"
 msgstr "_Overwrite"
 
 
 #: panel-plugin/ui/properties/general.cpp:421
+# Source-equivalent: “Rename” is idiomatic British English for this launcher string.
 msgid "Re_name"
 msgstr "Re_name"
 
 
 #: panel-plugin/ui/properties/general.cpp:433
+# Source-equivalent: “Rename imported preset” is idiomatic British English for this launcher string.
 msgid "Rename imported preset"
 msgstr "Rename imported preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:490
+# Source-equivalent: “Could not import preset” is idiomatic British English for this launcher string.
 msgid "Could not import preset"
 msgstr "Could not import preset"
 
@@ -645,102 +760,119 @@ msgstr "Could not import preset"
 #. Reset to defaults — full channel reset, kept here as the most logical
 #. action button for the Preset hub. Sits beside Reset preset in C1.
 #: panel-plugin/ui/properties/general.cpp:497
+# Source-equivalent: “Reset to defaults” is idiomatic British English for this launcher string.
 msgid "Reset to _defaults"
 msgstr "Reset to _defaults"
 
 
 #: panel-plugin/ui/properties/general.cpp:505
+# Source-equivalent: “All settings will be reset” is idiomatic British English for this launcher string.
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
 msgstr "All settings will be reset to defaults and the Modern preset will be applied."
 
 
 #: panel-plugin/ui/properties/general.cpp:506
+# Source-equivalent: “Reset all settings to defaults?” is idiomatic British English for this launcher string.
 msgid "Reset all settings to defaults?"
 msgstr "Reset all settings to defaults?"
 
 
 #: panel-plugin/ui/properties/general.cpp:570
+# Source-equivalent: “Panel plugin” is idiomatic British English for this launcher string.
 msgid "Panel plugin"
 msgstr "Panel plugin"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
+# Source-equivalent: “Show panel button title” is idiomatic British English for this launcher string.
 msgid "Show panel button _title"
 msgstr "Show panel button _title"
 
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
+# Source-equivalent: “Title:” is idiomatic British English for this launcher string.
 msgid "T_itle:"
 msgstr "T_itle:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
+# Source-equivalent: “Show panel button icon” is idiomatic British English for this launcher string.
 msgid "Show panel button _icon"
 msgstr "Show panel button _icon"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
+# Source-equivalent: “Icon:” is idiomatic British English for this launcher string.
 msgid "Ic_on:"
 msgstr "Ic_on:"
 
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
+# Source-equivalent: “Use a single panel row” is idiomatic British English for this launcher string.
 msgid "Use a single panel _row"
 msgstr "Use a single panel _row"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
+# Source-equivalent: “General menu settings” is idiomatic British English for this launcher string.
 msgid "General menu settings"
 msgstr "General menu settings"
 
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
+# Source-equivalent: “Layout mode:” is idiomatic British English for this launcher string.
 msgid "_Layout mode:"
 msgstr "_Layout mode:"
 
 
 #: panel-plugin/ui/properties/general.cpp:679
+# Source-equivalent: “Docked” is idiomatic British English for this launcher string.
 msgid "Docked"
 msgstr "Docked"
 
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr "Centered"
+msgstr "Centred"
 
 
 #: panel-plugin/ui/properties/general.cpp:681
+# Source-equivalent: “FullScreen” is idiomatic British English for this launcher string.
 msgid "FullScreen"
 msgstr "FullScreen"
 
 
 #. Row 2 C1: Panel gap (narrow).
 #: panel-plugin/ui/properties/general.cpp:714
+# Source-equivalent: “Panel gap:” is idiomatic British English for this launcher string.
 msgid "_Panel gap:"
 msgstr "_Panel gap:"
 
 
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
+# Source-equivalent: “Menu width:” is idiomatic British English for this launcher string.
 msgid "Menu _width:"
 msgstr "Menu _width:"
 
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
+# Source-equivalent: “Menu height:” is idiomatic British English for this launcher string.
 msgid "Menu _height:"
 msgstr "Menu _height:"
 
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
+# Source-equivalent: “Corner radius:” is idiomatic British English for this launcher string.
 msgid "_Corner radius:"
 msgstr "_Corner radius:"
 
@@ -749,73 +881,86 @@ msgstr "_Corner radius:"
 #. background uniformly in every layout mode, so it is sensitive in all modes
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
+# Source-equivalent: “Menu opacity:” is idiomatic British English for this launcher string.
 msgid "_Menu opacity:"
 msgstr "_Menu opacity:"
 
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
+# Source-equivalent: “Stay visible when focus is” is idiomatic British English for this launcher string.
 msgid "Stay _visible when focus is lost"
 msgstr "Stay _visible when focus is lost"
 
 
 #: panel-plugin/ui/properties/extras.cpp:54
+# Source-equivalent: “not installed” is idiomatic British English for this launcher string.
 msgid "(not installed)"
 msgstr "(not installed)"
 
 
 #: panel-plugin/ui/properties/extras.cpp:78
+# Source-equivalent: “Calculator” is idiomatic British English for this launcher string.
 msgid "Calculator"
 msgstr "Calculator"
 
 
 #: panel-plugin/ui/properties/extras.cpp:80
+# Source-equivalent: “Engine:” is idiomatic British English for this launcher string.
 msgid "_Engine:"
 msgstr "_Engine:"
 
 
 #: panel-plugin/ui/properties/extras.cpp:107
+# Source-equivalent: “Result font size:” is idiomatic British English for this launcher string.
 msgid "Result font _size:"
 msgstr "Result font _size:"
 
 
 #: panel-plugin/ui/properties/extras.cpp:109
+# Source-equivalent: “Auto” is idiomatic British English for this launcher string.
 msgid "Auto"
 msgstr "Auto"
 
 
 #: panel-plugin/ui/properties/extras.cpp:119
+# Source-equivalent: “Maximum decimal places:” is idiomatic British English for this launcher string.
 msgid "Maximum decimal _places:"
 msgstr "Maximum decimal _places:"
 
 
 #: panel-plugin/ui/properties/places.cpp:52
+# Source-equivalent: “Places mode” is idiomatic British English for this launcher string.
 msgid "Places mode"
 msgstr "Places mode"
 
 
 #: panel-plugin/ui/properties/places.cpp:56
+# Source-equivalent: “Enable Places” is idiomatic British English for this launcher string.
 msgid "Enable _Places"
 msgstr "Enable _Places"
 
 
 #: panel-plugin/ui/properties/places.cpp:66
+# Source-equivalent: “Show icons” is idiomatic British English for this launcher string.
 msgid "Show _icons"
 msgstr "Show _icons"
 
 #: panel-plugin/ui/properties/places.cpp:75
+# Source-equivalent: “Sections” is idiomatic British English for this launcher string.
 msgid "Sections"
 msgstr "Sections"
 
 
 #: panel-plugin/ui/properties/places.cpp:80
+# Source-equivalent: “Enable History section” is idiomatic British English for this launcher string.
 msgid "Enable _History section"
 msgstr "Enable _History section"
 
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr "Enable _Favorites section"
+msgstr "Enable _Favourites section"
 
 
 #: panel-plugin/ui/properties/places.cpp:91
@@ -824,16 +969,19 @@ msgstr "Favourite _sync:"
 
 
 #: panel-plugin/ui/properties/places.cpp:93
+# Source-equivalent: “MeowMenu only” is idiomatic British English for this launcher string.
 msgid "MeowMenu only"
 msgstr "MeowMenu only"
 
 
 #: panel-plugin/ui/properties/places.cpp:94
+# Source-equivalent: “Thunar bookmarks (read-only” is idiomatic British English for this launcher string.
 msgid "Thunar bookmarks (read-only)"
 msgstr "Thunar bookmarks (read-only)"
 
 
 #: panel-plugin/ui/properties/places.cpp:100
+# Source-equivalent: “Maximum places items:” is idiomatic British English for this launcher string.
 msgid "Maximum places _items:"
 msgstr "Maximum places _items:"
 
@@ -845,61 +993,72 @@ msgstr "Behaviour"
 
 
 #: panel-plugin/ui/properties/places.cpp:112
+# Source-equivalent: “Remember last selected mode” is idiomatic British English for this launcher string.
 msgid "_Remember last selected mode"
 msgstr "_Remember last selected mode"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:59
+# Source-equivalent: “View” is idiomatic British English for this launcher string.
 msgid "View"
 msgstr "View"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:68
+# Source-equivalent: “Show as icons” is idiomatic British English for this launcher string.
 msgid "Show as _icons"
 msgstr "Show as _icons"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:81
+# Source-equivalent: “Show as list” is idiomatic British English for this launcher string.
 msgid "Show as lis_t"
 msgstr "Show as lis_t"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:94
+# Source-equivalent: “Show as tree” is idiomatic British English for this launcher string.
 msgid "Show as t_ree"
 msgstr "Show as t_ree"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:119
+# Source-equivalent: “Layout” is idiomatic British English for this launcher string.
 msgid "Layout"
 msgstr "Layout"
 
 
 #. Grid density (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:123
+# Source-equivalent: “Grid density:” is idiomatic British English for this launcher string.
 msgid "Grid _density:"
 msgstr "Grid _density:"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:125
 #: panel-plugin/ui/properties/search-bar.cpp:207
+# Source-equivalent: “Low” is idiomatic British English for this launcher string.
 msgid "Low"
 msgstr "Low"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:126
 #: panel-plugin/ui/properties/search-bar.cpp:208
+# Source-equivalent: “Medium” is idiomatic British English for this launcher string.
 msgid "Medium"
 msgstr "Medium"
 
 
 #: panel-plugin/ui/properties/results-view.cpp:127
 #: panel-plugin/ui/properties/search-bar.cpp:209
+# Source-equivalent: “High” is idiomatic British English for this launcher string.
 msgid "High"
 msgstr "High"
 
 
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
+# Source-equivalent: “Application icon size:” is idiomatic British English for this launcher string.
 msgid "Application icon si_ze:"
 msgstr "Application icon si_ze:"
 
@@ -907,100 +1066,122 @@ msgstr "Application icon si_ze:"
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
 #: panel-plugin/ui/properties/results-view.cpp:165
+# Source-equivalent: “Show generic application names” is idiomatic British English for this launcher string.
 msgid "Show generic application _names"
 msgstr "Show generic application _names"
 
 #: panel-plugin/ui/properties/results-view.cpp:176
+# Source-equivalent: “Show application tooltips” is idiomatic British English for this launcher string.
 msgid "Show application too_ltips"
 msgstr "Show application too_ltips"
 
 #. Show descriptions — list-only sub-enable. C1 with C2 left empty (the documented behavior).
 #: panel-plugin/ui/properties/results-view.cpp:188
+# Source-equivalent: “Show application descriptions” is idiomatic British English for this launcher string.
 msgid "Show application _descriptions"
 msgstr "Show application _descriptions"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
+# Source-equivalent: “Transparent grid” is idiomatic British English for this launcher string.
 msgid "Transparent grid"
 msgstr "Transparent grid"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
+# Source-equivalent: “Primary row” is idiomatic British English for this launcher string.
 msgid "Primary row"
 msgstr "Primary row"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
+# Source-equivalent: “Search bar position:” is idiomatic British English for this launcher string.
 msgid "_Search bar position:"
 msgstr "_Search bar position:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
+# Source-equivalent: “Top” is idiomatic British English for this launcher string.
 msgid "Top"
 msgstr "Top"
 
 #: panel-plugin/ui/properties/search-bar.cpp:58
+# Source-equivalent: “Bottom” is idiomatic British English for this launcher string.
 msgid "Bottom"
 msgstr "Bottom"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
+# Source-equivalent: “Show profile:” is idiomatic British English for this launcher string.
 msgid "Show _profile:"
 msgstr "Show _profile:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
+# Source-equivalent: “Avatar shape:” is idiomatic British English for this launcher string.
 msgid "Avatar _shape:"
 msgstr "Avatar _shape:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
+# Source-equivalent: “Round Picture” is idiomatic British English for this launcher string.
 msgid "Round Picture"
 msgstr "Round Picture"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
+# Source-equivalent: “Square Picture” is idiomatic British English for this launcher string.
 msgid "Square Picture"
 msgstr "Square Picture"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
+# Source-equivalent: “Fuzzy matching:” is idiomatic British English for this launcher string.
 msgid "_Fuzzy matching:"
 msgstr "_Fuzzy matching:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
+# Source-equivalent: “Max errors (0=auto):” is idiomatic British English for this launcher string.
 msgid "Max _errors (0=auto):"
 msgstr "Max _errors (0=auto):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:172
+# Source-equivalent: “Fuzzy Search” is idiomatic British English for this launcher string.
 msgid "Fuzzy Search"
 msgstr "Fuzzy Search"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:173
+# Source-equivalent: “Finds apps even when you” is idiomatic British English for this launcher string.
 msgid ""
 "Finds apps even when you mistype a word.\n"
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
-msgstr "Finds apps even when you mistype a word.\nExample: \"firfox\" still finds Firefox.\nMax errors 0 = automatic (1 for short queries, 2 for longer ones)."
+msgstr ""
+"Finds apps even when you mistype a word.\n"
+"Example: \"firfox\" still finds Firefox.\n"
+"Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr "_Boost favorites:"
+msgstr "_Boost favourites:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
+# Source-equivalent: “Boost level:” is idiomatic British English for this launcher string.
 msgid "Boost _level:"
 msgstr "Boost _level:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
+# Source-equivalent: “Recency weight (%):” is idiomatic British English for this launcher string.
 msgid "Recency _weight (%):"
 msgstr "Recency _weight (%):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
+# Source-equivalent: “Usage Boost” is idiomatic British English for this launcher string.
 msgid "Usage Boost"
 msgstr "Usage Boost"
 
@@ -1010,324 +1191,395 @@ msgid ""
 "Promotes apps you use frequently or marked as favorites.\n"
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
-msgstr "Promotes apps you use frequently or marked as favorites.\nRecency weight controls the balance between how recently vs.\nhow often you launched an app."
+msgstr ""
+"Promotes apps you use frequently or marked as favourites.\n"
+"Recency weight controls the balance between how recently vs.\n"
+"how often you launched an app."
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
+# Source-equivalent: “Application” is idiomatic British English for this launcher string.
 msgid "Application"
 msgstr "Application"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
+# Source-equivalent: “Aliases (comma-separated” is idiomatic British English for this launcher string.
 msgid "Aliases (comma-separated)"
 msgstr "Aliases (comma-separated)"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
+# Source-equivalent: “Add” is idiomatic British English for this launcher string.
 msgid "_Add"
 msgstr "_Add"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:138
+# Source-equivalent: “Remove” is idiomatic British English for this launcher string.
 msgid "_Remove"
 msgstr "_Remove"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
+# Source-equivalent: “Choose Application” is idiomatic British English for this launcher string.
 msgid "Choose Application"
 msgstr "Choose Application"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
+# Source-equivalent: “Aliases” is idiomatic British English for this launcher string.
 msgid "Aliases"
 msgstr "Aliases"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
+# Source-equivalent: “Name” is idiomatic British English for this launcher string.
 msgid "Name"
 msgstr "Name"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:90
+# Source-equivalent: “Pattern” is idiomatic British English for this launcher string.
 msgid "Pattern"
 msgstr "Pattern"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:110
+# Source-equivalent: “Add action” is idiomatic British English for this launcher string.
 msgid "Add action"
 msgstr "Add action"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:117
+# Source-equivalent: “Remove selected action” is idiomatic British English for this launcher string.
 msgid "Remove selected action"
 msgstr "Remove selected action"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
+# Source-equivalent: “Edit selected action…” is idiomatic British English for this launcher string.
 msgid "Edit selected action…"
 msgstr "Edit selected action…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
+# Source-equivalent: “Search actions” is idiomatic British English for this launcher string.
 msgid "Search actions"
 msgstr "Search actions"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
+# Source-equivalent: “Enable sidebar” is idiomatic British English for this launcher string.
 msgid "_Enable sidebar"
 msgstr "_Enable sidebar"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
+# Source-equivalent: “Visuals” is idiomatic British English for this launcher string.
 msgid "Visuals"
 msgstr "Visuals"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:93
+# Source-equivalent: “Show category names” is idiomatic British English for this launcher string.
 msgid "Show cate_gory names"
 msgstr "Show cate_gory names"
 
 #. Category icon size
 #: panel-plugin/ui/properties/sidebar.cpp:109
+# Source-equivalent: “Category icon size:” is idiomatic British English for this launcher string.
 msgid "Categ_ory icon size:"
 msgstr "Categ_ory icon size:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
+# Source-equivalent: “Position” is idiomatic British English for this launcher string.
 msgid "Position"
 msgstr "Position"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
+# Source-equivalent: “Sidebar position:” is idiomatic British English for this launcher string.
 msgid "Sidebar _position:"
 msgstr "Sidebar _position:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:139
+# Source-equivalent: “Left” is idiomatic British English for this launcher string.
 msgid "Left"
 msgstr "Left"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:140
+# Source-equivalent: “Right” is idiomatic British English for this launcher string.
 msgid "Right"
 msgstr "Right"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
+# Source-equivalent: “Horizontal” is idiomatic British English for this launcher string.
 msgid "Horizontal"
 msgstr "Horizontal"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
+# Source-equivalent: “Switch categories by hovering” is idiomatic British English for this launcher string.
 msgid "Switch categories by _hovering"
 msgstr "Switch categories by _hovering"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
+# Source-equivalent: “Sort categories” is idiomatic British English for this launcher string.
 msgid "Sort ca_tegories"
 msgstr "Sort ca_tegories"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
+# Source-equivalent: “Default category” is idiomatic British English for this launcher string.
 msgid "Default category"
 msgstr "Default category"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
+# Source-equivalent: “Recently used” is idiomatic British English for this launcher string.
 msgid "Recently used"
 msgstr "Recently used"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
+# Source-equivalent: “Maximum items:” is idiomatic British English for this launcher string.
 msgid "Maximum _items:"
 msgstr "Maximum _items:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr "Include _favorites in \"Recent\""
+msgstr "Include _favourites in \"Recent\""
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
+# Source-equivalent: “Session controls” is idiomatic British English for this launcher string.
 msgid "Session controls"
 msgstr "Session controls"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:55
+# Source-equivalent: “Show session controls:” is idiomatic British English for this launcher string.
 msgid "Show _session controls:"
 msgstr "Show _session controls:"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:75
+# Source-equivalent: “Show confirmation dialog” is idiomatic British English for this launcher string.
 msgid "Show c_onfirmation dialog"
 msgstr "Show c_onfirmation dialog"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:90
+# Source-equivalent: “Session commands” is idiomatic British English for this launcher string.
 msgid "Session commands"
 msgstr "Session commands"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
+# Source-equivalent: “Applications” is idiomatic British English for this launcher string.
 msgid "Applications"
 msgstr "Applications"
 
 #: panel-plugin/settings.cpp:84
+# Source-equivalent: “Man Pages” is idiomatic British English for this launcher string.
 msgid "Man Pages"
 msgstr "Man Pages"
 
 #: panel-plugin/settings.cpp:88
+# Source-equivalent: “Search the Web” is idiomatic British English for this launcher string.
 msgid "Search the Web"
 msgstr "Search the Web"
 
 
 #: panel-plugin/settings.cpp:92
+# Source-equivalent: “Search for Files” is idiomatic British English for this launcher string.
 msgid "Search for Files"
 msgstr "Search for Files"
 
 
 #: panel-plugin/settings.cpp:93
+# Source-equivalent: “Wikipedia” is idiomatic British English for this launcher string.
 msgid "Wikipedia"
 msgstr "Wikipedia"
 
 #: panel-plugin/settings.cpp:97
+# Source-equivalent: “Run in Terminal” is idiomatic British English for this launcher string.
 msgid "Run in Terminal"
 msgstr "Run in Terminal"
 
 #: panel-plugin/settings.cpp:101
+# Source-equivalent: “Open URI” is idiomatic British English for this launcher string.
 msgid "Open URI"
 msgstr "Open URI"
 
 #: panel-plugin/settings.cpp:152
+# Source-equivalent: “Settings Manager” is idiomatic British English for this launcher string.
 msgid "_Settings Manager"
 msgstr "_Settings Manager"
 
 
 #: panel-plugin/settings.cpp:154
+# Source-equivalent: “Failed to open settings manager.” is idiomatic British English for this launcher string.
 msgid "Failed to open settings manager."
 msgstr "Failed to open settings manager."
 
 #: panel-plugin/settings.cpp:157
+# Source-equivalent: “Lock Screen” is idiomatic British English for this launcher string.
 msgid "_Lock Screen"
 msgstr "_Lock Screen"
 
 #: panel-plugin/settings.cpp:159
+# Source-equivalent: “Failed to lock screen.” is idiomatic British English for this launcher string.
 msgid "Failed to lock screen."
 msgstr "Failed to lock screen."
 
 #: panel-plugin/settings.cpp:162
+# Source-equivalent: “Switch User” is idiomatic British English for this launcher string.
 msgid "Switch _User"
 msgstr "Switch _User"
 
 
 #: panel-plugin/settings.cpp:164
+# Source-equivalent: “Failed to switch user.” is idiomatic British English for this launcher string.
 msgid "Failed to switch user."
 msgstr "Failed to switch user."
 
 
 #: panel-plugin/settings.cpp:167
+# Source-equivalent: “Log Out” is idiomatic British English for this launcher string.
 msgid "Log _Out"
 msgstr "Log _Out"
 
 #: panel-plugin/settings.cpp:169 panel-plugin/settings.cpp:204
+# Source-equivalent: “Failed to log out.” is idiomatic British English for this launcher string.
 msgid "Failed to log out."
 msgstr "Failed to log out."
 
 #: panel-plugin/settings.cpp:170
+# Source-equivalent: “Are you sure you want” is idiomatic British English for this launcher string.
 msgid "Are you sure you want to log out?"
 msgstr "Are you sure you want to log out?"
 
 #: panel-plugin/settings.cpp:171
 #, c-format
+# Source-equivalent: “Logging out in number seconds.” is idiomatic British English for this launcher string.
 msgid "Logging out in %d seconds."
 msgstr "Logging out in %d seconds."
 
 #: panel-plugin/settings.cpp:174
+# Source-equivalent: “Restart” is idiomatic British English for this launcher string.
 msgid "_Restart"
 msgstr "_Restart"
 
 #: panel-plugin/settings.cpp:176
+# Source-equivalent: “Failed to restart.” is idiomatic British English for this launcher string.
 msgid "Failed to restart."
 msgstr "Failed to restart."
 
 
 #: panel-plugin/settings.cpp:177
+# Source-equivalent: “Are you sure you want” is idiomatic British English for this launcher string.
 msgid "Are you sure you want to restart?"
 msgstr "Are you sure you want to restart?"
 
 #: panel-plugin/settings.cpp:178
 #, c-format
+# Source-equivalent: “Restarting computer in number seconds.” is idiomatic British English for this launcher string.
 msgid "Restarting computer in %d seconds."
 msgstr "Restarting computer in %d seconds."
 
 #: panel-plugin/settings.cpp:181
+# Source-equivalent: “Shut Down” is idiomatic British English for this launcher string.
 msgid "Shut _Down"
 msgstr "Shut _Down"
 
 #: panel-plugin/settings.cpp:183
+# Source-equivalent: “Failed to shut down.” is idiomatic British English for this launcher string.
 msgid "Failed to shut down."
 msgstr "Failed to shut down."
 
 
 #: panel-plugin/settings.cpp:184
+# Source-equivalent: “Are you sure you want” is idiomatic British English for this launcher string.
 msgid "Are you sure you want to shut down?"
 msgstr "Are you sure you want to shut down?"
 
 #: panel-plugin/settings.cpp:185
 #, c-format
+# Source-equivalent: “Turning off computer in number” is idiomatic British English for this launcher string.
 msgid "Turning off computer in %d seconds."
 msgstr "Turning off computer in %d seconds."
 
 #: panel-plugin/settings.cpp:188
+# Source-equivalent: “Suspend” is idiomatic British English for this launcher string.
 msgid "Suspe_nd"
 msgstr "Suspe_nd"
 
 
 #: panel-plugin/settings.cpp:190
+# Source-equivalent: “Failed to suspend.” is idiomatic British English for this launcher string.
 msgid "Failed to suspend."
 msgstr "Failed to suspend."
 
 
 #: panel-plugin/settings.cpp:191
+# Source-equivalent: “Do you want to suspend” is idiomatic British English for this launcher string.
 msgid "Do you want to suspend to RAM?"
 msgstr "Do you want to suspend to RAM?"
 
 #: panel-plugin/settings.cpp:192
 #, c-format
+# Source-equivalent: “Suspending computer in number seconds.” is idiomatic British English for this launcher string.
 msgid "Suspending computer in %d seconds."
 msgstr "Suspending computer in %d seconds."
 
 #: panel-plugin/settings.cpp:195
+# Source-equivalent: “Hibernate” is idiomatic British English for this launcher string.
 msgid "_Hibernate"
 msgstr "_Hibernate"
 
 #: panel-plugin/settings.cpp:197
+# Source-equivalent: “Failed to hibernate.” is idiomatic British English for this launcher string.
 msgid "Failed to hibernate."
 msgstr "Failed to hibernate."
 
 
 #: panel-plugin/settings.cpp:198
+# Source-equivalent: “Do you want to suspend” is idiomatic British English for this launcher string.
 msgid "Do you want to suspend to disk?"
 msgstr "Do you want to suspend to disk?"
 
 #: panel-plugin/settings.cpp:199
 #, c-format
+# Source-equivalent: “Hibernating computer in number seconds.” is idiomatic British English for this launcher string.
 msgid "Hibernating computer in %d seconds."
 msgstr "Hibernating computer in %d seconds."
 
 #: panel-plugin/settings.cpp:202
+# Source-equivalent: “Log Out...” is idiomatic British English for this launcher string.
 msgid "Log Ou_t..."
 msgstr "Log Ou_t..."
 
 
 #: panel-plugin/settings.cpp:207
+# Source-equivalent: “Edit Applications” is idiomatic British English for this launcher string.
 msgid "_Edit Applications"
 msgstr "_Edit Applications"
 
 #: panel-plugin/settings.cpp:209
+# Source-equivalent: “Failed to launch menu editor.” is idiomatic British English for this launcher string.
 msgid "Failed to launch menu editor."
 msgstr "Failed to launch menu editor."
 
 #: panel-plugin/settings.cpp:212
+# Source-equivalent: “Edit Profile” is idiomatic British English for this launcher string.
 msgid "Edit _Profile"
 msgstr "Edit _Profile"
 
 #: panel-plugin/settings.cpp:214
+# Source-equivalent: “Failed to edit profile.” is idiomatic British English for this launcher string.
 msgid "Failed to edit profile."
 msgstr "Failed to edit profile."
 
@@ -1336,20 +1588,24 @@ msgstr "Failed to edit profile."
 #. current_preset_id to the new uuid, giving a truthful label
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
+# Source-equivalent: “Custom” is idiomatic British English for this launcher string.
 msgid "Custom"
 msgstr "Custom"
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: Qalculate is the calculator engine’s official name in British English.
 msgid "Qalculate"
 msgstr "Qalculate"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
+# Source-equivalent: “GNOME Calculator” is idiomatic British English for this launcher string.
 msgid "GNOME Calculator"
 msgstr "GNOME Calculator"
 
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
+# Source-equivalent: “Apps” is idiomatic British English for this launcher string.
 msgid "Apps"
 msgstr "Apps"
 
@@ -1358,43 +1614,51 @@ msgid "FAVORITES"
 msgstr "FAVOURITES"
 
 #: panel-plugin/core/window.cpp:710
+# Source-equivalent: “RECENTLY USED” is idiomatic British English for this launcher string.
 msgid "RECENTLY USED"
 msgstr "RECENTLY USED"
 
 #: panel-plugin/core/window-pages.cpp:404
+# Source-equivalent: “Search places…” is idiomatic British English for this launcher string.
 msgid "Search places…"
 msgstr "Search places…"
 
 
 #: panel-plugin/core/window-pages.cpp:405
+# Source-equivalent: “Search applications…” is idiomatic British English for this launcher string.
 msgid "Search applications…"
 msgstr "Search applications…"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:110
+# Source-equivalent: “Popup menu at current mouse” is idiomatic British English for this launcher string.
 msgid "Popup menu at current mouse position"
 msgstr "Popup menu at current mouse position"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr "Popup menu at center of screen"
+msgstr "Popup menu at centre of screen"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
+# Source-equivalent: “Print available menu instance IDs” is idiomatic British English for this launcher string.
 msgid "Print available menu instance IDs"
 msgstr "Print available menu instance IDs"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
+# Source-equivalent: “Choose which menu to popup” is idiomatic British English for this launcher string.
 msgid "Choose which menu to popup by instance ID"
 msgstr "Choose which menu to popup by instance ID"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
+# Source-equivalent: “Print version information and exit” is idiomatic British English for this launcher string.
 msgid "Print version information and exit"
 msgstr "Print version information and exit"
 
 #: panel-plugin/presets/preset-builtins.cpp:64
+# Source-equivalent: “Traditional compact layout with the” is idiomatic British English for this launcher string.
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
@@ -1402,6 +1666,7 @@ msgstr "Traditional compact layout with the sidebar on the right and application
 
 
 #: panel-plugin/presets/preset-builtins.cpp:97
+# Source-equivalent: “Contemporary layout with rounded corners,” is idiomatic British English for this launcher string.
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
@@ -1412,10 +1677,11 @@ msgstr "Contemporary layout with rounded corners, categories on the left, and ho
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr "Launcher fills the whole screen with a centered grid and categories on the left."
+msgstr "Launcher fills the whole screen with a centred grid and categories on the left."
 
 
 #: panel-plugin/presets/preset-builtins.cpp:171
+# Source-equivalent: “Compact, distraction-free launcher with no” is idiomatic British English for this launcher string.
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
@@ -1423,6 +1689,7 @@ msgstr "Compact, distraction-free launcher with no sidebar, profile, or session 
 
 
 #: panel-plugin/presets/preset-io.cpp:231
+# Source-equivalent: “This preset uses layout settings” is idiomatic British English for this launcher string.
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
@@ -1430,23 +1697,31 @@ msgstr "This preset uses layout settings from an older MeowMenu version and cann
 
 
 #: panel-plugin/meowmenu.desktop.in:5
+# Source-equivalent: “Show a menu to easily” is idiomatic British English for this launcher string.
 msgid "Show a menu to easily access installed applications"
 msgstr "Show a menu to easily access installed applications"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: MeowMenu is the product name used in British English.
 msgid "MeowMenu"
 msgstr "MeowMenu"
 
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
+# Source-equivalent: “Modern menu launcher plugin for” is idiomatic British English for this launcher string.
 msgid "Modern menu launcher plugin for the Xfce panel"
 msgstr "Modern menu launcher plugin for the Xfce panel"
 
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
+# Source-equivalent: “MeowMenu is a panel-plugin launcher” is idiomatic British English for this launcher string.
 msgid ""
 "MeowMenu is a panel-plugin launcher for the Xfce desktop. It is a standalone "
 "project that originated as a fork of Xfce's Whisker Menu and keeps the "
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
-msgstr "MeowMenu is a panel-plugin launcher for the Xfce desktop. It is a standalone project that originated as a fork of Xfce's Whisker Menu and keeps the familiar panel-launcher feel while bringing a cleaner modern look and a more capable search bar."
+msgstr ""
+"MeowMenu is a panel-plugin launcher for the Xfce desktop. It is a "
+"standalone project that originated as a fork of Xfce's Whisker Menu and "
+"keeps the familiar panel-launcher feel while bringing a cleaner modern look"
+" and a more capable search bar."

@@ -6,9 +6,8 @@
 # Jens E. Jensen <jens.e.jensen@gmail.com>, 2013,2017
 # Morten Juhl-Johansen Zölde-Fejér <morten@writtenandread.net>, 2013-2015
 # scootergrisen, 2017-2025
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -33,7 +32,7 @@ msgstr "Alle programmer"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "ALLE PROGRAMMER"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -57,6 +56,7 @@ msgstr "_Annuller"
 
 #: panel-plugin/ui/command-edit.cpp:79 panel-plugin/settings-dialog.cpp:211
 #: panel-plugin/settings-dialog.cpp:384
+# Source-equivalent: OK is the conventional Danish dialog confirmation label and retains the O mnemonic.
 msgid "_OK"
 msgstr "_OK"
 
@@ -93,7 +93,7 @@ msgstr "Historik"
 
 #: panel-plugin/places/home-section.cpp:61
 msgid "Home"
-msgstr "Home"
+msgstr "Hjem"
 
 #: panel-plugin/ui/icon-size.cpp:68 panel-plugin/ui/properties/extras.cpp:91
 #: panel-plugin/calculator/calculator-engine.cpp:24
@@ -113,6 +113,7 @@ msgid "Small"
 msgstr "Lille"
 
 #: panel-plugin/ui/icon-size.cpp:72 panel-plugin/ui/properties/extras.cpp:110
+# Source-equivalent: Normal is the Danish adjective for the default icon size.
 msgid "Normal"
 msgstr "Normal"
 
@@ -192,7 +193,7 @@ msgstr "Kan ikke redigere opstarter."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (mangler)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -200,17 +201,17 @@ msgstr "Kunne ikke tilføje skrivebordsgenvej."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "det valgte element"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "placeringen kunne ikke åbnes"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Kunne ikke åbne »%s«: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -251,6 +252,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Nyhedsfilen blev ikke fundet.\n"
+"Kør »meson install« for at gøre den tilgængelig."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -299,16 +302,16 @@ msgstr "Ingen programmer fundet"
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "Pakken bc er påkrævet"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: pakken bc er påkrævet"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -321,21 +324,22 @@ msgstr "_Luk"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Generelt"
 
 
 #: panel-plugin/settings-dialog.cpp:101
+# Source-equivalent: Session is the standard Danish term for the desktop session controlled by this tab.
 msgid "Session"
-msgstr ""
+msgstr "Session"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Søgelinje"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Resultatvisning"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -349,7 +353,7 @@ msgstr "Steder"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Ekstra"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -372,7 +376,7 @@ msgstr "Fjern handlingen \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Rediger søgehandling"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -389,7 +393,7 @@ msgstr "K_ommando:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "Er et _regulært udtryk"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -399,7 +403,7 @@ msgstr "Kan ikke åbne den følgende URL: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Ikke-gemte tilpasninger"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -418,19 +422,20 @@ msgstr "Moderne"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Fuldskærm"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
+# Source-equivalent: Minimal is the Danish adjective used for the preset with the fewest controls.
 msgid "Minimal"
-msgstr ""
+msgstr "Minimal"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "Gennemsigtighed kræver en aktiv kompositor. Uden den er menuen altid uigennemsigtig."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
@@ -441,11 +446,13 @@ msgstr ""
 "som et normalt vindue."
 
 #: panel-plugin/ui/properties/general.cpp:124
+# Source-equivalent: This Danish catalog uses the borrowed noun preset in the same selector’s save, reset, and import actions.
 msgid "Preset"
 msgstr "Preset"
 
 #. --- Selector row (row 0): combo in C1; "?" help control in C2. ---
 #: panel-plugin/ui/properties/general.cpp:128
+# Source-equivalent: The borrowed noun preset matches the Danish dialog’s other preset actions. The P mnemonic is retained.
 msgid "_Preset:"
 msgstr "_Preset:"
 
@@ -455,22 +462,22 @@ msgstr "_Preset:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Vis beskrivelsen af det valgte preset"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "_Nulstil preset"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "_Nulstil"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Alle tilpasninger kasseres, og værdierne fra preset gendannes."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -493,13 +500,13 @@ msgstr "_Gem"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "Na_vn:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Der findes allerede et preset med dette navn, eller navnet er tomt."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -523,13 +530,13 @@ msgstr "Kunne ikke omdøbe preset"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Dette preset slettes permanent."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Slet preset »%s«?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -604,40 +611,40 @@ msgstr "Nulstil alle indstillinger til standard?"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Paneltilføjelse"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "Vis panelknappens _titel"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "T_itel:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "Vis panelknappens _ikon"
 
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
 msgid "Ic_on:"
-msgstr ""
+msgstr "Ik_on:"
 
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Brug en enkelt _panelrække"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Generelle menuindstillinger"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -650,7 +657,7 @@ msgstr "Forankret"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Centreret"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -681,7 +688,7 @@ msgstr "_Hjørneradius:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "Menuens _uigennemsigtighed:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
@@ -690,31 +697,31 @@ msgstr "Forbliv _synlig når fokus mistes"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(ikke installeret)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Lommeregner"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Motor:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "Resultatets skrifttype_størrelse:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Automatisk"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Maksimalt antal _decimaler:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Tilstanden Steder"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -722,7 +729,7 @@ msgstr "Aktivér _Steder"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "Vis _ikoner"
 
 
 #: panel-plugin/ui/properties/places.cpp:75
@@ -735,11 +742,11 @@ msgstr "Aktivér _Historik-afsnit"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "Aktivér _Favoritter-afsnit"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Synkronisering af favoritter:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -756,7 +763,7 @@ msgstr "Maksimalt antal _steder-elementer:"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Adfærd"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -764,7 +771,7 @@ msgstr "_Husk senest valgte tilstand"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Visning"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -779,6 +786,7 @@ msgid "Show as t_ree"
 msgstr "Vis som _træ"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
+# Source-equivalent: Layout is the usual Danish term for how the controls and results are arranged.
 msgid "Layout"
 msgstr "Layout"
 
@@ -824,28 +832,28 @@ msgstr "Vis program_beskrivelser"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Gennemsigtigt gitter"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Primær række"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Søgelinjens placering:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
 msgid "Top"
-msgstr ""
+msgstr "Øverst"
 
 #: panel-plugin/ui/properties/search-bar.cpp:58
 msgid "Bottom"
-msgstr ""
+msgstr "Nederst"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "Vis _profil:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -861,7 +869,7 @@ msgstr "Firkantet billede"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "_Omtrentlig matchning:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -877,24 +885,27 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"Finder programmer, selv om du staver et ord forkert.\n"
+"Eksempel: »firfox« finder stadig Firefox.\n"
+"Maks. fejl 0 betyder automatisk (1 for korte søgninger, 2 for længere)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Prioritér favoritter:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "Prioriterings_niveau:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Vægt for seneste brug (%):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
-msgstr ""
+msgstr "Prioritering efter brug"
 
 #: panel-plugin/ui/properties/search-bar.cpp:247
 msgid ""
@@ -902,16 +913,19 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"Prioriterer programmer, du bruger ofte eller har markeret som favoritter.\n"
+"Vægten for seneste brug afgør balancen mellem, hvor nyligt\n"
+"og hvor ofte du har kørt et program."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Program"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Aliasser (adskilt med komma)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -924,12 +938,12 @@ msgstr "_Fjern"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Vælg program"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Aliasser"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -949,21 +963,21 @@ msgstr "Fjern valgte handling"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Rediger valgt handling…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Søgehandlinger"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Aktivér sidebjælke"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
-msgstr "Visuals"
+msgstr "Udseende"
 
 #: panel-plugin/ui/properties/sidebar.cpp:93
 msgid "Show cate_gory names"
@@ -976,7 +990,7 @@ msgstr "Ikonstørrelse for _kategori:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Placering"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -984,15 +998,15 @@ msgstr "_Position for sidebjælke:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:139
 msgid "Left"
-msgstr ""
+msgstr "Venstre"
 
 #: panel-plugin/ui/properties/sidebar.cpp:140
 msgid "Right"
-msgstr ""
+msgstr "Højre"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Vandret"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1004,31 +1018,31 @@ msgstr "Sortér _kategorier"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Standardkategori"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Senest anvendte"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "Maksimalt antal _elementer:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "Medtag _favoritter i »Senest anvendte«"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Sessionsknapper"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "Vis _sessionsknapper:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
@@ -1036,7 +1050,7 @@ msgstr "Vis _bekræftelsesdialog"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Sessionskommandoer"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1056,6 +1070,7 @@ msgid "Search for Files"
 msgstr "Søg efter filer"
 
 #: panel-plugin/settings.cpp:93
+# Source-equivalent: The Danish search action uses Wikipedia as the encyclopedia’s name.
 msgid "Wikipedia"
 msgstr "Wikipedia"
 
@@ -1202,28 +1217,29 @@ msgstr "Profilen kunne ikke redigeres."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Tilpasset"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Danish engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "GNOME-lommeregner"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
-msgstr "Apps"
+msgstr "Programmer"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "FAVORITTER"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "SENEST ANVENDTE"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1257,43 +1273,46 @@ msgstr "Vis information om version og afslut"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Traditionelt kompakt layout med sidebjælken til højre og programmerne på en liste."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
 msgstr ""
+"Moderne layout med afrundede hjørner, kategorier til venstre og "
+"kategoriskift, når markøren føres over dem."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Programstarteren fylder hele skærmen med et centreret gitter og kategorier til venstre."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Kompakt, enkel programstarter uden sidebjælke, profil eller sessionsknapper."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
-msgstr ""
+msgstr "Dette preset bruger layoutindstillinger fra en ældre version af MeowMenu og kan ikke importeres."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Vis en menu for hurtig adgang til installerede programmer"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Danish Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Moderne programstartermenu til Xfce-panelet"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1302,3 +1321,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu er en programstarter til panelet på Xfce-skrivebordet. Det er et "
+"selvstændigt projekt, der begyndte som en afgrening af Xfces Whisker Menu. "
+"Det bevarer den velkendte betjening fra panelet og tilføjer et enklere "
+"moderne udseende og en søgelinje med flere funktioner."

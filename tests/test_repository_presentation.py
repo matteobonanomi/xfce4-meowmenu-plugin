@@ -105,6 +105,45 @@ class RepositoryPresentationTest(unittest.TestCase):
                 ["dev/docs/ci.md"],
             )
 
+    def test_localization_assistance_and_automated_fluency_claims_are_rejected(self):
+        assistance = PRESENTATION.localization_claim_violations(
+            "docs/translations.md", "French translations were machine-assisted."
+        )
+        fluent = PRESENTATION.localization_claim_violations(
+            "docs/faq.md", "Automated checks certify French as fluent-reviewed."
+        )
+        self.assertTrue(any("assistance provenance" in error for error in assistance))
+        self.assertTrue(any("automated fluent-quality claim" in error for error in fluent))
+        self.assertEqual(
+            PRESENTATION.localization_claim_violations(
+                "docs/known-limitations.md",
+                "Automated checks do not assign fluent review.",
+            ),
+            [],
+        )
+
+    def test_catalog_header_attribution_is_preserved_and_entry_claims_are_checked(self):
+        catalog = (
+            "# Translators:\n"
+            "# Ada Translator <ada@example.org>, 2026\n"
+            "msgid \"\"\n"
+            "msgstr \"\"\n"
+            "\"Language: fr\\n\"\n"
+            "\"X-Generator: Poedit 3.6\\n\"\n\n"
+            "msgid \"Welcome\"\n"
+            "msgstr \"Bienvenue\"\n"
+        )
+        self.assertEqual(
+            PRESENTATION.localization_claim_violations("po/fr.po", catalog), []
+        )
+        assisted_entry = catalog + (
+            "# The French translation was AI-assisted.\n"
+            "msgid \"Search\"\n"
+            "msgstr \"Rechercher\"\n"
+        )
+        errors = PRESENTATION.localization_claim_violations("po/fr.po", assisted_entry)
+        self.assertTrue(any("assistance provenance" in error for error in errors))
+
     def test_compiled_bug_report_route_is_current(self):
         meson = (ROOT / "meson.build").read_text(encoding="utf-8")
         self.assertIn(

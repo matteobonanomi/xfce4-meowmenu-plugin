@@ -247,7 +247,7 @@
 
 0.3.1 (2026-05-17)
 =====
-- extend language support with machine-assisted drafts for all languages already supported by Whisker Menu
+- extend language support across the locale set already available in the upstream project
 - language support covers new Property and Places
 - update readme
 

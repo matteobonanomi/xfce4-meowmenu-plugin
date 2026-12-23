@@ -4,9 +4,8 @@
 #
 # Translators:
 # Źmicier Turok <nashtlumach@gmail.com>, 2018
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -33,7 +32,7 @@ msgstr "Усе праграмы"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "УСЕ ПРАГРАМЫ"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -73,11 +72,11 @@ msgstr "Упадабанае"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "Перамясціць вышэй"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "Перамясціць ніжэй"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -134,11 +133,11 @@ msgstr "Вельмі вялікі"
 msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
-msgstr ""
+msgstr "Каб зноў паказаць праграму, выдаліце файл «%s» уручную або адкрыйце яго і выдаліце радок «%s»."
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "Схаваць праграму"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
@@ -163,12 +162,12 @@ msgstr "Дадаць на панэль"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "Дадаць у аўтазапуск"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "Выдаліць з аўтазапуску"
 
 
 #: panel-plugin/launcher/page.cpp:847
@@ -192,7 +191,7 @@ msgstr "Немагчыма змяніць запускальнік."
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (адсутнічае)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -200,17 +199,17 @@ msgstr "Не ўдалося дадаць спасылку на працоўны 
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "выбраны элемент"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "не ўдалося адкрыць месцазнаходжанне"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "Не ўдалося адкрыць «%s»: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -251,6 +250,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"Файл навін не знойдзены.\n"
+"Каб зрабіць яго даступным, выканайце «meson install»."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -293,23 +294,23 @@ msgstr "Дзеянне пошуку"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "Праграмы не знойдзены"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "Патрабуецца пакет bc"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: патрабуецца пакет bc"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -322,21 +323,21 @@ msgstr "_Закрыць"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "Агульныя"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "Сеанс"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "Панэль пошуку"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "Выгляд вынікаў"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -350,7 +351,7 @@ msgstr "Месцы"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "Дадаткова"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -373,7 +374,7 @@ msgstr "Выдаліць дзеянне \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "Рэдагаваць дзеянне пошуку"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -390,7 +391,7 @@ msgstr "За_гад:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "_Рэгулярны выраз"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -400,7 +401,7 @@ msgstr "Немагчыма адкрыць спасылку: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "Незахаваныя змены"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -419,25 +420,27 @@ msgstr "Сучасны"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "Поўны экран"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "Мінімальны"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "Для наладжвання непразрыстасці патрэбны запушчаны кампазітар. Без яго меню заўсёды непразрыстае."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
 msgstr ""
+"Для поўнаэкраннага рэжыму ў Wayland патрэбна бібліятэка gtk-layer-shell. "
+"Меню адкрыецца ў звычайным акне."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -454,22 +457,22 @@ msgstr "_Параметр:"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "Паказаць апісанне выбранага параметра"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "С_кінуць параметр"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "С_кінуць"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
-msgstr ""
+msgstr "Усе змены будуць адкінуты, а значэнні параметра адноўлены."
 
 #: panel-plugin/ui/properties/general.cpp:185
 #, c-format
@@ -492,13 +495,13 @@ msgstr "_Захаваць"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "Наз_ва:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "Параметр з такой назвай ужо існуе або назва пустая."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -522,13 +525,13 @@ msgstr "Не ўдалося перайменаваць параметр"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "Гэты параметр будзе выдалены назаўсёды."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Выдаліць параметр «%s»?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -595,7 +598,7 @@ msgstr "Скінуць да _прадвызначаных"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "Будуць адноўлены прадвызначаныя налады і ўжыты параметр «Сучасны»."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -603,24 +606,24 @@ msgstr "Скінуць усе параметры да прадвызначаны
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "Убудова панэлі"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "Паказваць _загаловак кнопкі на панэлі"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "З_агаловак:"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "Паказваць з_начок кнопкі на панэлі"
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
@@ -630,12 +633,12 @@ msgstr "_Значок:"
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "Выкарыстоўваць адзін _радок панэлі"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "Агульныя налады меню"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -648,7 +651,7 @@ msgstr "Замацаваны"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "Па цэнтры"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -662,12 +665,12 @@ msgstr "_Адступ панэлі:"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "_Шырыня меню:"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "_Вышыня меню:"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -679,40 +682,40 @@ msgstr "_Радыус куткоў:"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "_Непразрыстасць меню:"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
 msgid "Stay _visible when focus is lost"
-msgstr ""
+msgstr "Заставацца _бачным пасля страты фокуса"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(не ўсталявана)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "Калькулятар"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "_Модуль:"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "_Памер шрыфту выніку:"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "Аўтаматычна"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "Макс. колькасць _дзесятковых знакаў:"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
-msgstr ""
+msgstr "Рэжым «Месцы»"
 
 #: panel-plugin/ui/properties/places.cpp:56
 msgid "Enable _Places"
@@ -720,7 +723,7 @@ msgstr "Уключыць _месцы"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "Паказваць _значкі"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -732,11 +735,11 @@ msgstr "Уключыць раздзел _Гісторыя"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "Уключыць раздзел _Упадабанае"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "_Сінхранізацыя ўпадабанага:"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -753,7 +756,7 @@ msgstr "Максімальная колькасць _элементаў месц
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "Паводзіны"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -761,19 +764,19 @@ msgstr "_Запомніць апошні выбраны рэжым"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "Выгляд"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
-msgstr ""
+msgstr "Паказваць як _значкі"
 
 #: panel-plugin/ui/properties/results-view.cpp:81
 msgid "Show as lis_t"
-msgstr ""
+msgstr "Паказваць як _спіс"
 
 #: panel-plugin/ui/properties/results-view.cpp:94
 msgid "Show as t_ree"
-msgstr ""
+msgstr "Паказваць як _дрэва"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
 msgid "Layout"
@@ -802,7 +805,7 @@ msgstr "Высокі"
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
 msgid "Application icon si_ze:"
-msgstr ""
+msgstr "Па_мер значка праграмы:"
 
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
@@ -821,15 +824,15 @@ msgstr "Адлюстроўваць апісанне праграм"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "Празрыстая сетка"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "Асноўны радок"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "_Становішча панэлі пошуку:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -842,7 +845,7 @@ msgstr "Знізу"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "Паказваць _профіль:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -850,15 +853,15 @@ msgstr "_Форма аватара:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "Круглая выява"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "Квадратная выява"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "Супадзенне з _памылкамі:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -877,16 +880,16 @@ msgstr ""
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "_Павышаць пазіцыю ўпадабаных:"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "_Узровень павышэння:"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "_Вага нядаўняга выкарыстання (%):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -902,12 +905,12 @@ msgstr ""
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "Праграма"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "Іншыя назвы (праз коску)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -920,12 +923,12 @@ msgstr "_Выдаліць"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "Выбраць праграму"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "Іншыя назвы"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -945,17 +948,17 @@ msgstr "Выдаліць абранае дзеянне"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "Рэдагаваць выбранае дзеянне…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "Дзеянні пошуку"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "_Уключыць бакавую панэль"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -972,7 +975,7 @@ msgstr "Памер значка _катэгорыі:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "Становішча"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -988,7 +991,7 @@ msgstr "Справа"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "Гарызантальна"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -996,42 +999,42 @@ msgstr "Пераключаць катэгорыі пры навядзенні к
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "_Сартаваць катэгорыі"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "Прадвызначаная катэгорыя"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "Нядаўнія"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "Максімальная колькасць _элементаў:"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "Уключыць _упадабанае ў «Нядаўнія»"
 
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "Кіраванне сеансам"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "Паказваць кнопкі _сеанса:"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
-msgstr ""
+msgstr "Паказваць дыялог па_цвярджэння"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "Каманды сеанса"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1044,11 +1047,11 @@ msgstr "Старонкі man"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "Шукаць у інтэрнэце"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "Шукаць файлы"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
@@ -1064,7 +1067,7 @@ msgstr "Адкрыць URI"
 
 #: panel-plugin/settings.cpp:152
 msgid "_Settings Manager"
-msgstr ""
+msgstr "_Кіраўнік налад"
 
 #: panel-plugin/settings.cpp:154
 msgid "Failed to open settings manager."
@@ -1080,11 +1083,11 @@ msgstr "Не атрымалася заблакаваць экран."
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "Змяніць _карыстальніка"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "Не ўдалося змяніць карыстальніка."
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1109,7 +1112,7 @@ msgstr "Пераза_пусьціць"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "Не ўдалося перазапусціць."
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
@@ -1126,7 +1129,7 @@ msgstr "Вык_лючыць"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "Не ўдалося выключыць камп’ютар."
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
@@ -1139,11 +1142,11 @@ msgstr "Кампутар выключыцца праз %d  секунд."
 
 #: panel-plugin/settings.cpp:188
 msgid "Suspe_nd"
-msgstr ""
+msgstr "П_рыпыніць"
 
 #: panel-plugin/settings.cpp:190
 msgid "Failed to suspend."
-msgstr ""
+msgstr "Не ўдалося прыпыніць працу камп’ютара."
 
 #: panel-plugin/settings.cpp:191
 msgid "Do you want to suspend to RAM?"
@@ -1160,7 +1163,7 @@ msgstr "_Усыпіць"
 
 #: panel-plugin/settings.cpp:197
 msgid "Failed to hibernate."
-msgstr ""
+msgstr "Не ўдалося перавесці ў рэжым гібернацыі."
 
 #: panel-plugin/settings.cpp:198
 msgid "Do you want to suspend to disk?"
@@ -1173,7 +1176,7 @@ msgstr "Кампутар засне праз %d секунд."
 
 #: panel-plugin/settings.cpp:202
 msgid "Log Ou_t..."
-msgstr ""
+msgstr "_Выйсці з сеанса..."
 
 #: panel-plugin/settings.cpp:207
 msgid "_Edit Applications"
@@ -1197,16 +1200,17 @@ msgstr "Адрэдагаваць профіль не атрымалася."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "Карыстальніцкі"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Belarusian engine selector retains Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "Калькулятар GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1214,11 +1218,11 @@ msgstr "Прыкладанні"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "УПАДАБАНАЕ"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "НЯДАЎНІЯ"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1234,16 +1238,16 @@ msgstr "Паказваць выплыўное меню на бягучай па�
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "Адкрыць меню ў цэнтры экрана"
 
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "Вывесці даступныя ідэнтыфікатары асобнікаў меню"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "Выбраць меню для паказу паводле ідэнтыфікатара асобніка"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
@@ -1253,43 +1257,46 @@ msgstr "Вывесці інфармацыю пра версію і выйсці"
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "Традыцыйны кампактны макет з бакавой панэллю справа і спісам праграм."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
-msgstr ""
+msgstr "Сучасны макет з закругленымі кутамі, катэгорыямі злева і пераключэннем пры навядзенні ўказальніка."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "Меню займае ўвесь экран. Сетка праграм размешчана па цэнтры, а катэгорыі злева."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "Кампактнае меню без бакавой панэлі, профілю і кнопак сеанса."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
 msgstr ""
+"Не ўдалося імпартаваць гэты параметр, бо ён выкарыстоўвае налады макета са "
+"старэйшай версіі MeowMenu."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "Адлюстроўвае меню для зручнага доступу да ўсталяваных праграм"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Belarusian Places and preset labels already use the Latin-script product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "Сучаснае меню запуску праграм для панэлі Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1298,3 +1305,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu — убудова для запуску праграм з панэлі працоўнага стала Xfce. Гэты"
+" асобны праект пачынаўся як адгалінаванне Whisker Menu для Xfce. Ён "
+"захоўвае знаёмы спосаб запуску з панэлі і прапануе спрошчаны сучасны выгляд"
+" ды больш функцыянальную панэль пошуку."

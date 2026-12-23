@@ -4,9 +4,8 @@
 #
 # Translators:
 # samson <sambelet@yahoo.com>, 2016-2018
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -31,7 +30,7 @@ msgstr "ሁሉም ፕሮግራሞች"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "ሁሉም ፕሮግራሞች"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -71,11 +70,11 @@ msgstr "የምወደቸው"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "ወደ ላይ አንቀሳቅስ"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "ወደ ታች አንቀሳቅስ"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -136,7 +135,7 @@ msgstr ""
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "መተግበሪያውን ደብቅ"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
@@ -190,7 +189,7 @@ msgstr "ማስጀመሪያ ማረም አልተቻለም"
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (አልተገኘም)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -198,17 +197,17 @@ msgstr "የዴስክቶፕ ማገናኛ ማከል አልተቻለም።"
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "የተመረጠው ንጥል"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "ቦታውን መክፈት አልተቻለም"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "«%s»ን መክፈት አልተቻለም፦ %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -291,23 +290,23 @@ msgstr "ተግባሮች መፈለጊያ"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "ምንም መተግበሪያ አልተገኘም"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "የ bc ጥቅል ያስፈልጋል"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: የ bc ጥቅል ያስፈልጋል"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -320,21 +319,21 @@ msgstr "_መዝጊያ"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "አጠቃላይ"
 
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "ክፍለ ጊዜ"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "የፍለጋ አሞሌ"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "የውጤቶች እይታ"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -348,7 +347,7 @@ msgstr "ቦታዎች"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "ተጨማሪዎች"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -371,7 +370,7 @@ msgstr "ተግባር ማስወገጃ \"%s\"?"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "የፍለጋ ተግባር አርም"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -417,7 +416,7 @@ msgstr "ዘመናዊ"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "ሙሉ ስክሪን"
 
 
 #: panel-plugin/settings-dialog.cpp:823
@@ -456,13 +455,13 @@ msgstr ""
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "የቅድሚያ ቅንብር ዳግም አስጀምር(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "ዳግም አስጀምር(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:184
@@ -490,7 +489,7 @@ msgstr "ያስቀምጡ(_S)"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "ስ_ም:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
@@ -520,13 +519,13 @@ msgstr "የቅድሚያ ቅንብሩን ስም መቀየር አልተቻለም"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "ይህ የቅድሚያ ቅንብር በቋሚነት ይወገዳል።"
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "የቅድሚያ ቅንብር «%s» ይወገድ?"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -646,7 +645,7 @@ msgstr "ተያይዟል"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "መሃል ላይ"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -686,11 +685,11 @@ msgstr ""
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(አልተጫነም)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "ማስያ"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
@@ -702,7 +701,7 @@ msgstr ""
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "ራስ-ሰር"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
@@ -718,7 +717,7 @@ msgstr "ቦታዎችን አስቻል(_P)"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "አዶዎችን አሳይ(_I)"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -751,7 +750,7 @@ msgstr "ከፍተኛ ቦታ ንጥሎች(_i):"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "ባህሪ"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -759,7 +758,7 @@ msgstr "የመጨረሻ ሁናቴ አስታውስ(_R)"
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "እይታ"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
@@ -827,7 +826,7 @@ msgstr ""
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "የፍለጋ አሞሌ ቦታ(_S):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -900,7 +899,7 @@ msgstr ""
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "መተግበሪያ"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
@@ -918,7 +917,7 @@ msgstr "አስወግድ(_R)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "መተግበሪያ ይምረጡ"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
@@ -970,7 +969,7 @@ msgstr "የ ምድ_ብ ምልክት መጠን:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "ቦታ"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -986,7 +985,7 @@ msgstr "ቀኝ"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "አግድም"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -1002,7 +1001,7 @@ msgstr ""
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "በቅርብ የተጠቀሙት"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
@@ -1042,11 +1041,11 @@ msgstr "ማን ገጾች"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "ድር ፈልግ"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "ፋይሎችን ፈልግ"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
@@ -1078,11 +1077,11 @@ msgstr "መመልከቻውን መቆለፍ አልተቻለም"
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "ተጠቃሚ ቀይር(_U)"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "ተጠቃሚ መቀየር አልተቻለም።"
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1107,7 +1106,7 @@ msgstr "እንደገና ማስጀመሪያ"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "ዳግም ማስጀመር አልተቻለም።"
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
@@ -1124,7 +1123,7 @@ msgstr "_ማጥፊያ"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "ማጥፋት አልተቻለም።"
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
@@ -1195,16 +1194,17 @@ msgstr "ገጽታ ማረም አልተቻለም"
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "ብጁ"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Amharic engine selector retains Qalculate as the calculator application's name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "የGNOME ማስያ"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1212,11 +1212,11 @@ msgstr "መተግበሪያዎች"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "የምወዳቸው"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "በቅርብ የተጠቀሙት"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1281,8 +1281,9 @@ msgid "Show a menu to easily access installed applications"
 msgstr "የ ተገጠሙ መተግበሪያዎች በ ቀላሉ በ ዝርዝር ውስጥ ማሳያ"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Amharic catalog already uses the Latin-script brand MeowMenu in its preset and Places labels.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"

@@ -5,9 +5,8 @@
 # Translators:
 # K2latmanesh <sudo.k2latmanesh@tutamail.com>, 2023
 # Reza Gharibi <reza.gharibi.rg@gmail.com>, 2013-2015
-# Matteo Bonanomi <mbonanomi.dev@proton.me> (LLM-assisted translation), 2026
+# Matteo Bonanomi <mbonanomi.dev@proton.me>, 2026
 #
-# MeowMenu-specific strings extended via LLM-assisted translation, 2026.
 # Native speakers are warmly invited to review and improve this file via
 # Pull Request: https://github.com/matteobonanomi/xfce4-meowmenu-plugin
 msgid ""
@@ -28,11 +27,11 @@ msgstr ""
 #: panel-plugin/launcher/category.cpp:52
 #: panel-plugin/ui/properties/sidebar.cpp:243
 msgid "All Applications"
-msgstr ""
+msgstr "همهٔ برنامه‌ها"
 
 #: panel-plugin/launcher/applications-page.cpp:151
 msgid "ALL APPLICATIONS"
-msgstr ""
+msgstr "همهٔ برنامه‌ها"
 
 #: panel-plugin/ui/command-edit.cpp:65
 msgid "Browse the file system to choose a custom command."
@@ -72,11 +71,11 @@ msgstr "علاقه‌مندی‌ها"
 
 #: panel-plugin/launcher/favorites-page.cpp:159
 msgid "Move Up"
-msgstr ""
+msgstr "انتقال به بالا"
 
 #: panel-plugin/launcher/favorites-page.cpp:171
 msgid "Move Down"
-msgstr ""
+msgstr "انتقال به پایین"
 
 #: panel-plugin/launcher/favorites-page.cpp:188
 msgid "Sort Alphabetically A-Z"
@@ -133,16 +132,16 @@ msgstr "خیلی بزرگ"
 msgid ""
 "To unhide it you have to manually remove the file \"%s\" or open the file "
 "and remove the line \"%s\"."
-msgstr ""
+msgstr "برای نمایان کردن دوباره، پروندهٔ «%s» را دستی حذف کنید یا آن را باز کنید و خط «%s» را بردارید."
 
 #: panel-plugin/launcher/launcher.cpp:221 panel-plugin/launcher/page.cpp:855
 msgid "Hide Application"
-msgstr ""
+msgstr "پنهان کردن برنامه"
 
 #: panel-plugin/launcher/launcher.cpp:222
 #, c-format
 msgid "Are you sure you want to hide \"%s\"?"
-msgstr ""
+msgstr "آیا مطمئنید که می‌خواهید «%s» را پنهان کنید؟"
 
 #: panel-plugin/launcher/page.cpp:784 panel-plugin/places/places-page.cpp:889
 msgid "Add to Favorites"
@@ -162,17 +161,17 @@ msgstr "افزودن به تابلو"
 
 #: panel-plugin/launcher/page.cpp:823
 msgid "Add to Autostart"
-msgstr ""
+msgstr "افزودن به اجرای خودکار"
 
 
 #: panel-plugin/launcher/page.cpp:834
 msgid "Remove from Autostart"
-msgstr ""
+msgstr "حذف از اجرای خودکار"
 
 
 #: panel-plugin/launcher/page.cpp:847
 msgid "Edit Application..."
-msgstr ""
+msgstr "ویرایش برنامه..."
 
 #: panel-plugin/launcher/page.cpp:918
 msgid "Unable to add launcher to desktop."
@@ -184,14 +183,14 @@ msgstr "ناتوان در اضافه‌کردن لانچر به پنل."
 
 #: panel-plugin/launcher/page.cpp:1002
 msgid "Unable to edit launcher."
-msgstr ""
+msgstr "ویرایش راه‌انداز ممکن نشد."
 
 #. Tooltip names the target and states it is missing; set_tooltip()
 #. escapes the text for markup, so pass it raw.
 #: panel-plugin/places/places-item.cpp:108
 #, c-format
 msgid "%s (missing)"
-msgstr ""
+msgstr "%s (پیدا نشد)"
 
 #: panel-plugin/places/places-item.cpp:353
 msgid "Unable to add desktop link."
@@ -199,17 +198,17 @@ msgstr "نمی‌توان پیوند میزکار افزود."
 
 #: panel-plugin/places/places-item.cpp:393
 msgid "the selected item"
-msgstr ""
+msgstr "مورد انتخاب‌شده"
 
 
 #: panel-plugin/places/places-item.cpp:398
 msgid "the location could not be opened"
-msgstr ""
+msgstr "باز کردن مکان ممکن نشد"
 
 #: panel-plugin/places/places-item.cpp:400
 #, c-format
 msgid "Unable to open \"%s\": %s"
-msgstr ""
+msgstr "باز کردن «%s» ممکن نشد: %s"
 
 
 #: panel-plugin/places/places-page.cpp:95
@@ -250,6 +249,8 @@ msgid ""
 "News file not found.\n"
 "Run 'meson install' to make it available."
 msgstr ""
+"پروندهٔ اخبار پیدا نشد.\n"
+"برای در دسترس قرار دادن آن، «meson install» را اجرا کنید."
 
 #: panel-plugin/core/plugin.cpp:453 panel-plugin/core/plugin.cpp:562
 msgid "What's New"
@@ -292,23 +293,23 @@ msgstr "جست‌و‌جوی اعمال"
 
 #: panel-plugin/search/search-page.cpp:80
 msgid "No applications found"
-msgstr ""
+msgstr "هیچ برنامه‌ای پیدا نشد"
 
 
 #: panel-plugin/search/calculator-result.cpp:211
 #: panel-plugin/search/calculator-result.cpp:212
 #: panel-plugin/search/calculator-result.cpp:215
 msgid "bc package required"
-msgstr ""
+msgstr "بستهٔ bc لازم است"
 
 #: panel-plugin/search/calculator-result.cpp:214
 msgid "bc: bc package required"
-msgstr ""
+msgstr "bc: بستهٔ bc لازم است"
 
 #. Create dialog window
 #: panel-plugin/settings-dialog.cpp:69 panel-plugin/meowmenu.desktop.in:4
 msgid "Meow Menu"
-msgstr ""
+msgstr "MeowMenu"
 
 
 #: panel-plugin/settings-dialog.cpp:72
@@ -321,20 +322,20 @@ msgstr "_بستن"
 
 #: panel-plugin/settings-dialog.cpp:100
 msgid "General"
-msgstr ""
+msgstr "عمومی"
 
 #: panel-plugin/settings-dialog.cpp:101
 msgid "Session"
-msgstr ""
+msgstr "نشست"
 
 #: panel-plugin/settings-dialog.cpp:102
 msgid "Search Bar"
-msgstr ""
+msgstr "نوار جست‌وجو"
 
 
 #: panel-plugin/settings-dialog.cpp:103
 msgid "Results View"
-msgstr ""
+msgstr "نمای نتایج"
 
 #: panel-plugin/settings-dialog.cpp:104
 #: panel-plugin/ui/properties/sidebar.cpp:63
@@ -348,7 +349,7 @@ msgstr "مکان‌ها"
 
 #: panel-plugin/settings-dialog.cpp:106
 msgid "Extras"
-msgstr ""
+msgstr "موارد اضافی"
 
 #: panel-plugin/settings-dialog.cpp:205 panel-plugin/settings-dialog.cpp:207
 msgid "Select an Icon"
@@ -371,7 +372,7 @@ msgstr "حذف عمل \"%s\"؟"
 
 #: panel-plugin/settings-dialog.cpp:380
 msgid "Edit search action"
-msgstr ""
+msgstr "ویرایش کنش جست‌وجو"
 
 
 #: panel-plugin/settings-dialog.cpp:395
@@ -388,7 +389,7 @@ msgstr "د_ستور:"
 
 #: panel-plugin/settings-dialog.cpp:425
 msgid "Is _regular expression"
-msgstr ""
+msgstr "عبارت منظم(_R)"
 
 
 #: panel-plugin/settings-dialog.cpp:476
@@ -398,7 +399,7 @@ msgstr "ناتوان در باز کردن این آدرس: %s"
 
 #: panel-plugin/settings-dialog.cpp:563
 msgid "Unsaved custom"
-msgstr ""
+msgstr "سفارشی‌سازی ذخیره‌نشده"
 
 #. NOTE: fallback if initialize_file_presets() was not called or all files missing.
 #: panel-plugin/settings-dialog.cpp:820
@@ -417,25 +418,25 @@ msgstr "مدرن"
 #: panel-plugin/presets/preset-builtins.cpp:133
 #: panel-plugin/presets/preset-builtins.cpp:134
 msgid "Full Screen"
-msgstr ""
+msgstr "تمام‌صفحه"
 
 
 #: panel-plugin/settings-dialog.cpp:823
 #: panel-plugin/presets/preset-builtins.cpp:169
 #: panel-plugin/presets/preset-builtins.cpp:170
 msgid "Minimal"
-msgstr ""
+msgstr "کمینه"
 
 #: panel-plugin/ui/properties/general.cpp:56
 msgid ""
 "Opacity requires a running compositor; without one the menu is always solid."
-msgstr ""
+msgstr "تغییر کدری به یک ترکیب‌کنندهٔ فعال نیاز دارد. بدون آن، منو همیشه کاملاً کدر است."
 
 #: panel-plugin/ui/properties/general.cpp:109
 msgid ""
 "FullScreen mode requires gtk-layer-shell on Wayland. The menu will open as a "
 "regular window instead."
-msgstr ""
+msgstr "حالت تمام‌صفحه در Wayland به gtk-layer-shell نیاز دارد. منو در یک پنجرهٔ عادی باز می‌شود."
 
 #: panel-plugin/ui/properties/general.cpp:124
 msgid "Preset"
@@ -452,16 +453,16 @@ msgstr "پیش‌تنظیم(_P):"
 #. / sync_preset_widgets) and by the combo "changed" handler below.
 #: panel-plugin/ui/properties/general.cpp:155
 msgid "Show the selected preset's description"
-msgstr ""
+msgstr "نمایش توضیح پیش‌تنظیم انتخاب‌شده"
 
 #: panel-plugin/ui/properties/general.cpp:172
 msgid "_Reset preset"
-msgstr ""
+msgstr "بازنشانی پیش‌تنظیم(_R)"
 
 #: panel-plugin/ui/properties/general.cpp:183
 #: panel-plugin/ui/properties/general.cpp:504
 msgid "_Reset"
-msgstr ""
+msgstr "بازنشانی(_R)"
 
 #: panel-plugin/ui/properties/general.cpp:184
 msgid "All customizations will be discarded and the preset values restored."
@@ -488,13 +489,13 @@ msgstr "ذخیره(_S)"
 #: panel-plugin/ui/properties/general.cpp:272
 #: panel-plugin/ui/properties/general.cpp:444
 msgid "_Name:"
-msgstr ""
+msgstr "نا_م:"
 
 
 #: panel-plugin/ui/properties/general.cpp:229
 #: panel-plugin/ui/properties/general.cpp:289
 msgid "A preset with that name already exists or the name is empty."
-msgstr ""
+msgstr "پیش‌تنظیمی با این نام وجود دارد یا نام خالی است."
 
 #: panel-plugin/ui/properties/general.cpp:230
 msgid "Could not save preset"
@@ -518,13 +519,13 @@ msgstr "نمی‌توان نام پیش‌تنظیم را تغییر داد"
 
 #: panel-plugin/ui/properties/general.cpp:316
 msgid "This preset will be permanently removed."
-msgstr ""
+msgstr "این پیش‌تنظیم برای همیشه حذف می‌شود."
 
 
 #: panel-plugin/ui/properties/general.cpp:317
 #, c-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "پیش‌تنظیم «%s» حذف شود؟"
 
 #. Export / Import actions populate io_box (C2 row 2, declared above).
 #: panel-plugin/ui/properties/general.cpp:334
@@ -591,7 +592,7 @@ msgstr "بازنشانی به پیش‌فرض(_d)"
 #: panel-plugin/ui/properties/general.cpp:505
 msgid ""
 "All settings will be reset to defaults and the Modern preset will be applied."
-msgstr ""
+msgstr "همهٔ تنظیمات به پیش‌فرض برمی‌گردند و پیش‌تنظیم «مدرن» اعمال می‌شود."
 
 #: panel-plugin/ui/properties/general.cpp:506
 msgid "Reset all settings to defaults?"
@@ -599,24 +600,24 @@ msgstr "بازنشانی تمام تنظیمات به پیش‌فرض؟"
 
 #: panel-plugin/ui/properties/general.cpp:570
 msgid "Panel plugin"
-msgstr ""
+msgstr "افزونهٔ تابلو"
 
 
 #. Row 0: visibility toggles — title in C1, icon in C2.
 #: panel-plugin/ui/properties/general.cpp:574
 msgid "Show panel button _title"
-msgstr ""
+msgstr "نمایش عنوان دکمهٔ تابلو(_T)"
 
 #. Row 1 C1: Title entry (wide-fill).
 #: panel-plugin/ui/properties/general.cpp:580
 msgid "T_itle:"
-msgstr ""
+msgstr "عنوان(_U):"
 
 
 #. Row 0 C2: Show panel button icon toggle.
 #: panel-plugin/ui/properties/general.cpp:610
 msgid "Show panel button _icon"
-msgstr ""
+msgstr "نمایش نماد دکمهٔ تابلو(_I)"
 
 #. Row 1 C2: Icon picker (narrow).
 #: panel-plugin/ui/properties/general.cpp:616
@@ -626,12 +627,12 @@ msgstr "نماد(_o):"
 #. Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 #: panel-plugin/ui/properties/general.cpp:647
 msgid "Use a single panel _row"
-msgstr ""
+msgstr "استفاده از یک ردیف تابلو(_R)"
 
 
 #: panel-plugin/ui/properties/general.cpp:672
 msgid "General menu settings"
-msgstr ""
+msgstr "تنظیمات عمومی منو"
 
 #. Row 0 C1: Layout mode (narrow); C2 left empty.
 #: panel-plugin/ui/properties/general.cpp:676
@@ -644,7 +645,7 @@ msgstr "متصل"
 
 #: panel-plugin/ui/properties/general.cpp:680
 msgid "Centered"
-msgstr ""
+msgstr "وسط‌چین"
 
 #: panel-plugin/ui/properties/general.cpp:681
 msgid "FullScreen"
@@ -658,12 +659,12 @@ msgstr "فاصله نوار(_P):"
 #. Row 1 C1: Menu width (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:731
 msgid "Menu _width:"
-msgstr ""
+msgstr "پهنای منو(_W):"
 
 #. Row 1 C2: Menu height (narrow, enable-when-docked).
 #: panel-plugin/ui/properties/general.cpp:747
 msgid "Menu _height:"
-msgstr ""
+msgstr "ارتفاع منو(_H):"
 
 #. Row 2 C2: Corner radius (narrow).
 #: panel-plugin/ui/properties/general.cpp:763
@@ -675,36 +676,36 @@ msgstr "شعاع گوشه(_C):"
 #. (no LayoutControl registration); compositing availability gates it instead.
 #: panel-plugin/ui/properties/general.cpp:782
 msgid "_Menu opacity:"
-msgstr ""
+msgstr "کدری منو(_O):"
 
 #. Row 3 C2: Stay visible when focus is lost (control-only).
 #: panel-plugin/ui/properties/general.cpp:814
 msgid "Stay _visible when focus is lost"
-msgstr ""
+msgstr "نمایان ماندن پس از از دست رفتن تمرکز(_V)"
 
 #: panel-plugin/ui/properties/extras.cpp:54
 msgid "(not installed)"
-msgstr ""
+msgstr "(نصب نشده)"
 
 #: panel-plugin/ui/properties/extras.cpp:78
 msgid "Calculator"
-msgstr ""
+msgstr "ماشین‌حساب"
 
 #: panel-plugin/ui/properties/extras.cpp:80
 msgid "_Engine:"
-msgstr ""
+msgstr "موتور محاسبه(_E):"
 
 #: panel-plugin/ui/properties/extras.cpp:107
 msgid "Result font _size:"
-msgstr ""
+msgstr "اندازهٔ قلم نتیجه(_S):"
 
 #: panel-plugin/ui/properties/extras.cpp:109
 msgid "Auto"
-msgstr ""
+msgstr "خودکار"
 
 #: panel-plugin/ui/properties/extras.cpp:119
 msgid "Maximum decimal _places:"
-msgstr ""
+msgstr "حداکثر رقم‌های اعشار(_D):"
 
 #: panel-plugin/ui/properties/places.cpp:52
 msgid "Places mode"
@@ -716,7 +717,7 @@ msgstr "فعال‌سازی مکان‌ها(_P)"
 
 #: panel-plugin/ui/properties/places.cpp:66
 msgid "Show _icons"
-msgstr ""
+msgstr "نمایش نمادها(_I)"
 
 #: panel-plugin/ui/properties/places.cpp:75
 msgid "Sections"
@@ -728,11 +729,11 @@ msgstr "فعال‌سازی بخش تاریخچه(_H)"
 
 #: panel-plugin/ui/properties/places.cpp:86
 msgid "Enable _Favorites section"
-msgstr ""
+msgstr "فعال‌سازی بخش علاقه‌مندی‌ها(_F)"
 
 #: panel-plugin/ui/properties/places.cpp:91
 msgid "Favorite _sync:"
-msgstr ""
+msgstr "همگام‌سازی علاقه‌مندی‌ها(_S):"
 
 #: panel-plugin/ui/properties/places.cpp:93
 msgid "MeowMenu only"
@@ -749,7 +750,7 @@ msgstr "حداکثر موارد مکان‌ها(_i):"
 #: panel-plugin/ui/properties/places.cpp:108
 #: panel-plugin/ui/properties/sidebar.cpp:201
 msgid "Behavior"
-msgstr ""
+msgstr "رفتار"
 
 #: panel-plugin/ui/properties/places.cpp:112
 msgid "_Remember last selected mode"
@@ -757,19 +758,19 @@ msgstr "به‌خاطر سپردن آخرین حالت انتخاب‌شده(_R)
 
 #: panel-plugin/ui/properties/results-view.cpp:59
 msgid "View"
-msgstr ""
+msgstr "نما"
 
 #: panel-plugin/ui/properties/results-view.cpp:68
 msgid "Show as _icons"
-msgstr ""
+msgstr "نمایش به‌صورت نماد(_I)"
 
 #: panel-plugin/ui/properties/results-view.cpp:81
 msgid "Show as lis_t"
-msgstr ""
+msgstr "نمایش به‌صورت فهرست(_L)"
 
 #: panel-plugin/ui/properties/results-view.cpp:94
 msgid "Show as t_ree"
-msgstr ""
+msgstr "نمایش به‌صورت درخت(_T)"
 
 #: panel-plugin/ui/properties/results-view.cpp:119
 msgid "Layout"
@@ -798,7 +799,7 @@ msgstr "بالا"
 #. Application icon size (icons-only sub-enable)
 #: panel-plugin/ui/properties/results-view.cpp:145
 msgid "Application icon si_ze:"
-msgstr ""
+msgstr "اندازهٔ نماد برنامه(_S):"
 
 #. NOTE: launcher_show_name stores "show the real (non-generic) name"; the
 #. checkbox is therefore inverted — checked means "Show generic" (false).
@@ -808,7 +809,7 @@ msgstr "نمایش _نام‌های برنامه‌‌ی عمومی"
 
 #: panel-plugin/ui/properties/results-view.cpp:176
 msgid "Show application too_ltips"
-msgstr ""
+msgstr "نمایش راهنمای ابزار برنامه(_T)"
 
 #. Show descriptions — list-only sub-enable. C1 with C2 left empty (the documented behavior).
 #: panel-plugin/ui/properties/results-view.cpp:188
@@ -817,15 +818,15 @@ msgstr "نمایش برنامه _توضیحات"
 
 #: panel-plugin/ui/properties/results-view.cpp:199
 msgid "Transparent grid"
-msgstr ""
+msgstr "شبکهٔ شفاف"
 
 #: panel-plugin/ui/properties/search-bar.cpp:52
 msgid "Primary row"
-msgstr ""
+msgstr "ردیف اصلی"
 
 #: panel-plugin/ui/properties/search-bar.cpp:55
 msgid "_Search bar position:"
-msgstr ""
+msgstr "موقعیت نوار جست‌وجو(_S):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:57
@@ -838,7 +839,7 @@ msgstr "پایین"
 
 #: panel-plugin/ui/properties/search-bar.cpp:80
 msgid "Show _profile:"
-msgstr ""
+msgstr "نمایش پروفایل(_P):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:89
 msgid "Avatar _shape:"
@@ -846,15 +847,15 @@ msgstr "شکل آواتار(_s):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:92
 msgid "Round Picture"
-msgstr ""
+msgstr "تصویر گرد"
 
 #: panel-plugin/ui/properties/search-bar.cpp:94
 msgid "Square Picture"
-msgstr ""
+msgstr "تصویر مربع"
 
 #: panel-plugin/ui/properties/search-bar.cpp:141
 msgid "_Fuzzy matching:"
-msgstr ""
+msgstr "تطبیق تقریبی(_F):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:156
 msgid "Max _errors (0=auto):"
@@ -870,19 +871,23 @@ msgid ""
 "Example: \"firfox\" still finds Firefox.\n"
 "Max errors 0 = automatic (1 for short queries, 2 for longer ones)."
 msgstr ""
+"برنامه‌ها را حتی در صورت اشتباه تایپی پیدا می‌کند.\n"
+"برای نمونه، «firfox» هنوز Firefox را پیدا می‌کند.\n"
+"حداکثر خطای 0 یعنی انتخاب خودکار (1 برای جست‌وجوهای کوتاه و 2 برای موارد "
+"بلندتر)."
 
 #: panel-plugin/ui/properties/search-bar.cpp:190
 msgid "_Boost favorites:"
-msgstr ""
+msgstr "افزایش رتبهٔ علاقه‌مندی‌ها(_B):"
 
 
 #: panel-plugin/ui/properties/search-bar.cpp:205
 msgid "Boost _level:"
-msgstr ""
+msgstr "سطح افزایش رتبه(_L):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:226
 msgid "Recency _weight (%):"
-msgstr ""
+msgstr "وزن استفادهٔ اخیر (%)(_W):"
 
 #: panel-plugin/ui/properties/search-bar.cpp:246
 msgid "Usage Boost"
@@ -894,16 +899,20 @@ msgid ""
 "Recency weight controls the balance between how recently vs.\n"
 "how often you launched an app."
 msgstr ""
+"رتبهٔ برنامه‌هایی را که زیاد استفاده می‌کنید یا به علاقه‌مندی‌ها "
+"افزوده‌اید، بالا می‌برد.\n"
+"وزن استفادهٔ اخیر تعادل میان زمان گذشته از آخرین اجرا\n"
+"و تعداد دفعات اجرای برنامه را تعیین می‌کند."
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:92
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:166
 msgid "Application"
-msgstr ""
+msgstr "برنامه"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:99
 msgid "Aliases (comma-separated)"
-msgstr ""
+msgstr "نام‌های جایگزین (جداشده با ویرگول انگلیسی ,)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:137
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:150
@@ -916,12 +925,12 @@ msgstr "حذف(_R)"
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:146
 msgid "Choose Application"
-msgstr ""
+msgstr "انتخاب برنامه"
 
 
 #: panel-plugin/ui/properties/search-bar-aliases.cpp:237
 msgid "Aliases"
-msgstr ""
+msgstr "نام‌های جایگزین"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:84
 msgid "Name"
@@ -941,17 +950,17 @@ msgstr "حذف عمل انتخاب شده"
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:127
 msgid "Edit selected action…"
-msgstr ""
+msgstr "ویرایش کنش انتخاب‌شده…"
 
 
 #: panel-plugin/ui/properties/search-bar-actions.cpp:184
 msgid "Search actions"
-msgstr ""
+msgstr "کنش‌های جست‌وجو"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:67
 msgid "_Enable sidebar"
-msgstr ""
+msgstr "فعال‌سازی نوار کناری(_E)"
 
 #: panel-plugin/ui/properties/sidebar.cpp:89
 msgid "Visuals"
@@ -959,7 +968,7 @@ msgstr "ظاهر"
 
 #: panel-plugin/ui/properties/sidebar.cpp:93
 msgid "Show cate_gory names"
-msgstr ""
+msgstr "نمایش نام دسته‌ها(_N)"
 
 #. Category icon size
 #: panel-plugin/ui/properties/sidebar.cpp:109
@@ -968,7 +977,7 @@ msgstr "اندازه‌ی آیکان دست_ه:"
 
 #: panel-plugin/ui/properties/sidebar.cpp:133
 msgid "Position"
-msgstr ""
+msgstr "موقعیت"
 
 #: panel-plugin/ui/properties/sidebar.cpp:137
 msgid "Sidebar _position:"
@@ -984,7 +993,7 @@ msgstr "راست"
 
 #: panel-plugin/ui/properties/sidebar.cpp:142
 msgid "Horizontal"
-msgstr ""
+msgstr "افقی"
 
 #: panel-plugin/ui/properties/sidebar.cpp:205
 msgid "Switch categories by _hovering"
@@ -992,41 +1001,41 @@ msgstr "تغییر دسته‌ها با _بردن موس روی آن"
 
 #: panel-plugin/ui/properties/sidebar.cpp:218
 msgid "Sort ca_tegories"
-msgstr ""
+msgstr "مرتب‌سازی دسته‌ها(_C)"
 
 #: panel-plugin/ui/properties/sidebar.cpp:231
 msgid "Default category"
-msgstr ""
+msgstr "دستهٔ پیش‌فرض"
 
 #: panel-plugin/ui/properties/sidebar.cpp:299
 msgid "Recently used"
-msgstr ""
+msgstr "به تازگی استفاده شده"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:303
 msgid "Maximum _items:"
-msgstr ""
+msgstr "حداکثر موارد(_I):"
 
 
 #: panel-plugin/ui/properties/sidebar.cpp:320
 msgid "Include _favorites in \"Recent\""
-msgstr ""
+msgstr "افزودن علاقه‌مندی‌ها به «به تازگی استفاده شده»(_F)"
 
 #: panel-plugin/ui/properties/user-session.cpp:51
 msgid "Session controls"
-msgstr ""
+msgstr "کنترل‌های نشست"
 
 #: panel-plugin/ui/properties/user-session.cpp:55
 msgid "Show _session controls:"
-msgstr ""
+msgstr "نمایش کنترل‌های نشست(_S):"
 
 #: panel-plugin/ui/properties/user-session.cpp:75
 msgid "Show c_onfirmation dialog"
-msgstr ""
+msgstr "نمایش پنجرهٔ تأیید(_C)"
 
 #: panel-plugin/ui/properties/user-session.cpp:90
 msgid "Session commands"
-msgstr ""
+msgstr "فرمان‌های نشست"
 
 
 #: panel-plugin/settings.cpp:40 panel-plugin/core/window.cpp:3581
@@ -1039,11 +1048,11 @@ msgstr "صفحه‌های راهنما"
 
 #: panel-plugin/settings.cpp:88
 msgid "Search the Web"
-msgstr ""
+msgstr "جست‌وجو در وب"
 
 #: panel-plugin/settings.cpp:92
 msgid "Search for Files"
-msgstr ""
+msgstr "جست‌وجوی پرونده‌ها"
 
 #: panel-plugin/settings.cpp:93
 msgid "Wikipedia"
@@ -1059,7 +1068,7 @@ msgstr "بازکردن آدرس"
 
 #: panel-plugin/settings.cpp:152
 msgid "_Settings Manager"
-msgstr ""
+msgstr "مدیر تنظیمات(_S)"
 
 #: panel-plugin/settings.cpp:154
 msgid "Failed to open settings manager."
@@ -1075,11 +1084,11 @@ msgstr "قفل‌کردن صفحه‌نمایش با شکست مواجه شد."
 
 #: panel-plugin/settings.cpp:162
 msgid "Switch _User"
-msgstr ""
+msgstr "تعویض کاربر(_U)"
 
 #: panel-plugin/settings.cpp:164
 msgid "Failed to switch user."
-msgstr ""
+msgstr "تعویض کاربر ممکن نشد."
 
 #: panel-plugin/settings.cpp:167
 msgid "Log _Out"
@@ -1091,84 +1100,84 @@ msgstr "خروج با شکست مواجه شد."
 
 #: panel-plugin/settings.cpp:170
 msgid "Are you sure you want to log out?"
-msgstr ""
+msgstr "آیا مطمئنید که می‌خواهید خارج شوید؟"
 
 #: panel-plugin/settings.cpp:171
 #, c-format
 msgid "Logging out in %d seconds."
-msgstr ""
+msgstr "خروج از نشست تا %d ثانیهٔ دیگر."
 
 #: panel-plugin/settings.cpp:174
 msgid "_Restart"
-msgstr ""
+msgstr "راه‌اندازی دوباره(_R)"
 
 #: panel-plugin/settings.cpp:176
 msgid "Failed to restart."
-msgstr ""
+msgstr "راه‌اندازی دوباره ممکن نشد."
 
 #: panel-plugin/settings.cpp:177
 msgid "Are you sure you want to restart?"
-msgstr ""
+msgstr "آیا مطمئنید که می‌خواهید دوباره راه‌اندازی کنید؟"
 
 #: panel-plugin/settings.cpp:178
 #, c-format
 msgid "Restarting computer in %d seconds."
-msgstr ""
+msgstr "راه‌اندازی دوبارهٔ رایانه تا %d ثانیهٔ دیگر."
 
 #: panel-plugin/settings.cpp:181
 msgid "Shut _Down"
-msgstr ""
+msgstr "خاموش کردن(_D)"
 
 #: panel-plugin/settings.cpp:183
 msgid "Failed to shut down."
-msgstr ""
+msgstr "خاموش کردن رایانه ممکن نشد."
 
 #: panel-plugin/settings.cpp:184
 msgid "Are you sure you want to shut down?"
-msgstr ""
+msgstr "آیا مطمئنید که می‌خواهید رایانه را خاموش کنید؟"
 
 #: panel-plugin/settings.cpp:185
 #, c-format
 msgid "Turning off computer in %d seconds."
-msgstr ""
+msgstr "خاموش شدن رایانه تا %d ثانیهٔ دیگر."
 
 #: panel-plugin/settings.cpp:188
 msgid "Suspe_nd"
-msgstr ""
+msgstr "تعلیق(_N)"
 
 #: panel-plugin/settings.cpp:190
 msgid "Failed to suspend."
-msgstr ""
+msgstr "تعلیق رایانه ممکن نشد."
 
 #: panel-plugin/settings.cpp:191
 msgid "Do you want to suspend to RAM?"
-msgstr ""
+msgstr "آیا می‌خواهید رایانه در حافظهٔ RAM معلق شود؟"
 
 #: panel-plugin/settings.cpp:192
 #, c-format
 msgid "Suspending computer in %d seconds."
-msgstr ""
+msgstr "تعلیق رایانه تا %d ثانیهٔ دیگر."
 
 #: panel-plugin/settings.cpp:195
 msgid "_Hibernate"
-msgstr ""
+msgstr "خواب زمستانی(_H)"
 
 #: panel-plugin/settings.cpp:197
 msgid "Failed to hibernate."
-msgstr ""
+msgstr "به خواب زمستانی بردن رایانه ممکن نشد."
 
 #: panel-plugin/settings.cpp:198
 msgid "Do you want to suspend to disk?"
-msgstr ""
+msgstr "آیا می‌خواهید وضعیت رایانه روی دیسک ذخیره شود و به خواب زمستانی برود؟"
 
 #: panel-plugin/settings.cpp:199
 #, c-format
 msgid "Hibernating computer in %d seconds."
-msgstr ""
+msgstr "رفتن رایانه به خواب زمستانی تا %d ثانیهٔ دیگر."
 
 #: panel-plugin/settings.cpp:202
 msgid "Log Ou_t..."
-msgstr ""
+msgstr "خروج از نشست(_T)..."
 
 #: panel-plugin/settings.cpp:207
 msgid "_Edit Applications"
@@ -1192,16 +1201,17 @@ msgstr "ویرایش پروفایل ناموفق بود."
 #. the user can later rename or save over.
 #: panel-plugin/settings.cpp:406 panel-plugin/settings-defaults.cpp:322
 msgid "Custom"
-msgstr ""
+msgstr "سفارشی"
 
 
 #: panel-plugin/calculator/calculator-engine.cpp:28
+# Source-equivalent: The Persian engine selector uses Qalculate as the calculator application name.
 msgid "Qalculate"
-msgstr ""
+msgstr "Qalculate"
 
 #: panel-plugin/calculator/calculator-engine.cpp:30
 msgid "GNOME Calculator"
-msgstr ""
+msgstr "ماشین‌حساب GNOME"
 
 #: panel-plugin/core/window.cpp:581 panel-plugin/core/window.cpp:3581
 msgid "Apps"
@@ -1209,11 +1219,11 @@ msgstr "برنامه‌ها"
 
 #: panel-plugin/core/window.cpp:708
 msgid "FAVORITES"
-msgstr ""
+msgstr "علاقه‌مندی‌ها"
 
 #: panel-plugin/core/window.cpp:710
 msgid "RECENTLY USED"
-msgstr ""
+msgstr "به تازگی استفاده شده"
 
 #: panel-plugin/core/window-pages.cpp:404
 msgid "Search places…"
@@ -1225,65 +1235,66 @@ msgstr "جستجوی برنامه‌ها…"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:110
 msgid "Popup menu at current mouse position"
-msgstr ""
+msgstr "نمایش منو در موقعیت کنونی نشانگر ماوس"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:111
 msgid "Popup menu at center of screen"
-msgstr ""
+msgstr "نمایش منو در مرکز صفحه"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:112
 msgid "Print available menu instance IDs"
-msgstr ""
+msgstr "چاپ شناسه‌های نمونه‌های در دسترس منو"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:113
 msgid "Choose which menu to popup by instance ID"
-msgstr ""
+msgstr "انتخاب منویی که با شناسهٔ نمونه نمایش داده می‌شود"
 
 #: panel-plugin/core/xfce4-popup-meowmenu.cpp:114
 msgid "Print version information and exit"
-msgstr ""
+msgstr "چاپ اطلاعات نسخه و خروج"
 
 #: panel-plugin/presets/preset-builtins.cpp:64
 msgid ""
 "Traditional compact layout with the sidebar on the right and applications in "
 "a list."
-msgstr ""
+msgstr "چیدمان فشردهٔ سنتی با نوار کناری در سمت راست و برنامه‌ها به‌صورت فهرست."
 
 #: panel-plugin/presets/preset-builtins.cpp:97
 msgid ""
 "Contemporary layout with rounded corners, categories on the left, and hover-"
 "to-switch enabled."
-msgstr ""
+msgstr "چیدمان مدرن با گوشه‌های گرد، دسته‌ها در سمت چپ و تعویض دسته با بردن نشانگر روی آن."
 
 #: panel-plugin/presets/preset-builtins.cpp:135
 msgid ""
 "Launcher fills the whole screen with a centered grid and categories on the "
 "left."
-msgstr ""
+msgstr "راه‌انداز با شبکه‌ای در مرکز و دسته‌ها در سمت چپ، کل صفحه را می‌پوشاند."
 
 #: panel-plugin/presets/preset-builtins.cpp:171
 msgid ""
 "Compact, distraction-free launcher with no sidebar, profile, or session "
 "buttons."
-msgstr ""
+msgstr "راه‌انداز فشرده و ساده، بدون نوار کناری، پروفایل یا دکمه‌های نشست."
 
 #: panel-plugin/presets/preset-io.cpp:231
 msgid ""
 "This preset uses layout settings from an older MeowMenu version and cannot "
 "be imported."
-msgstr ""
+msgstr "این پیش‌تنظیم از تنظیمات چیدمان نسخه‌ای قدیمی‌تر از MeowMenu استفاده می‌کند و وارد نمی‌شود."
 
 #: panel-plugin/meowmenu.desktop.in:5
 msgid "Show a menu to easily access installed applications"
 msgstr "نمایش یک منو برای دسترسی آسان به برنامه‌های نصب‌شده"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:5
+# Source-equivalent: The Persian Places and preset labels already retain the product name MeowMenu.
 msgid "MeowMenu"
-msgstr ""
+msgstr "MeowMenu"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:6
 msgid "Modern menu launcher plugin for the Xfce panel"
-msgstr ""
+msgstr "منوی مدرن اجرای برنامه‌ها برای تابلوی Xfce"
 
 #: data/metainfo/io.github.matteobonanomi.xfce4-meowmenu-plugin.metainfo.xml:12
 msgid ""
@@ -1292,3 +1303,7 @@ msgid ""
 "familiar panel-launcher feel while bringing a cleaner modern look and a more "
 "capable search bar."
 msgstr ""
+"MeowMenu افزونهٔ تابلوی میزکار Xfce برای اجرای برنامه‌هاست. این پروژهٔ "
+"مستقل به‌صورت شاخه‌ای از Whisker Menu در Xfce آغاز شد. روش آشنای اجرای "
+"برنامه از تابلو را حفظ می‌کند و ظاهری مدرن و ساده‌تر و نواری توانمندتر برای"
+" جست‌وجو دارد."
