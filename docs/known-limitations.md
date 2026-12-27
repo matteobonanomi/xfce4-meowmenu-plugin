@@ -6,48 +6,16 @@ nav_order: 6
 
 # Known limitations
 
-These are current technical boundaries and unverified areas, not automatically
-confirmed defects.
+Check [support](support#supported-systems) before reporting a problem.
 
-- **Wayland:** experimental and not live-validated. Interactive
-  resizing uses a release-to-apply fallback: the menu stays fixed while the
-  primary button is held, then applies the final constrained size once on
-  release. Cancelling or hiding during the gesture restores the starting
-  geometry and preserves the last completed normal size. This behavior covers
-  both the normal GTK toplevel and optional `gtk-layer-shell`; compositor and
-  layer-shell combinations without separately recorded results remain
-  unvalidated. See [Supported systems](support#supported-systems).
-  X11 is the primary live-resize quality path.
-- **Architecture:** published packages and live checks cover
-  `x86_64`/`amd64`. Other architectures are unverified source-build candidates.
-- **Xfce versions:** live validation is on Xfce 4.20 only. Other supported
-  Xfce versions have no documented live result here. On Xfce 4.16, copied
-  desktop launchers can be made executable but cannot receive the newer trusted
-  marker; the desktop may show its normal trust confirmation before first
-  launch.
-- **Optional Wayland positioning:** an unavailable or too-old
-  `gtk-layer-shell` disables that integration without blocking the core build.
-  MeowMenu then uses its normal session-compatible fallback.
-- **Optional account integration:** AccountsService is not required by the core
-  launcher. Distribution packages disable it; source builds may enable it when
-  its development package is installed.
-- **Automated versus live coverage:** builds and unit tests do not prove panel
-  placement, compositor behavior, or end-to-end desktop use. The
-  [support page](support) keeps automated and live evidence separate.
-- **Translations:** catalog syntax validity, accepted coverage, review-needed,
-  untranslated, and absent entries are reported separately. Empty or missing
-  values display the source English fallback. Italian and British English are
-  pending maintainer fluent review; automated checks do not assign fluent
-  review. See the
-  [translation status](translations).
-- **Calculator:** inline results depend on an available `bc`, `qalc`, or
-  `gcalccmd` engine. When no selected engine is available, normal launcher
-  search remains available.
-- **Visual environments:** dark themes, scaled displays, vertical panels, and
-  multi-monitor layouts have not been systematically covered. They are useful
-  optional checks, not publication gates by themselves.
+- **Wayland** is experimental. X11 resizes live, while Wayland applies the constrained size on release and restores the original size on cancellation.
+- **Architecture** checks cover x86_64 (amd64). Other architectures require an unverified source build.
+- **Xfce** desktop checks cover 4.20. On 4.16, copied launchers may prompt for trust on first use.
+- **Wayland positioning** falls back to GTK if gtk-layer-shell is missing or outdated.
+- **AccountsService** is disabled in packages and optional in [source builds](installation#build-from-source).
+- **Automated tests** cannot confirm panel placement or compositor behavior.
+- **Translations** fall back to English for missing text. Check [wording reviews](translations) separately from coverage.
+- **Calculator** needs bc, qalc or gcalccmd. Without an engine, ordinary search still works.
+- **Visual checks** are incomplete for dark themes, scaled displays, vertical panels and multiple monitors.
 
-Confirmed problems should be filed in the
-[issue tracker](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/issues)
-with a reproducible environment. When a boundary becomes a confirmed defect,
-this page will link its issue.
+[Report a reproducible defect](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/issues/new?template=bug-report.yml) with your environment and steps.

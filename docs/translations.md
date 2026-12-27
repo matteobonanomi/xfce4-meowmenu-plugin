@@ -6,10 +6,15 @@ nav_order: 8
 
 # Translation status
 
-MeowMenu includes 56 gettext catalogs. Technical validity, translation
-coverage, fallback behavior, and fluent review are separate properties. An
-empty or unavailable translation uses the source English text. No language is
-marked as fluent-reviewed until a maintainer records that review.
+MeowMenu checks each catalog with gettext. Missing translations fall back
+to English. Review records who checked the wording for that exact locale.
+
+- **Not reviewed** means no human review has been recorded.
+- **Users** means native speakers who use MeowMenu checked the translation.
+- **Maintainer** means I reviewed the wording during development.
+
+Later edits can change coverage. Review labels persist until the maintainer
+updates them explicitly and apply only to the listed locale.
 
 To improve a language, edit `po/<locale>.po`, run
 `msgfmt --check --check-format -o /dev/null po/<locale>.po`, and
@@ -20,63 +25,65 @@ To improve a language, edit `po/<locale>.po`, run
 The current inventory of 279 message identities is the denominator.
 Accepted counts complete, non-fuzzy localized wording and source wording kept with exactly one locale-specific `Source-equivalent:` comment. Equal source wording without that decision stays review-needed. Fuzzy values are review-needed; empty or partial values and absent identities earn no credit. Retired catalog entries are excluded. Coverage is accepted divided by the current inventory, rounded to the nearest whole percent with exact halves upward. Empty or missing values display the source English fallback. Technical validity and accepted coverage do not establish fluent review.
 
-| Locale | Technical | Accepted | Review needed | Untranslated | Absent | Coverage | Fluent review |
-|---|---|---:|---:|---:|---:|---:|---|
-| `am` | Pass | 204 | 0 | 75 | 0 | 73% | Not reviewed |
-| `ar` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ast` | Pass | 269 | 0 | 10 | 0 | 96% | Not reviewed |
-| `be` | Pass | 277 | 0 | 2 | 0 | 99% | Not reviewed |
-| `bg` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ca` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ca@valencia` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `cs` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `cy` | Pass | 263 | 0 | 16 | 0 | 94% | Not reviewed |
-| `da` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `de` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `el` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `en_GB` | Pass | 279 | 0 | 0 | 0 | 100% | Pending maintainer review |
-| `eo` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `es` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `et` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `eu` | Pass | 273 | 0 | 6 | 0 | 98% | Not reviewed |
-| `fa` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `fi` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `fr` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `gl` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `he` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `hr` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `hu` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `id` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ie` | Pass | 248 | 0 | 31 | 0 | 89% | Not reviewed |
-| `is` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `it` | Pass | 279 | 0 | 0 | 0 | 100% | Pending maintainer review |
-| `ja` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ka` | Pass | 272 | 0 | 7 | 0 | 97% | Not reviewed |
-| `kk` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ko` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `lt` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `lv` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ms` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `nb` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `ne` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `nl` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `oc` | Pass | 277 | 0 | 2 | 0 | 99% | Not reviewed |
-| `pl` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `pt` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `pt_BR` | Pass | 277 | 0 | 2 | 0 | 99% | Not reviewed |
-| `ro` | Pass | 277 | 0 | 2 | 0 | 99% | Not reviewed |
-| `ru` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `sk` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `sl` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `sr` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `sr@latin` | Pass | 270 | 0 | 9 | 0 | 97% | Not reviewed |
-| `sv` | Pass | 276 | 0 | 3 | 0 | 99% | Not reviewed |
-| `th` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `tr` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `uk` | Pass | 278 | 0 | 1 | 0 | 100% | Not reviewed |
-| `uz` | Pass | 277 | 0 | 2 | 0 | 99% | Not reviewed |
-| `vi` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `zh_CN` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
-| `zh_TW` | Pass | 279 | 0 | 0 | 0 | 100% | Not reviewed |
+Coverage shows the percentage of current interface messages with an accepted translation. Even 100% coverage can include mistakes. Review tells you who has checked the wording.
+
+| Locale | Coverage | Review |
+|---|---:|---|
+| `am` | 73% | Not reviewed |
+| `ar` | 100% | Not reviewed |
+| `ast` | 96% | Not reviewed |
+| `be` | 99% | Not reviewed |
+| `bg` | 100% | Not reviewed |
+| `ca` | 100% | Not reviewed |
+| `ca@valencia` | 100% | Not reviewed |
+| `cs` | 100% | Not reviewed |
+| `cy` | 94% | Not reviewed |
+| `da` | 100% | Not reviewed |
+| `de` | 100% | Users |
+| `el` | 100% | Not reviewed |
+| `en_GB` | 100% | Maintainer |
+| `eo` | 100% | Not reviewed |
+| `es` | 100% | Users |
+| `et` | 100% | Not reviewed |
+| `eu` | 98% | Not reviewed |
+| `fa` | 100% | Not reviewed |
+| `fi` | 100% | Not reviewed |
+| `fr` | 100% | Users |
+| `gl` | 100% | Not reviewed |
+| `he` | 100% | Not reviewed |
+| `hr` | 100% | Not reviewed |
+| `hu` | 100% | Not reviewed |
+| `id` | 100% | Not reviewed |
+| `ie` | 89% | Not reviewed |
+| `is` | 100% | Not reviewed |
+| `it` | 100% | Maintainer |
+| `ja` | 100% | Not reviewed |
+| `ka` | 97% | Not reviewed |
+| `kk` | 100% | Not reviewed |
+| `ko` | 100% | Not reviewed |
+| `lt` | 100% | Not reviewed |
+| `lv` | 100% | Not reviewed |
+| `ms` | 100% | Not reviewed |
+| `nb` | 100% | Not reviewed |
+| `ne` | 100% | Not reviewed |
+| `nl` | 100% | Not reviewed |
+| `oc` | 99% | Not reviewed |
+| `pl` | 100% | Not reviewed |
+| `pt` | 100% | Not reviewed |
+| `pt_BR` | 99% | Not reviewed |
+| `ro` | 99% | Not reviewed |
+| `ru` | 100% | Not reviewed |
+| `sk` | 100% | Not reviewed |
+| `sl` | 100% | Not reviewed |
+| `sr` | 100% | Not reviewed |
+| `sr@latin` | 97% | Not reviewed |
+| `sv` | 99% | Not reviewed |
+| `th` | 100% | Not reviewed |
+| `tr` | 100% | Not reviewed |
+| `uk` | 100% | Not reviewed |
+| `uz` | 99% | Not reviewed |
+| `vi` | 100% | Not reviewed |
+| `zh_CN` | 100% | Not reviewed |
+| `zh_TW` | 100% | Not reviewed |
 
 <!-- END GENERATED TRANSLATION STATUS -->

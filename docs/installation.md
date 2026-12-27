@@ -1,6 +1,6 @@
 ---
 title: Installation
-nav_order: 2
+nav_order: 1
 has_children: false
 ---
 
@@ -8,8 +8,8 @@ has_children: false
 
 Release packages are attached to the selected
 [GitHub Release](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases).
-Each release contains the three native packages below, one matching source
-archive, and `SHA256SUMS`. Replace `<version>` with the version shown on that
+Use the package names listed there and download the matching source
+archive and `SHA256SUMS`. Replace `<version>` with the version shown on that
 release.
 
 Download all five files into one directory and verify the four payloads before
@@ -40,10 +40,15 @@ sudo apt install ./xfce4-meowmenu-plugin_<version>_ubuntu26.04_amd64.deb
 sudo apt install ./xfce4-meowmenu-plugin_<version>_debian13_amd64.deb
 ```
 
-## Fedora 44
+## Fedora 45
+
+The command below is an example. Check [published assets](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases)
+for a Fedora 45 RPM first. Replace `<version>` with the actual version and
+confirm that `sha256sum -c SHA256SUMS` reports OK for that exact file.
+If only older RPMs appear, use the [source build](#build-from-source).
 
 ```bash
-sudo dnf install ./xfce4-meowmenu-plugin-<version>-1.fc44.x86_64.rpm
+sudo dnf install ./xfce4-meowmenu-plugin-<version>-1.fc45.x86_64.rpm
 ```
 
 ## Arch Linux (AUR)
@@ -151,7 +156,7 @@ Optional integrations on Debian 13:
 sudo apt install libaccountsservice-dev libgtk-layer-shell-dev
 ```
 
-### Fedora 44+
+### Fedora 45+
 
 ```bash
 sudo dnf install \
@@ -164,7 +169,7 @@ sudo dnf install \
     gettext
 ```
 
-Optional integrations on Fedora 44:
+Optional integrations on Fedora 45:
 
 ```bash
 sudo dnf install accountsservice-devel gtk-layer-shell-devel

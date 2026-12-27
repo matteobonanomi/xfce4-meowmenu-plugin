@@ -6,10 +6,13 @@ nav_order: 11
 
 # AI Policy
 
-I use AI to assist with parts of MeowMenu's development, including drafting
-changes and helping translate MeowMenu-specific interface strings. I review
-each change before accepting it and take responsibility for what ships.
-
-I aim to make the source, comments, and documentation easy for users and
-contributors to read, review, and maintain. Translation coverage and fluent
-review are reported separately. See the [translation status](translations).
+- I use AI for only part of MeowMenu’s development.
+- I decide what to build and how it should work.
+- My two main reasons for adopting AI were translation and security vulnerability checks.
+- Where possible, I use open-source coding frameworks and models with publicly available weights.
+- I prefer to write down requirements and expected behaviour before coding.
+- I never accept code I cannot understand and explain, even if it runs.
+- I review each change and check it against the requirements.
+- I use tests to check reliability and catch regressions.
+- I document decisions so others can understand and audit the work.
+- I take full responsibility for every change I publish.

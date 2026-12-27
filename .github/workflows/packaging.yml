@@ -269,11 +269,11 @@ jobs:
           retention-days: 7
 
   build-rpm:
-    name: build-rpm (fedora-44)
+    name: build-rpm (fedora-45)
     needs: [validate-tag, source]
     runs-on: ubuntu-latest
     container:
-      image: fedora:44
+      image: fedora:45
     steps:
       - name: Install RPM package bootstrap tools
         run: |
@@ -307,10 +307,10 @@ jobs:
           dnf -y builddep "$spec"
           testlog="$RUNNER_TEMP/rpm-testlog.txt"
           rpmbuild -ba --define "meowmenu_testlog ${testlog}" "$spec"
-          package="$HOME/rpmbuild/RPMS/x86_64/xfce4-meowmenu-plugin-${RPM_VERSION}-1.fc44.x86_64.rpm"
+          package="$HOME/rpmbuild/RPMS/x86_64/xfce4-meowmenu-plugin-${RPM_VERSION}-1.fc45.x86_64.rpm"
           test -f "$package"
           test -s "$testlog"
-          test "$(rpm -qp --qf '%{VERSION}-%{RELEASE}\n' "$package")" = "${RPM_VERSION}-1.fc44"
+          test "$(rpm -qp --qf '%{VERSION}-%{RELEASE}\n' "$package")" = "${RPM_VERSION}-1.fc45"
           if [[ "$RPM_VERSION" == *"~rc"* ]]; then
             stable_rpm="${RPM_VERSION%%~rc*}"
             rpm --eval "%{lua:
@@ -325,7 +325,7 @@ jobs:
           rpmlint "$spec" "$package" | tee rpmlint.log || true
           dnf -y install "$package"
           test "$(rpm -q --qf '%{VERSION}-%{RELEASE}\n' xfce4-meowmenu-plugin)" = \
-            "${RPM_VERSION}-1.fc44"
+            "${RPM_VERSION}-1.fc45"
           test "$(rpm -qf --qf '%{NAME}\n' /usr/bin/exo-open)" = exo
           test "$(rpm -qf --qf '%{NAME}\n' /usr/bin/exo-desktop-item-edit)" = exo
           plugin="$(find /usr/lib64 /usr/lib -path '*/xfce4/panel/plugins/libmeowmenu.so' -print -quit)"
@@ -336,7 +336,7 @@ jobs:
             --regime legacy --plugin "$plugin" > installed-action-smoke.log
           mkdir -p artifacts
           cp "$package" \
-            "artifacts/xfce4-meowmenu-plugin-${VERSION}-1.fc44.x86_64.rpm"
+            "artifacts/xfce4-meowmenu-plugin-${VERSION}-1.fc45.x86_64.rpm"
 
       - name: Upload RPM
         uses: actions/upload-artifact@v7
@@ -348,7 +348,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: rpmlint-fedora44
+          name: rpmlint-fedora45
           path: rpmlint.log
           if-no-files-found: ignore
           retention-days: 7

@@ -104,23 +104,51 @@ class DocumentationLinksTest(unittest.TestCase):
             order = int(match.group(1))
             self.assertNotIn(order, navigation, f"duplicate nav_order {order}")
             navigation[order] = document.name
-        self.assertTrue(
-            {
-                "support.md",
-                "known-limitations.md",
-                "testing.md",
-                "translations.md",
-            }.issubset(set(navigation.values()))
+        routes = (
+            "index", "installation", "presets", "configuration",
+            "css-customization", "support", "known-limitations", "testing",
+            "translations", "keyboard-navigation", "faq",
+            "ai-policy",
         )
+        self.assertEqual(navigation, {i: f"{route}.md" for i, route in enumerate(routes)})
+        for page in ("index", "configuration"):
+            content = (ROOT / f"docs/{page}.md").read_text()
+            self.assertIn("](css-customization)", content)
+        self.assertIn("](ai-policy)", (ROOT / "docs/index.md").read_text())
+
+    def test_rendered_destinations(self):
+        prefix = "https://matteobonanomi.github.io/xfce4-meowmenu-plugin/"
+
+        def valid(target, files):
+            path, _, fragment = target.removeprefix(prefix).partition("#")
+            return path in files and (not fragment or f'id="{fragment}"' in files[path])
+
+        pages = {"installation": '<h2 id="build-from-source">Build from source</h2>'}
+        self.assertTrue(valid(prefix + "installation#build-from-source", pages))
+        self.assertFalse(valid(prefix + "installation#missing", pages))
+        self.assertFalse(valid("assets/missing.png", pages))
+
+        readme = (ROOT / "README.md").read_text()
+        for image in re.findall(r"!\[[^]]*\]\(([^)]+)\)", readme):
+            self.assertTrue((ROOT / image).is_file(), image)
+        for template in re.findall(r"issues/new\?template=([^)]+)", readme):
+            self.assertTrue((ROOT / ".github/ISSUE_TEMPLATE" / template).is_file())
+        for link in re.findall(r"\]\(([^)]+)\)", readme):
+            if link.startswith(prefix):
+                route, _, fragment = link.removeprefix(prefix).partition("#")
+                source = (ROOT / "docs" / f"{route}.md").read_text()
+                if fragment:
+                    headings = re.findall(r"^#+ (.+)$", source, re.MULTILINE)
+                    self.assertIn(fragment, [h.lower().replace(" ", "-") for h in headings])
 
     def test_public_entry_points_are_current_and_linked(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         home = (ROOT / "docs/index.md").read_text(encoding="utf-8")
         for target in (
-            "docs/support.md",
-            "docs/known-limitations.md",
-            "docs/testing.md",
-            "docs/translations.md",
+            "https://matteobonanomi.github.io/xfce4-meowmenu-plugin/support",
+            "https://matteobonanomi.github.io/xfce4-meowmenu-plugin/known-limitations",
+            "https://matteobonanomi.github.io/xfce4-meowmenu-plugin/testing",
+            "https://matteobonanomi.github.io/xfce4-meowmenu-plugin/translations",
         ):
             self.assertIn(f"]({target})", readme)
         for target in (
@@ -210,7 +238,7 @@ class DocumentationLinksTest(unittest.TestCase):
     def test_keyboard_surface_is_cross_linked_and_current(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         keyboard = (ROOT / "docs/keyboard-navigation.md").read_text(encoding="utf-8")
-        self.assertIn("docs/keyboard-navigation.md", readme)
+        self.assertIn("https://matteobonanomi.github.io/xfce4-meowmenu-plugin/keyboard-navigation", readme)
         for key in ("Tab", "Backspace", "Ctrl+Tab", "Wayland"):
             self.assertIn(key, keyboard)
 
