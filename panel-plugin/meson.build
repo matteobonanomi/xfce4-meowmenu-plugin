@@ -91,6 +91,30 @@ else
 endif
 
 plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
+plugin_module_dir = get_option('prefix') / get_option('libdir') / plugin_install_subdir
+plugin_desktop_dir = get_option('prefix') / get_option('datadir') / plugin_install_subdir
+message('Panel module directory: ' + plugin_module_dir)
+message('Panel descriptor directory: ' + plugin_desktop_dir)
+
+# Existing builds retain their original options. Check the actual dependency
+# and session, leaving custom packaging and staging paths under user control.
+if not meson.is_cross_build()
+  panel_prefix = libxfce4panel.get_variable(pkgconfig: 'prefix', default_value: '')
+  panel_libdir = libxfce4panel.get_variable(pkgconfig: 'libdir', default_value: '')
+  panel_dataroot = libxfce4panel.get_variable(pkgconfig: 'datarootdir', default_value: panel_prefix / 'share')
+  panel_datadir = libxfce4panel.get_variable(pkgconfig: 'datadir', default_value: panel_dataroot)
+  discovery = run_command(
+    python3, panel_paths_py,
+    '--check', plugin_module_dir, plugin_desktop_dir,
+    '--panel', panel_prefix, panel_libdir, panel_datadir, libxfce4panel.version(),
+    check: false,
+  )
+  if discovery.returncode() != 0 and discovery.stderr() != ''
+    error(discovery.stderr().strip())
+  elif discovery.returncode() != 0
+    warning(discovery.stdout().strip())
+  endif
+endif
 
 plugin_lib = shared_module(
   'meowmenu',
@@ -118,7 +142,7 @@ plugin_lib = shared_module(
     xfconf,
   ],
   install: true,
-  install_dir: get_option('prefix') / get_option('libdir') / plugin_install_subdir,
+  install_dir: plugin_module_dir,
 )
 
 if get_option('enable_tests')
@@ -174,7 +198,7 @@ i18n.merge_file(
   po_dir: '..' / 'po',
   type: 'desktop',
   install: true,
-  install_dir: get_option('prefix') / get_option('datadir') / plugin_install_subdir,
+  install_dir: plugin_desktop_dir,
 )
 
 install_man('core/xfce4-popup-meowmenu.1')

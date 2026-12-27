@@ -52,7 +52,11 @@ supported setup. Wayland support is experimental.
 ## Build from source
 
 Install the dependencies in the
-[source-build guide](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/installation#build-from-source), then run:
+[source-build guide](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/installation#build-from-source).
+Fresh native builds use the panel's installation directories, usually under
+`/usr`. Remove any packaged copy of MeowMenu first. For an existing source
+build, follow the
+[upgrade instructions](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/installation#upgrading-a-source-install).
 
 ```bash
 git clone https://github.com/matteobonanomi/xfce4-meowmenu-plugin.git

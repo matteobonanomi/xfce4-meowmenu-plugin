@@ -89,7 +89,7 @@ also available when installed; none is a build or hard runtime dependency.
 ## After install
 
 1. Run `xfce4-panel -r` to restart the panel.
-2. Right-click the panel → **Add New Items** → **MeowMenu**.
+2. Right-click the panel → **Add New Items** → **Meow Menu**.
 3. Right-click the MeowMenu button → **Properties** to pick a preset.
 
 ## Remove the package
@@ -104,6 +104,16 @@ Package removal keeps user configuration so a later reinstall can restore it.
 
 ## Build from source
 
+Install the core dependencies for your distribution below. Use the panel
+development package that matches your running Xfce panel. Remove any packaged
+copy of MeowMenu first, since a source install can write to the same paths.
+
+On a fresh native build, Meson reads the panel's prefix, library directory
+and data directory from `libxfce4panel-2.0` via pkg-config. Setup prints
+the module and descriptor directories. Xfce 4.18 looks for both files in
+the panel's own installation. Xfce 4.20 can also find matching directory
+pairs under additional XDG data locations.
+
 ```bash
 git clone https://github.com/matteobonanomi/xfce4-meowmenu-plugin.git
 cd xfce4-meowmenu-plugin
@@ -112,9 +122,20 @@ meson compile -C build
 sudo meson install -C build
 ```
 
-Install the required core build dependencies for the exact distribution
-release first. Optional integrations are listed separately so omitting one
-never blocks the core launcher.
+Follow [After install](#after-install) to add the plugin. Keep the build
+directory so you can uninstall this copy later.
+
+### Upgrading a source install
+
+Meson keeps the directory settings of an existing build. To move an older
+installation, run `sudo ninja -C build uninstall` from the original source
+tree while its install log still describes that copy. Then use a fresh build
+directory for the new version. This prevents a stale copy under `/usr/local`
+from hiding the new plugin.
+
+Explicit `--prefix`, `--libdir` and `--datadir` options override the defaults.
+If setup reports a discovery warning, use the paths it suggests for the
+target panel. For package staging, use `DESTDIR` to keep the final paths.
 
 ### Ubuntu 26.04
 

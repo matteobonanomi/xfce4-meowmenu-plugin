@@ -123,23 +123,6 @@ if [[ "$(realpath -m -- "${PREFIX}")" != "${STANDARD_PREFIX}" ]]; then
     exit 1
 fi
 
-case ":${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:" in
-    *:/usr/local/share:*) ;;
-    *)
-        echo "FAILED: XDG_DATA_DIRS does not include /usr/local/share."
-        echo "The panel would not discover this standard installation after login."
-        exit 1
-        ;;
-esac
-INSTALLED_MODULE="$(meson introspect --installed "${BUILD_DIR}" \
-    | python3 -c '
-import json
-import sys
-installed = json.load(sys.stdin)
-print(next(destination for source, destination in installed.items()
-           if source.endswith("libmeowmenu.so")))
-')"
-
 # A sanitizer-instrumented shared module cannot be loaded safely by the
 # unsanitized xfce4-panel wrapper: libasan must be initialized by the host
 # executable before the module is opened. Refuse the install before replacing
@@ -224,6 +207,8 @@ run "Compile" \
 
 # Resolve destinations from Meson's install manifest rather than assuming the
 # Debian multiarch libdir. This also covers Arch lib and Fedora lib64 layouts.
+INSTALLED_MODULE=""
+INSTALLED_DESKTOP=""
 mapfile -t INSTALLED_PRESETS < <(
     meson introspect --installed "${BUILD_DIR}" \
         | python3 -c '
@@ -247,6 +232,29 @@ for destination in installed.values():
 )
 if (( ${#INSTALLED_PRESETS[@]} == 0 )); then
     echo "FAILED: Meson install manifest contains no built-in presets."
+    exit 1
+fi
+
+# Check the final manifest before wiping settings. Older panels can only
+# load plugins from their own installation, which may be package-managed.
+for payload in "${INSTALLED_PAYLOAD[@]}"; do
+    # Absolute directory overrides can survive a prefix reconfiguration.
+    if [[ "${payload}" != "${STANDARD_PREFIX}/"* ]]; then
+        echo "FAILED: Development install outside ${STANDARD_PREFIX}: ${payload}"
+        exit 1
+    fi
+    case "${payload}" in
+        */libmeowmenu.so) INSTALLED_MODULE="${payload}" ;;
+        */meowmenu.desktop) INSTALLED_DESKTOP="${payload}" ;;
+    esac
+done
+if [[ -z "${INSTALLED_MODULE}" || -z "${INSTALLED_DESKTOP}" ]]; then
+    echo "FAILED: Meson install manifest lacks the panel module or descriptor."
+    exit 1
+fi
+if ! python3 "${REPO}/build-aux/panel-paths.py" --check \
+        "${INSTALLED_MODULE%/*}" "${INSTALLED_DESKTOP%/*}"; then
+    echo "FAILED: Use the manual source installation for this panel."
     exit 1
 fi
 

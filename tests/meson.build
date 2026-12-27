@@ -173,6 +173,12 @@ test(
 )
 
 test(
+  'panel_install_paths',
+  python3,
+  args: [meson.current_source_dir() / 'test_panel_paths.py'],
+)
+
+test(
   'dev_install_contract',
   python3,
   args: [meson.current_source_dir() / 'test_dev_install_contract.py'],

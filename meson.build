@@ -16,11 +16,19 @@ version : run_command(
   ).stdout().strip(),
   license : 'GPL-2.0-or-later',
   meson_version : '>= 0.54.0',
-  default_options : ['c_std=gnu11', 'cpp_std=gnu++11', 'buildtype=debugoptimized', 'warning_level=2']
+  # Apply the panel layout only as defaults for fresh native builds.
+  # Cross files and explicit Meson directory options take precedence.
+  default_options : ['c_std=gnu11', 'cpp_std=gnu++11', 'buildtype=debugoptimized', 'warning_level=2'] +
+    (meson.is_cross_build() ? [] : run_command(
+      find_program('python3'),
+      meson.current_source_dir() / 'build-aux' / 'panel-paths.py',
+      check: true,
+    ).stdout().strip().split('\n'))
 )
 
 python3 = find_program('python3')
 news_version_py = files('build-aux/news-version.py')
+panel_paths_py = files('build-aux/panel-paths.py')
 
 meowmenu_release_date = run_command(
   python3, news_version_py, '--date',

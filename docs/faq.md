@@ -20,12 +20,16 @@ Choose a release candidate for a more stable experience. Choose a regular
 
 ### The plugin doesn't appear in 'Add New Items' after install.
 
-Run `xfce4-panel -r` to restart the panel. If it still doesn't appear,
-verify the `.so` file installed correctly by running
-`ls /usr/lib/xfce4/panel/plugins/libmeowmenu.so` (or
-`ls /usr/local/lib/xfce4/panel/plugins/libmeowmenu.so` for source installs).
-If the file is absent, the package may not have installed cleanly. Try
-reinstalling.
+Restart the panel with `xfce4-panel -r` and look for **Meow Menu**.
+For a source install, check both installed paths from the source directory.
+
+```bash
+grep -E '/(meowmenu\.desktop|libmeowmenu\.so)$' build/meson-logs/install-log.txt
+```
+
+Compare them with the panel module and descriptor directories shown during
+setup. If an older build used a different prefix or library directory,
+follow [Upgrading a source install](installation#upgrading-a-source-install).
 
 ### My custom preset isn't loading.
 

@@ -1,5 +1,6 @@
 1.0.0 (2026-12-31)
 =====
+- Installation: use the Xfce panel's directories so source builds appear in Add New Items.
 - Locale: harden accepted coverage reporting
 - Docs: Add a GTK 3 CSS guide for customizing the panel button, menu, and launcher views.
 - Docs: Reorganize the documentation (known limitations, translations)
