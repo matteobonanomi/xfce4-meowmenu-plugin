@@ -24,7 +24,7 @@ search, or use the keys below.
 | `Esc` | Step back or close the menu. |
 | `Shift+F10` or `Menu` | Open the selected item's context menu. |
 
-`Ctrl+Tab` and `Ctrl+Shift+Tab` are intentionally unused.
+Use `Tab` on its own to switch views. Holding Ctrl blocks the switch with `Ctrl+Tab` or `Ctrl+Shift+Tab`.
 
 ## Searching
 

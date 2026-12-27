@@ -22,8 +22,11 @@ EXPECTED_LOCALES = (
 # This map is deliberately explicit. A locale is not marked reviewed because
 # it has a high percentage or a technically valid catalog.
 FLUENT_REVIEW = {
-    "en_GB": "Pending maintainer review",
-    "it": "Pending maintainer review",
+    "de": "Users",
+    "es": "Users",
+    "fr": "Users",
+    "en_GB": "Maintainer",
+    "it": "Maintainer",
 }
 
 STAT_RE = {
@@ -41,9 +44,15 @@ nav_order: 8
 
 # Translation status
 
-MeowMenu includes 56 gettext catalogs. Technical validity, translation
-coverage, and fluent review are separate properties. English is the safe
-fallback when a translated value is absent or has not been accepted.
+MeowMenu checks each catalog with gettext. Missing translations fall back
+to English. Review records who checked the wording for that exact locale.
+
+- **Not reviewed** means no human review has been recorded.
+- **Users** means native speakers who use MeowMenu checked the translation.
+- **Maintainer** means I reviewed the wording during development.
+
+Later edits can change coverage. Review labels persist until the maintainer
+updates them explicitly and apply only to the listed locale.
 
 To improve a language, edit `po/<locale>.po`, run
 `msgfmt --check --check-format -o /dev/null po/<locale>.po`, then
@@ -334,14 +343,13 @@ def generated_section(records):
         "or missing values display the source English fallback. Technical "
         "validity and accepted coverage do not establish fluent review.",
         "",
-        "| Locale | Technical | Accepted | Review needed | Untranslated | Absent | Coverage | Fluent review |",
-        "|---|---|---:|---:|---:|---:|---:|---|",
+        "Coverage shows the percentage of current interface messages with an accepted translation. Even 100% coverage can include mistakes. Review tells you who has checked the wording.",
+        "",
+        "| Locale | Coverage | Review |",
+        "|---|---:|---|",
     ]
     rows.extend(
-        f"| `{record['locale']}` | {record['technical']} | "
-        f"{record['accepted']} | {record['review_needed']} | "
-        f"{record['untranslated']} | {record['absent']} | "
-        f"{record['coverage']}% | {record['fluent_review']} |"
+        f"| `{record['locale']}` | {record['coverage']}% | {record['fluent_review']} |"
         for record in records
     )
     rows.extend(["", END_MARKER])

@@ -18,7 +18,7 @@ users who want the latest features and improvements. Both are published on the
 |--------|---------------------|
 | Ubuntu 26.04 | Package attached to each GitHub release |
 | Debian 13 | Package attached to each GitHub release |
-| Fedora 44 | Package attached to each GitHub release |
+| Fedora 45 | Check release assets for a matching RPM |
 | Arch Linux and derivatives | Maintainer-published AUR package |
 
 See [Installation](installation) for commands and source-build instructions.
@@ -39,16 +39,20 @@ have published packages or regular testing.
 
 ## Tested distributions
 
+Maintainer and community columns record desktop use by the maintainer
+and reports from users respectively. Automated builds cover compilation and
+tests only. A dash means no verified success for that check.
+
 | Distribution | Maintainer tested | Community tested | Automated build |
 |--------------|:-----------------:|:----------------:|:---------------:|
 | Debian 13 | ✓ | ✓ | ✓ |
 | Xubuntu 26.04 | ✓ | ✓ | ✓ |
-| Arch Linux | ✓ | — | ✓ |
+| Arch Linux | ✓ | ✓ | ✓ |
 | MX Linux | — | ✓ | — |
-| Fedora 44 | — | — | ✓ |
-
-An automated build confirms that MeowMenu compiles and passes its test suite.
-It does not replace testing in a running Xfce desktop.
+| Fedora 45 | — | — | — |
+| FreeBSD | — | ✓ | — |
+| Manjaro | — | ✓ | — |
+| Linux Mint 27 XFCE | — | ✓ | — |
 
 See [Known limitations](known-limitations) for current caveats. If you try
 MeowMenu on another setup, you can share the result with a

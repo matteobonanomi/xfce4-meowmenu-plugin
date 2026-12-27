@@ -39,7 +39,7 @@ def payload_names(version=PUBLIC_VERSION):
     return (
         f"xfce4-meowmenu-plugin_{version}_ubuntu26.04_amd64.deb",
         f"xfce4-meowmenu-plugin_{version}_debian13_amd64.deb",
-        f"xfce4-meowmenu-plugin-{version}-1.fc44.x86_64.rpm",
+        f"xfce4-meowmenu-plugin-{version}-1.fc45.x86_64.rpm",
         f"xfce4-meowmenu-plugin-{version}.tar.gz",
     )
 

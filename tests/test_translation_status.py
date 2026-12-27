@@ -313,9 +313,8 @@ msgstr ""
         self.assertIn(
             "msgfmt --check --check-format -o /dev/null", STATUS.BASE_DOCUMENT
         )
-        self.assertIn("| Accepted |", section)
-        self.assertIn("| Review needed |", section)
-        self.assertIn("| Coverage |", section)
+        self.assertIn("Coverage shows the percentage of current interface messages with an accepted translation. Even 100% coverage can include mistakes. Review tells you who has checked the wording.\n\n| Locale | Coverage | Review |", section)
+        self.assertIn("| `xx` | 50% | Not reviewed |", section)
         self.assertNotIn("Provenance", section)
         self.assertNotIn("machine-assisted", section)
         self.assertNotIn("candidate_origin", section)
@@ -352,12 +351,50 @@ msgstr ""
             check=True,
         )
 
+    def test_catalog_rows_and_review_independence(self):
+        records = STATUS.inventory(ROOT)
+        locales = (ROOT / "po/LINGUAS").read_text().split()
+        rows = STATUS.generated_section(records).splitlines()
+        data = [row.split("|") for row in rows if row.startswith("| `")]
+        self.assertCountEqual([row[1].strip(" `") for row in data], locales)
+        for record in records:
+            locale = record["locale"]
+            expected = STATUS.FLUENT_REVIEW.get(locale, "Not reviewed")
+            self.assertEqual(record["fluent_review"], expected)
+        # A new interface message changes the denominator for every locale.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            po = root / "po"
+            po.mkdir()
+            for source in (ROOT / "po").glob("*.po"):
+                (po / source.name).symlink_to(source)
+            (po / "LINGUAS").symlink_to(ROOT / "po/LINGUAS")
+            template = next((ROOT / "po").glob("*.pot"))
+            copy = po / template.name
+            copy.write_text(template.read_text() + '\nmsgid "New fixture message"\nmsgstr ""\n')
+            changed = STATUS.inventory(root)
+            for before, after in zip(records, changed, strict=True):
+                self.assertEqual(after["inventory_total"], before["inventory_total"] + 1)
+                self.assertEqual(after["fluent_review"], before["fluent_review"])
+            copy.write_text(template.read_text())
+            self.assertEqual(STATUS.inventory(root), records)
+
+        with patch.dict(STATUS.FLUENT_REVIEW, {"de": "Maintainer"}):
+            updated = STATUS.inventory(ROOT)
+        for record in records:
+            if record["locale"] == "de":
+                record["fluent_review"] = "Maintainer"
+        self.assertEqual(records, updated)
+
     def test_review_map_is_explicit(self):
         self.assertEqual(
             STATUS.FLUENT_REVIEW,
             {
-                "en_GB": "Pending maintainer review",
-                "it": "Pending maintainer review",
+                "en_GB": "Maintainer",
+                "it": "Maintainer",
+                "de": "Users",
+                "es": "Users",
+                "fr": "Users",
             },
         )
 
@@ -389,7 +426,7 @@ msgstr ""
                     self.assertEqual(record["accepted"], accepted)
                     self.assertEqual(record["review_needed"], review_needed)
                     self.assertEqual(
-                        record["fluent_review"], "Pending maintainer review"
+                        record["fluent_review"], "Maintainer"
                     )
 
     def test_catalog_credits_do_not_use_generic_placeholders(self):

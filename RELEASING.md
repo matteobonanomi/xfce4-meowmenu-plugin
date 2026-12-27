@@ -11,7 +11,7 @@ Branch protection for `main` must require these six stable contexts:
 ```text
 build (ubuntu-26.04)
 build (debian-13)
-build (fedora-44)
+build (fedora-45)
 sanitizers
 static-checks
 no-optional-deps
@@ -103,7 +103,7 @@ Release owner. The workflow:
    ancestry and exact `NEWS` identity;
 2. creates one canonical tagged source archive;
 3. builds, runs the full product suite, installs, version-checks, and smoke
-   checks native packages for Ubuntu 26.04, Debian 13, and Fedora 44;
+   checks native packages for Ubuntu 26.04, Debian 13, and Fedora 45;
 4. builds, tests, reviews, installs, and version-checks the Arch recipe;
 5. runs repository, release, documentation, catalog, and AppStream checks;
 6. creates `SHA256SUMS`, verifies the exact inventory, and passes every file
@@ -113,12 +113,15 @@ After all mandatory gates pass, the release becomes public automatically. Its
 body is the complete matching `NEWS` entry. No confirmation phrase, evidence
 URL, second workflow run, or separate publication action is required.
 
+Use this Fedora 45 example for new releases. Compare earlier packages with
+their own [published checksums](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases).
+
 For `<version>`, the public release contains exactly:
 
 ```text
 xfce4-meowmenu-plugin_<version>_ubuntu26.04_amd64.deb
 xfce4-meowmenu-plugin_<version>_debian13_amd64.deb
-xfce4-meowmenu-plugin-<version>-1.fc44.x86_64.rpm
+xfce4-meowmenu-plugin-<version>-1.fc45.x86_64.rpm
 xfce4-meowmenu-plugin-<version>.tar.gz
 SHA256SUMS
 ```

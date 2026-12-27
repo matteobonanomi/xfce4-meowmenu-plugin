@@ -1,3 +1,10 @@
+1.0.0 (2026-12-31)
+=====
+- Locale: harden accepted coverage reporting
+- Docs: Add a GTK 3 CSS guide for customizing the panel button, menu, and launcher views.
+- Docs: Reorganize the documentation (known limitations, translations)
+- CD/CD: Update the Fedora RPM target from Fedora 44 to Fedora 45.
+
 1.0.0-rc2 (2026-11-20)
 =====
 - Bug: fix executable launch failure from search bar

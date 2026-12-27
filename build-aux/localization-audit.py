@@ -564,7 +564,10 @@ def run_self_test():
         catalog.write_text(_fixture_catalog("am"), encoding='utf-8')
 
         docs = root / "docs/translations.md"
-        docs.write_text(docs.read_text(encoding='utf-8').replace("| `am` | Pass | 1 |", "| `am` | Pass | 2 |", 1), encoding='utf-8')
+        original = docs.read_text(encoding='utf-8')
+        stale = original.replace("| `am` |", "| `missing` |", 1)
+        assert stale != original
+        docs.write_text(stale, encoding='utf-8')
         assert status_diagnostics(root)
         docs.write_text(STATUS.update_document("# Status\n", STATUS.inventory(root)), encoding='utf-8')
 

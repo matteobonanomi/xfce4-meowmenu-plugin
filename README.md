@@ -1,12 +1,7 @@
 # MeowMenu: a modern and configurable XFCE application launcher
 
 <p align="center">
-  <a href="https://www.xfce.org/"><img src="https://img.shields.io/badge/Xfce-4.16%2B-2284F2?logo=xfce&amp;logoColor=white" alt="Xfce 4.16 or later"></a>
-  <a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases"><img src="https://img.shields.io/github/v/release/matteobonanomi/xfce4-meowmenu-plugin?include_prereleases" alt="Version"></a>
   <a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/actions/workflows/ci.yml"><img src="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="COPYING"><img src="https://img.shields.io/badge/License-GPLv2%2B-blue.svg" alt="License: GPL v2+"></a>
-  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/language-C%2B%2B-00599C.svg" alt="Language: C++"></a>
-  <a href="https://www.gtk.org/"><img src="https://img.shields.io/badge/toolkit-GTK%203-7FAE3D.svg" alt="Toolkit: GTK 3"></a>
 </p>
 
 ![MeowMenu demo](docs/assets/images/demo.gif)
@@ -20,18 +15,20 @@ full-screen layouts, drag-and-drop actions, and an optional inline Calculator
 while keeping a familiar launcher workflow.
 
 It is fully keyboard-driven: Tab switches Applications and Places, ordinary
-arrows follow the visible arrangement without wrapping, and Ctrl+Tab is a
-deliberate no-op. See
-[keyboard navigation](docs/keyboard-navigation.md).
+arrows follow the visible arrangement without wrapping. See
+[keyboard navigation](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/keyboard-navigation).
 
 ## Install
 
-Each GitHub Release provides native packages for Ubuntu 26.04, Debian 13, and
-Fedora 44, plus the matching source archive and `SHA256SUMS` manifest. Arch
+Check [GitHub Releases](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases)
+for native packages for Ubuntu 26.04, Debian 13, and Fedora, the matching
+source archive and `SHA256SUMS` manifest. The Fedora 45 filename
+`xfce4-meowmenu-plugin-VERSION-1.fc45.x86_64.rpm` is an example.
+Verify the download using the installation guide before installing. Arch
 packaging is validated separately and is not attached as a binary; Arch users
 can use the maintainer-published
 [AUR package](https://aur.archlinux.org/packages/xfce4-meowmenu-plugin).
-Follow the [installation guide](docs/installation.md) for package commands,
+Follow the [installation guide](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/installation) for package commands,
 checksum verification, dependencies, source builds, removal, and full cleanup.
 
 After installation, restart the panel with `xfce4-panel -r`, then add
@@ -39,7 +36,7 @@ After installation, restart the panel with `xfce4-panel -r`, then add
 
 ## Release channels
 
-See [Support and compatibility](docs/support.md) to choose between the latest
+See [Support and compatibility](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/support) to choose between the latest
 release and a release candidate.
 
 ## Support and compatibility
@@ -47,15 +44,15 @@ release and a release candidate.
 MeowMenu supports Xfce 4.16 through 4.21. Xfce 4.20 on X11 is the primary
 supported setup. Wayland support is experimental.
 
-- [Support and compatibility](docs/support.md)
-- [Known limitations](docs/known-limitations.md)
-- [Testing](docs/testing.md)
-- [Translation status](docs/translations.md)
+- [Support and compatibility](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/support)
+- [Known limitations](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/known-limitations)
+- [Testing](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/testing)
+- [Translation status](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/translations)
 
 ## Build from source
 
 Install the dependencies in the
-[source-build guide](docs/installation.md#build-from-source), then run:
+[source-build guide](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/installation#build-from-source), then run:
 
 ```bash
 git clone https://github.com/matteobonanomi/xfce4-meowmenu-plugin.git
@@ -71,8 +68,8 @@ sudo meson install -C build
 Right-click the panel button and choose **Properties**. Four built-in presets
 ship with MeowMenu: Classic, Modern, Full Screen, and Minimal. Settings live in
 Xfconf and can be changed through the graphical preferences. See the
-[preset guide](docs/presets.md) and
-[configuration reference](docs/configuration.md).
+[preset guide](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/presets) and
+[configuration reference](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/configuration).
 
 ## Contribute and report
 
@@ -80,7 +77,7 @@ Xfconf and can be changed through the graphical preferences. See the
 - [Ordinary bug reports](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/issues/new?template=bug-report.yml)
 - [Compatibility reports](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/issues/new?template=compatibility-report.yml)
 - [Security policy](.github/SECURITY.md)
-- [Translation review](docs/translations.md)
+- [Translation review](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/translations)
 
 MeowMenu includes 56 gettext catalogs. Technical validity, accepted translation
 coverage, the English fallback, and fluent review are reported separately.
@@ -94,4 +91,4 @@ any later version. Original Whisker Menu was created by Graeme Gott; its
 [source remains available from Xfce](https://gitlab.xfce.org/panel-plugins/xfce4-whiskermenu-plugin).
 
 MeowMenu was developed with AI assistance; every change is maintainer-reviewed.
-[Read the full policy](docs/ai-policy.md).
+[AI Policy](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/ai-policy).

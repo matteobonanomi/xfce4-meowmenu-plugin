@@ -1,7 +1,7 @@
 ---
 title: Home
 layout: default
-nav_order: 1
+nav_order: 0
 has_children: false
 ---
 
@@ -23,6 +23,8 @@ customization, and an optional inline Calculator.
 - [Read known limitations](known-limitations)
 - [Run the testing checklist](testing)
 - [Review translation status](translations)
+- [CSS Customization](css-customization)
+- [How the maintainer reviews changes](ai-policy)
 
 Not sure which release to choose? See [Support and compatibility](support).
 

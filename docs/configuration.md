@@ -1,10 +1,12 @@
 ---
 title: Configuration
-nav_order: 4
+nav_order: 3
 has_children: false
 ---
 
 # Configuration
+
+For theme overrides, see [CSS Customization](css-customization).
 
 Right-click the MeowMenu panel button and choose **Properties**. Changes apply
 immediately and are saved in Xfconf.

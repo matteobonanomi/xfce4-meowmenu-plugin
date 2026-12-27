@@ -136,6 +136,16 @@ class ReleaseContractTest(unittest.TestCase):
                 manifest = write_checksums(assets, payloads)
                 VALIDATE.validate_assets(assets, version)
                 VALIDATE.validate_archive(payloads[-1], version)
+                rpm = next(assets.glob("*.rpm"))
+                self.assertTrue(rpm.name.endswith("-1.fc45.x86_64.rpm"))
+                previous = rpm.rename(rpm.with_name(rpm.name.replace("fc45", "fc44")))
+                with self.assertRaises(VALIDATE.ReleaseValidationError):
+                    VALIDATE.validate_assets(assets, version)
+                previous.rename(rpm)
+                manifest.unlink()
+                with self.assertRaises(VALIDATE.ReleaseValidationError):
+                    VALIDATE.validate_assets(assets, version)
+                manifest = write_checksums(assets, payloads)
                 entries = manifest.read_text(encoding="utf-8").splitlines()
                 self.assertEqual(len(entries), 4)
                 self.assertNotIn("SHA256SUMS", manifest.read_text(encoding="utf-8"))
@@ -594,7 +604,7 @@ class ReleaseContractTest(unittest.TestCase):
         for context in (
             "build (ubuntu-26.04)",
             "build (debian-13)",
-            "build (fedora-44)",
+            "build (fedora-45)",
             "sanitizers",
             "static-checks",
             "no-optional-deps",
@@ -712,7 +722,7 @@ class ReleaseContractTest(unittest.TestCase):
         for context in (
             "build (ubuntu-26.04)",
             "build (debian-13)",
-            "build (fedora-44)",
+            "build (fedora-45)",
             "sanitizers",
             "static-checks",
             "no-optional-deps",

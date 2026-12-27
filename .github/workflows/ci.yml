@@ -8,7 +8,7 @@
 # Required on `main`:
 #   build (ubuntu-26.04)
 #   build (debian-13)
-#   build (fedora-44)
+#   build (fedora-45)
 #   sanitizers
 #   static-checks
 #   no-optional-deps
@@ -37,14 +37,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        distro: [ubuntu-26.04, debian-13, fedora-44]
+        distro: [ubuntu-26.04, debian-13, fedora-45]
         include:
           - distro: ubuntu-26.04
             image: ubuntu:26.04
           - distro: debian-13
             image: debian:13
-          - distro: fedora-44
-            image: fedora:44
+          - distro: fedora-45
+            image: fedora:45
     container:
       image: ${{ matrix.image }}
     steps:
@@ -87,8 +87,8 @@ jobs:
               xvfb xauth \
               git ca-certificates
 
-      - name: Install build dependencies (Fedora 44)
-        if: matrix.distro == 'fedora-44'
+      - name: Install build dependencies (Fedora 45)
+        if: matrix.distro == 'fedora-45'
         run: |
           dnf -y install \
               gcc gcc-c++ make meson ninja-build pkgconf-pkg-config \

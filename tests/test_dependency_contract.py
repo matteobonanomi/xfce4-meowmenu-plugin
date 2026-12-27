@@ -172,7 +172,7 @@ class DependencyContractTests(unittest.TestCase):
             "\n  sanitizers:",
             maxsplit=1,
         )[0]
-        self.assertIn("distro: [ubuntu-26.04, debian-13, fedora-44]", build)
+        self.assertIn("distro: [ubuntu-26.04, debian-13, fedora-45]", build)
         self.assertIn("name: build (${{ matrix.distro }})", build)
         self.assertIn("--buildtype=debugoptimized", build)
         self.assertNotIn("matrix.buildtype", build)
@@ -199,7 +199,7 @@ class DependencyContractTests(unittest.TestCase):
         )
         self.assertIn('test -s "$testlog"', workflow)
         self.assertIn(
-            "xfce4-meowmenu-plugin-${RPM_VERSION}-1.fc44.x86_64.rpm",
+            "xfce4-meowmenu-plugin-${RPM_VERSION}-1.fc45.x86_64.rpm",
             workflow,
         )
         self.assertIn(
