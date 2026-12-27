@@ -102,7 +102,7 @@ def main() -> None:
     assert "--clean-stale-dev" in source
     assert 'STANDARD_PREFIX="/usr/local"' in source
     assert '"--prefix=${STANDARD_PREFIX}"' in source
-    assert "XDG_DATA_DIRS does not include /usr/local/share" in source
+    assert source.index('panel-paths.py" --check') < source.index('uninstall.sh" --no-restart')
     assert "Completely remove prior MeowMenu installation and user state" in source
     assert 'uninstall.sh" --no-restart' in source
     assert "PANEL_XDG_DATA_DIRS" not in source
