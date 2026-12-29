@@ -483,6 +483,10 @@ void check_input(Plugin* plugin)
 	settings->layout_mode = "docked";
 	settings->sidebar_position = "left";
 	settings->sidebar_enabled = true;
+	settings->search_bar_position = "top";
+	settings->view_mode = Settings::ViewAsList;
+	// Installed session commands would add distro-specific arrow targets.
+	settings->show_session = false;
 	settings->places_enabled = true;
 	settings->stay_on_focus_out = true;
 	settings->menu_width = 480;
@@ -513,8 +517,20 @@ void check_input(Plugin* plugin)
 	results();
 	press(window, GDK_KEY_BackSpace);
 	assert(text() == "Meo");
-	// Let the filtered result view finish allocating before directional input.
-	drain_ready_sources();
+	// GTK allocates filtered rows on the frame clock. A list shares one
+	// horizontal center across rows, which may lie left of the entry center.
+	auto* view = window->get_active_page()->get_view();
+	g_autoptr(GtkTreePath) first = gtk_tree_path_new_first();
+	Keyboard::NavigationRect row;
+	gint x = 0;
+	gint y = 0;
+	assert(meowmenu_test::run_until([&]() {
+		return gtk_widget_get_mapped(view->get_widget())
+				&& view->get_path_rectangle(first, &row)
+				&& gtk_widget_translate_coordinates(GTK_WIDGET(entry),
+						window->get_widget(), 0, 0, &x, &y)
+				&& row.y >= y + gtk_widget_get_allocated_height(GTK_WIDGET(entry));
+	}, k_window_visibility_timeout_ms, "search result below entry"));
 	gtk_widget_grab_focus(GTK_WIDGET(entry));
 	gtk_editable_set_position(GTK_EDITABLE(entry), 2);
 	press(window, GDK_KEY_Left);
@@ -526,11 +542,12 @@ void check_input(Plugin* plugin)
 	assert(start == 0 && end == 1 && focus() == GTK_WIDGET(entry));
 	gtk_editable_set_position(GTK_EDITABLE(entry), 0);
 	press(window, GDK_KEY_Left);
-	// At the left boundary no target lies beyond this full-width entry.
 	assert(gtk_editable_get_position(GTK_EDITABLE(entry)) == 0);
-	assert(focus() == GTK_WIDGET(entry));
+	const bool left = row.center_x2() < 2 * x + gtk_widget_get_allocated_width(GTK_WIDGET(entry));
+	assert(focus() == (left ? view->get_widget() : GTK_WIDGET(entry)));
+	gtk_entry_grab_focus_without_selecting(entry);
 	press(window, GDK_KEY_Down);
-	assert(focus() && focus() != GTK_WIDGET(entry));
+	assert(focus() == view->get_widget());
 	press(window, GDK_KEY_Tab, GDK_CONTROL_MASK);
 	press(window, GDK_KEY_ISO_Left_Tab, GDK_CONTROL_MASK | GDK_SHIFT_MASK);
 	assert(!window->is_places_active() && text() == "Meo");
