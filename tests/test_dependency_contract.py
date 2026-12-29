@@ -186,6 +186,27 @@ class DependencyContractTests(unittest.TestCase):
 
         self.assertNotIn("xfce-source-stack:", workflow)
 
+    def test_full_runs_enforce_resources_and_independent_selection(self):
+        ci = (ROOT / ".github/workflows/ci.yml").read_text()
+        steps = ci.split("- name: Meson test\n")[1:]
+        self.assertEqual(len(steps), 3)
+        for block in steps:
+            run = block.split("\n\n", 1)[0]
+            for flag in ("MEOWMENU_REQUIRE_DISPLAY", "MEOWMENU_REQUIRE_XFCONF"):
+                self.assertIn(flag + ": '1'", run)
+            self.assertIn("test_suite_metrics.py --verify", run)
+            self.assertIn("exit \"$status\"", run)
+        for recipe in ("debian/rules", "dist/rpm/xfce4-meowmenu-plugin.spec",
+                       "dist/arch/PKGBUILD"):
+            text = (ROOT / recipe).read_text()
+            for item in ("MEOWMENU_REQUIRE_DISPLAY=1", "MEOWMENU_REQUIRE_XFCONF=1",
+                         "xvfb-run -a", "intro-tests.json", "testlog.json",
+                         "test_suite_metrics.py --verify"):
+                self.assertIn(item, text, recipe)
+        helper = (ROOT / "build-aux/compat/assert-dependency-regime.sh").read_text()
+        self.assertIn("intro-tests.json", helper)
+        self.assertNotIn("configured=$((executed", helper)
+
     def test_release_package_ordering_is_derived_from_selected_version(self):
         workflow = (
             ROOT / ".github/workflows/packaging.yml"

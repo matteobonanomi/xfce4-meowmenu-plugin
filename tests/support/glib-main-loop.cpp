@@ -52,37 +52,6 @@ void drain_for(guint duration_ms, GMainContext* context)
 	g_main_loop_unref(loop);
 }
 
-SourceOwner::SourceOwner()
-	: source_id_(0)
-{
-}
-
-SourceOwner::~SourceOwner()
-{
-	clear();
-}
-
-void SourceOwner::attach(guint source_id)
-{
-	clear();
-	source_id_ = source_id;
-}
-
-void SourceOwner::fired()
-{
-	/* A fired source no longer belongs to the owner and must not be removed. */
-	source_id_ = 0;
-}
-
-void SourceOwner::clear()
-{
-	if (source_id_ != 0)
-	{
-		g_source_remove(source_id_);
-		source_id_ = 0;
-	}
-}
-
 EnvironmentScope::EnvironmentScope(const std::vector<std::string>& names)
 {
 	for (const std::string& name : names)

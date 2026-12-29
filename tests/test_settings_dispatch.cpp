@@ -2,6 +2,7 @@
  * Production-linked characterization of Settings notification fan-out.
  */
 
+#include "support/gtk-fixture.h"
 #include <cassert>
 #include <cmath>
 #include <cstdio>
@@ -62,11 +63,10 @@ void drain_ready_sources()
 
 static int run_test(int argc, char** argv)
 {
-	if (!gtk_init_check(&argc, &argv))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77;
-	}
+	(void) argc;
+	(void) argv;
+	if (const int display = meowmenu_test::display_status("settings_dispatch"))
+		return display;
 
 	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
 			XFCE_TYPE_PANEL_PLUGIN,
@@ -168,5 +168,5 @@ static int run_test(int argc, char** argv)
 
 int main(int argc, char** argv)
 {
-	return run_with_private_xfconf(argc, argv, &run_test);
+	return run_with_private_xfconf(argc, argv, &run_test, true);
 }

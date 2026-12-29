@@ -45,6 +45,16 @@ ARTIFACTS_SPEC.loader.exec_module(ARTIFACTS)
 
 
 class ReleaseContractTest(unittest.TestCase):
+    def test_packaged_test_resources(self):
+        for manifest in ("debian/control", "dist/rpm/xfce4-meowmenu-plugin.spec",
+                         "dist/arch/PKGBUILD"):
+            source = (ROOT / manifest).read_text().lower()
+            for package in ("xvfb", "xauth", "dbus", "xfconf"):
+                self.assertIn(package, source, manifest)
+        workflow = (ROOT / ".github/workflows/packaging.yml").read_text()
+        for suffix in (".selection", ".json"):
+            self.assertIn('test -s "$testlog' + suffix + '"', workflow)
+
     def test_news_describes_current_composition(self):
         news = (ROOT / "NEWS").read_text(encoding="utf-8")
         current = news.split("\n\n", maxsplit=1)[0]

@@ -2524,20 +2524,19 @@ bool WhiskerMenu::Window::dispatch_directional_navigation(
 
 //-----------------------------------------------------------------------------
 
-gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey* key_event)
+/* Window::on_key_press_event:
+ * @widget: event recipient.
+ * @key_event: input before GTK dispatches default widget bindings.
+ *
+ * Give child menus priority. Route printable input to Search once before
+ * a result can activate on Space. Backspace needs its own branch because
+ * it is a control key and an empty query must leave the menu open.
+ *
+ * Returns: GDK_EVENT_STOP for a handled key, otherwise propagate it.
+ */
+gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget,
+		GdkEventKey* key_event)
 {
-	// Type-to-search catch-all (supported behavior, supported behavior, supported behavior, supported behavior). This
-	// runs BEFORE GTK's default key chain so that:
-	//   - Printable keys typed while focus is on the results view do
-	//     not reach the view's default Space-activates-row handler.
-	//   - Each character is delivered to the entry exactly once (the
-	//     post-default signal must not also re-route, otherwise every
-	//     keystroke would be inserted twice once Window::search()
-	//     moves focus to the view).
-	// Backspace gets a dedicated branch (supported behavior): it must remove a
-	// character from the query regardless of which zone holds focus,
-	// but it is not classified Printable (control codepoint) and
-	// therefore cannot ride the generic printable redirect.
 	GtkWidget* entry = GTK_WIDGET(m_search_entry);
 	GtkWidget* focused = gtk_window_get_focus(m_window);
 	bool child_has_input_priority = false;
@@ -2649,11 +2648,7 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 
 	if (key_event->keyval == GDK_KEY_Escape)
 	{
-		// Esc ladder (supported behavior, supported behavior). Strict priority:
-		//   ContextMenuOpen > ResizeInProgress > QueryNonEmpty > MenuOpen.
-		// Each press peels one layer; Backspace/Delete MUST NOT close the
-		// menu (the explicit BackSpace branch above only redirects to the
-		// entry; the Esc ladder is the sole keyboard close path).
+		// Escape closes one layer per press, starting with the child menu.
 		GtkWidget* esc_focused = gtk_window_get_focus(m_window);
 		bool context_menu_open = false;
 		for (GtkWidget* w = esc_focused; w; w = gtk_widget_get_parent(w))
@@ -2762,13 +2757,7 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 
 gboolean WhiskerMenu::Window::on_key_press_event_after(GtkWidget* /*widget*/, GdkEventKey* /*key_event*/)
 {
-	// NOTE: type-to-search routing moved to the pre-default handler
-	// above so it can pre-empt GtkTreeView/GtkIconView's "Space
-	// activates the selected row" default binding (supported behavior). Keeping
-	// a duplicate redirect here would cause every keystroke to be
-	// inserted twice once Window::search() moves focus to the view
-	// per supported behavior. The post-default slot remains attached as a hook
-	// point for future expansion; today it is a no-op.
+	// Replaying input here would double-insert after Search moves focus.
 	return GDK_EVENT_PROPAGATE;
 }
 
@@ -3876,6 +3865,12 @@ void WhiskerMenu::Window::apply_menu_composition(
  */
 void WhiskerMenu::Window::update_layout()
 {
+	// Reparenting a focused row can clear the window's focus child.
+	GtkWidget* focused = gtk_widget_get_mapped(GTK_WIDGET(m_window))
+			? gtk_window_get_focus(m_window) : nullptr;
+	if (focused)
+		g_object_ref(focused);
+
 	m_layout_ltr = gtk_widget_get_default_direction() != GTK_TEXT_DIR_RTL;
 	m_layout_sidebar_enabled = m_settings->sidebar_enabled;
 
@@ -4306,6 +4301,21 @@ void WhiskerMenu::Window::update_layout()
 	bind_category_focus_adjustments();
 	reveal_active_category();
 	update_favourite_drop_targets();
+
+	if (focused)
+	{
+		// Respect a new focus choice made during the layout change.
+		if (!gtk_window_get_focus(m_window))
+		{
+			if (gtk_widget_get_mapped(focused) && gtk_widget_is_sensitive(focused)
+					&& gtk_widget_get_can_focus(focused)
+					&& gtk_widget_get_toplevel(focused) == GTK_WIDGET(m_window))
+				gtk_widget_grab_focus(focused);
+			else
+				gtk_entry_grab_focus_without_selecting(m_search_entry);
+		}
+		g_object_unref(focused);
+	}
 }
 
 //-----------------------------------------------------------------------------

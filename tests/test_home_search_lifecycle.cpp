@@ -108,25 +108,34 @@ void rmrf(const std::string& path)
 	g_rmdir(path.c_str());
 }
 
-bool fixture_init()
+/* fixture_init:
+ * @select_home: false keeps the inherited disposable Home for a failure test.
+ *
+ * Require both environment and GLib to resolve the same owned root.
+ */
+bool fixture_init(bool select_home)
 {
 	g_environment.reset(new meowmenu_test::EnvironmentScope({"HOME"}));
 	g_tree.reset(new meowmenu_test::TemporaryTree());
 	if (!g_tree->valid())
+	{
+		std::fprintf(stderr, "cannot create scratch HOME\n");
 		return false;
+	}
 	g_scratch_root = g_tree->root();
-	// Point HOME at the scratch root before GLib resolves it for the worker.
-	g_setenv("HOME", g_scratch_root.c_str(), TRUE);
+	if (!g_setenv("HOME", g_scratch_root.c_str(), select_home)
+			|| g_scratch_root != g_getenv("HOME")
+			|| g_scratch_root != g_get_home_dir())
+	{
+		std::fprintf(stderr, "cannot select scratch HOME\n");
+		return false;
+	}
 	return true;
 }
 
 void fixture_cleanup()
 {
-	if (!g_scratch_root.empty())
-	{
-		rmrf(g_scratch_root);
-		g_scratch_root.clear();
-	}
+	g_scratch_root.clear();
 	g_tree.reset();
 	g_environment.reset();
 }
@@ -208,20 +217,6 @@ DriveResult drive_worker(const std::string& query, int cap)
 	worker->cancel();
 	delete worker;
 	return result;
-}
-
-struct TimeoutState
-{
-	bool* expired;
-	meowmenu_test::SourceOwner* owner;
-};
-
-gboolean mark_timeout(gpointer data)
-{
-	TimeoutState* state = static_cast<TimeoutState*>(data);
-	*state->expired = true;
-	state->owner->fired();
-	return G_SOURCE_REMOVE;
 }
 
 bool contains(const std::vector<std::string>& v, const std::string& needle)
@@ -352,12 +347,11 @@ void test_immediate_cancel_silences_callbacks()
 	g_free(folded);
 
 	worker->cancel();
-	bool expired = false;
-	meowmenu_test::SourceOwner timeout_owner;
-	TimeoutState timeout_state = {&expired, &timeout_owner};
-	timeout_owner.attach(g_timeout_add(300, mark_timeout, &timeout_state));
-	meowmenu_test::run_until([&]() { return done_seen || expired; }, 300,
-			"cancelled home-search worker");
+	// A successor must finish even while the cancelled sink is draining.
+	assert(touch(g_scratch_root + "/replacement.txt"));
+	const auto replacement = drive_worker("replacement", 0);
+	assert(replacement.done_fired && replacement.names == std::vector<std::string>{"replacement.txt"});
+	meowmenu_test::drain_for(300);
 
 	delete worker;
 
@@ -371,22 +365,22 @@ void test_immediate_cancel_silences_callbacks()
 
 int main(int argc, char** argv)
 {
-	(void) argc;
-	(void) argv;
-
-	// Establish the scratch $HOME before ANY GLib/GTK home-dir resolution.
-	// g_get_home_dir() caches on its first call and permanently ignores
-	// later HOME changes. gtk_init_check() (below) may resolve the home dir
-	// while loading settings/modules in a live desktop session; if that
-	// happens before fixture_init(), g_get_home_dir() is pinned to the
-	// builder's real home and the worker scans it instead of the fixture
-	// tree — the assertions then fail and the test aborts.
-	if (!fixture_init())
+	// Resolve Home before any worker can cache a personal path.
+	if (!fixture_init(argc != 2 || strcmp(argv[1], "--selection")))
 	{
-		std::printf("# SKIP: cannot create scratch HOME\n");
-		return 0;
+		return 1;
 	}
 
+	std::puts("worker start");
+	if (argc == 2 && !strcmp(argv[1], "--sample"))
+	{
+		assert(touch(g_scratch_root + "/foobar.txt"));
+		const DriveResult result = drive_worker("foobar", 0);
+		assert(result.done_fired && result.names == std::vector<std::string>{"foobar.txt"});
+		std::puts("scratch sample");
+		fixture_cleanup();
+		return 0;
+	}
 	test_skips_hidden_entries();
 	test_skips_blocklist_directories();
 	test_skips_symlink_to_directory();

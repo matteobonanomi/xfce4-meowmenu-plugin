@@ -2,6 +2,7 @@
  * Shared behavior checks for the two runtime result-page implementations.
  */
 
+#include "support/gtk-fixture.h"
 #include <cassert>
 #include <cstdio>
 
@@ -62,6 +63,15 @@ void exercise_result_surface(ResultSurface* surface)
 	assert(gtk_tree_path_get_indices(selected)[0] == 0);
 	gtk_tree_path_free(selected);
 
+	gtk_list_store_clear(store);
+	assert(!surface->get_view()->get_selected_path());
+	assert(!surface->focus_first_result());
+	gtk_list_store_insert_with_values(store, &iter, 0,
+			LauncherView::COLUMN_TEXT, "Replacement", -1);
+	assert(surface->focus_first_result());
+	selected = surface->get_view()->get_selected_path();
+	assert(selected && gtk_tree_path_get_indices(selected)[0] == 0);
+	gtk_tree_path_free(selected);
 	surface->get_view()->unset_model();
 	g_object_unref(store);
 }
@@ -110,11 +120,10 @@ void exercise_view_replacement(Settings* settings, FavoritesPage* favorites,
 
 static int run_test(int argc, char** argv)
 {
-	if (!gtk_init_check(&argc, &argv))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77;
-	}
+	(void) argc;
+	(void) argv;
+	if (const int display = meowmenu_test::display_status("result_surfaces"))
+		return display;
 
 	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
 			XFCE_TYPE_PANEL_PLUGIN,
@@ -128,8 +137,15 @@ static int run_test(int argc, char** argv)
 			xfce_panel_plugin_get_property_base(host), SETTINGS_SCHEMA_VERSION);
 	Plugin* plugin = new Plugin(host);
 	Window* window = plugin->get_window();
-	exercise_result_surface(window->get_applications());
-	exercise_result_surface(window->get_places());
+	for (auto mode : {Settings::ViewAsIcons, Settings::ViewAsList})
+	{
+		plugin->get_settings()->view_mode = mode;
+		settle_private_xfconf();
+		window->get_applications()->update_view();
+		window->get_places()->reload_view();
+		exercise_result_surface(window->get_applications());
+		exercise_result_surface(window->get_places());
+	}
 	exercise_view_replacement(plugin->get_settings(),
 			window->get_favorites(), window->get_places());
 	settle_private_xfconf();
@@ -140,5 +156,5 @@ static int run_test(int argc, char** argv)
 
 int main(int argc, char** argv)
 {
-	return run_with_private_xfconf(argc, argv, &run_test);
+	return run_with_private_xfconf(argc, argv, &run_test, true);
 }

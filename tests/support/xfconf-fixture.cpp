@@ -26,25 +26,6 @@ const char* find_xfconfd()
 	return nullptr;
 }
 
-void remove_tree(const char* path)
-{
-	GDir* directory = g_dir_open(path, 0, nullptr);
-	if (directory)
-	{
-		while (const gchar* name = g_dir_read_name(directory))
-		{
-			gchar* child = g_build_filename(path, name, nullptr);
-			if (g_file_test(child, G_FILE_TEST_IS_DIR))
-				remove_tree(child);
-			else
-				g_remove(child);
-			g_free(child);
-		}
-		g_dir_close(directory);
-	}
-	g_rmdir(path);
-}
-
 }
 
 namespace meowmenu_test
@@ -63,43 +44,53 @@ XfconfFixture::~XfconfFixture()
 	stop();
 }
 
+/* XfconfFixture::start:
+ *
+ * Establish the entire profile before either service or test child starts.
+ * Returns false on unsafe setup, restoring all modified variables.
+ */
 bool XfconfFixture::start()
 {
 	if (active_)
 		return true;
 	const char* xfconfd = find_xfconfd();
 	gchar* dbus_daemon = g_find_program_in_path("dbus-daemon");
-	if (!xfconfd || !dbus_daemon)
-	{
-		g_free(dbus_daemon);
-		g_test_message("# SKIP: private D-Bus/xfconfd fixture unavailable");
-		return false;
-	}
+	unavailable_ = !xfconfd || !dbus_daemon;
 	g_free(dbus_daemon);
-	gchar* scratch = g_dir_make_tmp("meowmenu-private-xfconf-XXXXXX", nullptr);
-	if (!scratch)
+	scratch_.reset(new TemporaryTree);
+	environment_.reset(new EnvironmentScope({"HOME", "XDG_DATA_HOME",
+		"XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "DISPLAY",
+		"XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS", "DBUS_STARTER_ADDRESS",
+		"DBUS_STARTER_BUS_TYPE", "MEOWMENU_TEST_BUS"}));
+	const std::string display = g_getenv("DISPLAY") ? g_getenv("DISPLAY") : "";
+	const std::string authority = g_getenv("XAUTHORITY")
+			? g_getenv("XAUTHORITY") : std::string(g_get_home_dir()) + "/.Xauthority";
+	if (!scratch_->valid() || !scratch_->mkdir("Desktop")
+			|| !g_setenv("HOME", scratch_->root().c_str(), TRUE))
+		return setup_error();
+	for (const char* key : {"XDG_DATA_HOME", "XDG_CONFIG_HOME",
+			"XDG_CACHE_HOME", "XDG_RUNTIME_DIR"})
 	{
-		g_test_message("# SKIP: private Xfconf scratch directory unavailable");
+		if (!scratch_->mkdir(key)
+				|| !g_setenv(key, scratch_->path(key).c_str(), TRUE))
+			return setup_error();
+	}
+	if (unavailable_)
+	{
+		stop();
 		return false;
 	}
-	scratch_ = scratch;
-	g_free(scratch);
-	gchar* display = g_strdup(g_getenv("DISPLAY"));
-	gchar* xauthority = g_strdup(g_getenv("XAUTHORITY"));
-	environment_.reset(new EnvironmentScope({"XDG_CONFIG_HOME",
-		"XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "DISPLAY", "XAUTHORITY",
-		"DBUS_SESSION_BUS_ADDRESS"}));
-	g_setenv("XDG_CONFIG_HOME", scratch_.c_str(), TRUE);
-	g_setenv("XDG_CACHE_HOME", scratch_.c_str(), TRUE);
-	g_setenv("XDG_RUNTIME_DIR", scratch_.c_str(), TRUE);
 	bus_ = g_test_dbus_new(G_TEST_DBUS_NONE);
 	g_test_dbus_up(bus_);
-	if (display)
-		g_setenv("DISPLAY", display, TRUE);
-	if (xauthority)
-		g_setenv("XAUTHORITY", xauthority, TRUE);
-	g_free(display);
-	g_free(xauthority);
+	// GTestDBus clears the runtime directory along with DISPLAY.
+	if (!g_setenv("XDG_RUNTIME_DIR", scratch_->path("XDG_RUNTIME_DIR").c_str(), TRUE))
+		return setup_error();
+	const char* address = g_test_dbus_get_bus_address(bus_);
+	if (!address || !*address || g_strcmp0(address, g_getenv("DBUS_SESSION_BUS_ADDRESS"))
+			|| !g_setenv("MEOWMENU_TEST_BUS", address, TRUE)
+			|| (!display.empty() && !g_setenv("DISPLAY", display.c_str(), TRUE))
+			|| !g_setenv("XAUTHORITY", authority.c_str(), TRUE))
+		return setup_error();
 	gchar* daemon_argv[] = {const_cast<gchar*>(xfconfd), nullptr};
 	GError* error = nullptr;
 	const bool spawned = g_spawn_async(nullptr, daemon_argv, nullptr,
@@ -108,7 +99,7 @@ bool XfconfFixture::start()
 			nullptr, nullptr, &xfconfd_pid_, &error);
 	if (!spawned || !wait_for_service())
 	{
-		g_test_message("# SKIP: private xfconfd failed to start%s%s",
+		g_test_message("private xfconfd failed to start%s%s",
 			error ? ": " : "", error ? error->message : "");
 		g_clear_error(&error);
 		stop();
@@ -117,6 +108,14 @@ bool XfconfFixture::start()
 	g_clear_error(&error);
 	active_ = true;
 	return true;
+}
+
+bool XfconfFixture::setup_error()
+{
+	unavailable_ = false;
+	g_printerr("unsafe private Xfconf setup\n");
+	stop();
+	return false;
 }
 
 bool XfconfFixture::wait_for_service()
@@ -200,11 +199,7 @@ void XfconfFixture::stop()
 		bus_ = nullptr;
 	}
 	environment_.reset();
-	if (!scratch_.empty())
-	{
-		remove_tree(scratch_.c_str());
-		scratch_.clear();
-	}
+	scratch_.reset();
 }
 
 }

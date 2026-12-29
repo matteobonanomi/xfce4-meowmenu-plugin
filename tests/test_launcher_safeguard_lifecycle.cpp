@@ -37,6 +37,7 @@
  * under the sanitizers.
  */
 
+#include "support/gtk-fixture.h"
 #include "ui/launcher-view.h"
 #include "config/xfce-helpers.h"
 #include "launcher/command-timeout.h"
@@ -232,11 +233,8 @@ int main()
 	// cannot do without a display connection. Skip cleanly on a headless host
 	// instead of aborting; CI supplies a virtual display so the safeguard
 	// lifetime path still runs under the sanitizers.
-	if (!gtk_init_check(nullptr, nullptr))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77; // meson exitcode protocol: 77 marks the test skipped
-	}
+	if (const int display = meowmenu_test::display_status("launcher_safeguard_lifecycle"))
+		return display;
 
 	GtkWidget* scrolled = gtk_scrolled_window_new(nullptr, nullptr);
 	g_object_ref_sink(scrolled);

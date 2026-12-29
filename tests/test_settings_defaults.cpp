@@ -2,6 +2,7 @@
  * Characterization of runtime and migration-seed setting defaults.
  */
 
+#include "support/gtk-fixture.h"
 #include "settings.h"
 
 #include "core/plugin.h"
@@ -169,11 +170,10 @@ void assert_descriptor_policy()
 
 static int run_test(int argc, char** argv)
 {
-	if (!gtk_init_check(&argc, &argv))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77;
-	}
+	(void) argc;
+	(void) argv;
+	if (const int display = meowmenu_test::display_status("settings_defaults"))
+		return display;
 
 	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
 			XFCE_TYPE_PANEL_PLUGIN,
@@ -203,5 +203,5 @@ static int run_test(int argc, char** argv)
 
 int main(int argc, char** argv)
 {
-	return run_with_private_xfconf(argc, argv, &run_test);
+	return run_with_private_xfconf(argc, argv, &run_test, true);
 }

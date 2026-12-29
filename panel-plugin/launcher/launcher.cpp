@@ -255,6 +255,20 @@ void Launcher::hide()
 
 void Launcher::run(GdkScreen* screen) const
 {
+	run_command(screen, false);
+}
+
+//-----------------------------------------------------------------------------
+
+/* Launcher::run_command:
+ * @screen: target screen.
+ * @already_recorded: the activating page has recorded this attempt.
+ *
+ * Count a successful start only once. Keep the existing accounting for
+ * direct calls and failed attempts, including empty commands.
+ */
+void Launcher::run_command(GdkScreen* screen, bool already_recorded) const
+{
 	// Expand the field codes
 	const gchar* string = garcon_menu_item_get_command(m_item);
 	if (xfce_str_is_empty(string))
@@ -272,14 +286,15 @@ void Launcher::run(GdkScreen* screen) const
 	g_free(uri);
 
 	// Parse and spawn command
-	spawn(screen, command,
+	const bool started = spawn(screen, command,
 			garcon_menu_item_get_path(m_item),
 			garcon_menu_item_supports_startup_notification(m_item),
 			garcon_menu_item_get_icon_name(m_item));
 
 	g_free(command);
 
-	m_settings->usage_stats.record_launch(get_desktop_id());
+	if (!started || !already_recorded)
+		m_settings->usage_stats.record_launch(get_desktop_id());
 }
 
 //-----------------------------------------------------------------------------

@@ -1,3 +1,4 @@
+#include "support/gtk-fixture.h"
 #include "search/calculator-result.h"
 
 #include <glib.h>
@@ -30,11 +31,10 @@ void test_success_suppresses_fallbacks_only()
 
 int main(int argc, char** argv)
 {
-	if (!gtk_init_check(&argc, &argv))
-	{
-		g_test_message("SKIP: GTK display unavailable");
-		return 0;
-	}
+	(void) argc;
+	(void) argv;
+	if (const int display = meowmenu_test::display_status("calculator_search_results"))
+		return display;
 	g_test_init(&argc, &argv, nullptr);
 	g_test_add_func("/calculator/search-results/success-suppresses-fallbacks",
 			test_success_suppresses_fallbacks_only);

@@ -1,5 +1,6 @@
 /* GTK-backed coverage for displayed tree-row directional movement. */
 
+#include "support/gtk-fixture.h"
 #include "ui/launcher-tree-view.h"
 
 #include <gtk/gtk.h>
@@ -23,11 +24,8 @@ GtkTreePath* path_at(int index)
 
 int main()
 {
-	if (!gtk_init_check(nullptr, nullptr))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77;
-	}
+	if (const int display = meowmenu_test::display_status("launcher_tree_view"))
+		return display;
 
 	GtkWidget* window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
 	g_object_ref_sink(window);

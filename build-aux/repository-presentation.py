@@ -135,6 +135,10 @@ def fallback_repository_files(root: Path):
 def repository_files(root: Path):
     """List cached and new non-ignored text files in the current worktree."""
     try:
+        # A release archive can sit under an ignored build directory.
+        # Only a checkout root owns its inventory, including linked worktrees.
+        if not (root / ".git").exists():
+            raise FileNotFoundError
         result = subprocess.run(
             [
                 "git", "ls-files", "--cached", "--others",

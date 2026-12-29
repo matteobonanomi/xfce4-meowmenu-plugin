@@ -518,12 +518,15 @@ bool Page::activate_first()
 
 //-----------------------------------------------------------------------------
 
+/* Page::launcher_activated:
+ * @path: row in the active result model.
+ *
+ * Record an accepted attempt before dispatch, independently of Recent
+ * eligibility. Pass that credit through to the ordinary launcher.
+ */
 void Page::launcher_activated(GtkTreePath* path)
 {
-	// NOTE: 250 ms debounce against held-Enter key-repeat bursts (the documented behavior,
-	// the documented behavior). The state is process-global across pages because a single
-	// user keypress can only target one launcher at a time and a stuck
-	// key must not multi-launch.
+	// A held key can repeat across pages within the same 250 ms interval.
 	static Keyboard::ActivationDebounce s_debounce;
 	if (!s_debounce.accept(g_get_monotonic_time()))
 	{
@@ -538,8 +541,8 @@ void Page::launcher_activated(GtkTreePath* path)
 		return;
 	}
 
-	// Add to recent and record frecency stats
-	if (Launcher* launcher = dynamic_cast<Launcher*>(element))
+	Launcher* launcher = dynamic_cast<Launcher*>(element);
+	if (launcher)
 	{
 		if (remember_launcher(launcher))
 		{
@@ -549,8 +552,13 @@ void Page::launcher_activated(GtkTreePath* path)
 	}
 
 	GdkScreen* screen = gtk_widget_get_screen(m_widget);
-	m_window->perform_then_dismiss(
-			[element, screen]() { element->run(screen); });
+	m_window->perform_then_dismiss([element, launcher, screen]()
+	{
+		if (launcher)
+			launcher->run_command(screen, true);
+		else
+			element->run(screen);
+	});
 }
 
 //-----------------------------------------------------------------------------

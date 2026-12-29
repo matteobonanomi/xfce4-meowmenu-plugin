@@ -5,7 +5,6 @@ test_support = static_library(
     'support/glib-main-loop.cpp',
     'support/temp-tree.cpp',
     'support/gtk-fixture.cpp',
-    'support/application-fixture.cpp',
     'support/xfconf-fixture.cpp',
     'support/xfconf-xml.cpp',
   ),
@@ -59,7 +58,7 @@ test_contract_matrix = executable(
 )
 
 foreach contract_case : [
-  ['focus_router', 'keyboard'],
+  ['focus_router', 'keyboard'], ['usage_stats', 'usage'],
   ['window_size_clamp', 'geometry'], ['layout_sensitivity', 'layout'],
   ['window_frame', 'frame'],
   ['menu_composition', 'composition'], ['grid_cell_metrics', 'grid'],
@@ -123,7 +122,7 @@ test_launcher_tree_view = executable(
   cpp_args: ['-ffunction-sections', '-fdata-sections'],
   link_args: ['-Wl,--gc-sections'],
   include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [exo, garcon, glib, gio, gtk, libxfce4ui, libxfce4util, xfconf],
+  dependencies: [test_support_dep, exo, garcon, glib, gio, gtk, libxfce4ui, libxfce4util, xfconf],
 )
 
 test('launcher_tree_view', test_launcher_tree_view, timeout: 30)
@@ -267,8 +266,9 @@ test_calculator_result = executable(
   ],
   cpp_args: calculator_test_cpp_args,
   include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, gtk, dependency('pangoft2')],
+  dependencies: [test_support_dep, glib, gtk, dependency('pangoft2')],
 )
+test('calculator_policy', test_calculator_result, args: ['--pure'])
 test('calculator_result', test_calculator_result)
 
 test_calculator_search_results = executable(
@@ -279,7 +279,7 @@ test_calculator_search_results = executable(
   ],
   cpp_args: calculator_test_cpp_args,
   include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, gtk],
+  dependencies: [test_support_dep, glib, gtk],
 )
 test('calculator_search_results', test_calculator_search_results)
 
@@ -328,10 +328,11 @@ test_preset_io_sources = [
 test_preset_io = executable(
   'test_preset_io',
   test_preset_io_sources,
-  cpp_args: ['-ffunction-sections', '-fdata-sections'],
+  cpp_args: ['-ffunction-sections', '-fdata-sections',
+    '-DMEOWMENU_TEST_PRESET_DIR="' + meson.current_source_dir() / '..' / 'data' / 'presets' + '"'],
   link_args: ['-Wl,--gc-sections'],
   include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, xfconf, libxfce4util],
+  dependencies: [test_support_dep, glib, xfconf, libxfce4util],
 )
 
 test('preset_io', test_preset_io)
@@ -345,7 +346,7 @@ test('preset_io', test_preset_io)
 # enumerate_preset_files() and their Settings-free dependencies survive. The test
 # otherwise fails at Boolean::set(), Integer::set(), String::set(), and
 # IconSize::set() from the uncalled Settings mutation paths.
-# skips cleanly (TAP SKIP, exit 0) when xfconfd / dbus-daemon are unavailable.
+# Optional missing services use the Meson process skip status (77).
 test_preset_xfconf_sources = [
   'test_preset_xfconf.cpp',
   'private-xfconf-fixture.cpp',
@@ -649,6 +650,9 @@ test('result_surfaces', test_result_surfaces, timeout: 30)
 test_result_drag_contract = executable(
   'test_result_drag_contract',
   ['test_result_drag_contract.cpp', 'private-xfconf-fixture.cpp'],
+  # Observe the final drop decision without a compositor-owned drag context.
+  link_args: ['-Wl,--wrap=gtk_drag_finish'],
+  cpp_args: ['-fno-access-control'],
   link_with: meowmenu_test_runtime,
   include_directories: include_directories('..' / 'panel-plugin'),
   dependencies: [test_support_dep, garcon, glib, gtk, libxfce4panel, libxfce4ui, libxfce4util, xfconf],
@@ -659,6 +663,7 @@ test('result_drag_contract', test_result_drag_contract, timeout: 30)
 test_window_transactions = executable(
   'test_window_transactions',
   ['test_window_transactions.cpp', 'private-xfconf-fixture.cpp'],
+  cpp_args: ['-fno-access-control'],
   link_with: meowmenu_test_runtime,
   include_directories: include_directories('..' / 'panel-plugin'),
   dependencies: [test_support_dep, garcon, glib, gtk, libxfce4panel, libxfce4ui, libxfce4util, xfconf],
@@ -684,6 +689,7 @@ test('plugin_lifecycle', test_plugin_lifecycle, timeout: 30)
 test_settings_dialog_lifecycle = executable(
   'test_settings_dialog_lifecycle',
   ['test_settings_dialog_lifecycle.cpp', 'private-xfconf-fixture.cpp'],
+  cpp_args: ['-fno-access-control'],
   link_with: meowmenu_test_runtime,
   include_directories: include_directories('..' / 'panel-plugin'),
   dependencies: [test_support_dep, garcon, glib, gtk, libxfce4panel, libxfce4ui, libxfce4util, xfconf],
@@ -694,6 +700,10 @@ test('settings_dialog_lifecycle', test_settings_dialog_lifecycle, timeout: 30)
 test_settings_lifecycle = executable(
   'test_settings_lifecycle',
   ['test_settings_lifecycle.cpp', 'private-xfconf-fixture.cpp'],
+  cpp_args: [
+    '-DMEOWMENU_FIXTURES="' + meson.current_source_dir() / 'fixtures' + '"',
+    '-DMEOWMENU_TEST_PRESET_DIR="' + meson.current_source_dir() / '..' / 'data' / 'presets' + '"',
+  ],
   link_with: meowmenu_test_runtime,
   include_directories: include_directories('..' / 'panel-plugin'),
   dependencies: [test_support_dep, garcon, glib, gtk, libxfce4panel, libxfce4ui, libxfce4util, xfconf],
@@ -721,7 +731,19 @@ test_launcher_safeguard_lifecycle = executable(
   test_launcher_safeguard_lifecycle_sources,
   include_directories: include_directories('..' / 'panel-plugin'),
   cpp_args: xfce_helper_cpp_args,
-  dependencies: [glib, gtk],
+  dependencies: [test_support_dep, glib, gtk],
 )
 
 test('launcher_safeguard_lifecycle', test_launcher_safeguard_lifecycle, timeout: 30)
+
+test_fixture_isolation = executable(
+  'test_fixture_isolation',
+  ['test_fixture_isolation.cpp', 'private-xfconf-fixture.cpp'],
+  dependencies: [test_support_dep, gio, gtk, xfconf],
+)
+test('fixture_isolation', test_fixture_isolation, args: [test_home_search_lifecycle])
+
+test('prerequisites', python3,
+  args: [files('test_prerequisites.py'), meson.current_build_dir()],
+  timeout: 60,
+)

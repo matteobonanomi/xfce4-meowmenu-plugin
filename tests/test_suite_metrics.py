@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import math
 import json
 import os
 import re
@@ -11,22 +13,20 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime
 from pathlib import Path
+
+
 SOURCE_SUFFIXES = {".cpp", ".h", ".py", ".sh"}
 TEST_REGISTRATION = re.compile(r"^\s*test\s*\(", re.MULTILINE)
 NATIVE_CASE = re.compile(r"g_test_add(?:_data)?_func\s*\(")
 PYTHON_CASE = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]+\s*\(", re.MULTILINE)
-RESULT_BLOCK = re.compile(
-    r"^test:\s+[^:]+:(?P<name>[^\s]+)\n"
-    r"(?:^start time:\s+(?P<start>[^\n]+)\n)?"
-    r"^duration:\s+(?P<seconds>[0-9.]+)s\n"
-    r"^result:\s+exit status (?P<status>\d+)",
-    re.MULTILINE | re.DOTALL,
-)
+
+
 def run(command: list[str], cwd: Path) -> str:
     """Run a read-only command and return its UTF-8 output."""
     return subprocess.check_output(command, cwd=cwd, text=True).strip()
+
+
 def source_files(root: Path) -> list[Path]:
     """Return maintained test and build files, excluding generated trees."""
     files = []
@@ -36,8 +36,12 @@ def source_files(root: Path) -> list[Path]:
         if path.name == "meson.build" or path.suffix in SOURCE_SUFFIXES:
             files.append(path)
     return sorted(files)
+
+
 def git_source_files(root: Path, revision: str) -> list[tuple[str, str]]:
     """Load maintained files from a Git revision without changing the tree."""
+    if not checkout(root):
+        raise ValueError("--revision requires a source checkout")
     names = run(
         ["git", "ls-tree", "-r", "--name-only", revision, "tests"], root
     ).splitlines()
@@ -50,11 +54,15 @@ def git_source_files(root: Path, revision: str) -> list[tuple[str, str]]:
             continue
         selected.append((name, run(["git", "show", f"{revision}:{name}"], root)))
     return selected
+
+
 def count_lines(root: Path, revision: str | None) -> int:
     """Count source lines in the maintained test/build scope."""
     if revision:
         return sum(len(content.splitlines()) for _, content in git_source_files(root, revision))
     return sum(len(path.read_text(encoding="utf-8").splitlines()) for path in source_files(root))
+
+
 def current_texts(root: Path, revision: str | None) -> list[tuple[str, str]]:
     """Return the test/build texts used by source-only measurements."""
     if revision:
@@ -63,6 +71,8 @@ def current_texts(root: Path, revision: str | None) -> list[tuple[str, str]]:
         (str(path.relative_to(root)), path.read_text(encoding="utf-8"))
         for path in source_files(root)
     ]
+
+
 def source_counts(root: Path, revision: str | None) -> dict[str, int]:
     """Count textual registrations and named behavior cases."""
     texts = current_texts(root, revision)
@@ -75,6 +85,8 @@ def source_counts(root: Path, revision: str | None) -> dict[str, int]:
         "python_named_cases": python,
         "meaningful_scenarios": native + python,
     }
+
+
 def introspect(root: Path, build_dir: Path) -> dict[str, object]:
     """Read configured test topology when Meson has produced introspection data."""
     result: dict[str, object] = {}
@@ -99,54 +111,109 @@ def introspect(root: Path, build_dir: Path) -> dict[str, object]:
     result["helper_stubs"] = sum(
         target.get("name") == "calculator-engine-stub" for target in test_targets
     )
-    result["registered_names"] = [test.get("name", "") for test in tests]
+    result["registered_names"] = selection(tests)
     return result
-def parse_testlog(build_dir: Path) -> dict[str, object]:
-    """Extract timing, diagnostics, skips, and named results from Meson's log."""
-    log_path = build_dir / "meson-logs" / "testlog.txt"
-    if not log_path.exists():
-        return {"wall_samples": [], "cumulative_seconds": 0.0, "results": []}
-    content = log_path.read_text(encoding="utf-8", errors="replace")
-    results = []
-    starts = []
-    ends = []
-    for match in RESULT_BLOCK.finditer(content):
-        item = match.groupdict()
-        status = int(item.pop("status"))
-        start = item.pop("start")
-        if start:
-            start_seconds = datetime.strptime(
-                start.strip(), "%H:%M:%S"
-            ).hour * 3600 + datetime.strptime(
-                start.strip(), "%H:%M:%S"
-            ).minute * 60 + datetime.strptime(
-                start.strip(), "%H:%M:%S"
-            ).second
-            starts.append(start_seconds)
-            ends.append(start_seconds + float(item["seconds"]))
-        item["result"] = "OK" if status == 0 else "SKIP" if status == 77 else "FAIL"
-        results.append(item)
-    criticals = len(re.findall(r"(?im)^.*\bCRITICAL \*\*.*$", content))
-    warnings = len(re.findall(r"(?im)^.*\bWARNING \*\*.*$", content))
-    skips = [item["name"] for item in results if item["result"] == "SKIP"]
-    cumulative = sum(float(item["seconds"]) for item in results)
-    wall = max(ends) - min(starts) if starts else cumulative
-    return {
-        "wall_samples": [round(wall, 3)] if results else [],
-        "cumulative_seconds": round(cumulative, 3),
-        "unexpected_criticals": criticals,
-        "unexpected_warnings": warnings,
-        "declared_skips": skips,
-        "results": [f"{item['name']}={item['result']}" for item in results],
-    }
+
+
+def selection(tests):
+    """Read enabled names independently of process output."""
+    return [
+        test["name"] if ":" in test["name"] else
+        test["suite"][0].split(":", 1)[0] + ":" + test["name"]
+        for test in tests
+    ]
+
+
+def checkout(root: Path) -> bool:
+    """Require the selected directory to own its worktree metadata."""
+    return (root / ".git").exists()
+
+
+def reconcile(selected, lines):
+    """Match one JSON record per invocation, preserving abnormal child status."""
+    expected = Counter(selected)
+    seen = Counter()
+    outcomes = []
+    issues = []
+    skips = []
+    total = 0.0
+    start = end = None
+    for number, line in enumerate(lines, 1):
+        try:
+            row = json.loads(line)
+            name = row["name"]
+            status = row["result"]
+            code = row["returncode"]
+            elapsed = row["duration"]
+            stamp = row["starttime"]
+            if (not isinstance(name, str) or not name or type(code) is not int
+                    or any(type(v) not in (int, float) or not math.isfinite(v)
+                           or v < 0 for v in (elapsed, stamp))):
+                raise ValueError
+            output = row.get("stdout", "")
+            if not isinstance(output, str):
+                raise ValueError
+            reason = next((msg.strip() for msg in output.splitlines()
+                           if "SKIP" in msg.upper()), "")
+            if status == "TIMEOUT":
+                result = "TIMEOUT"
+            elif code < 0:
+                result = f"CRASH signal {-code}"
+            elif status == "SKIP" and code == 77 and reason:
+                result = "SKIP " + reason
+                skips.append(name)
+            elif status == "OK" and code == 0 and not reason:
+                result = "OK"
+            elif status in ("FAIL", "ERROR") and code:
+                result = f"FAIL exit {code}"
+            else:
+                result = f"ambiguous {status} exit {code}"
+            seen[name] += 1
+            outcomes.append(f"{name}={result}")
+            if result != "OK":
+                issues.append(outcomes[-1])
+            total += elapsed
+            start = stamp if start is None else min(start, stamp)
+            end = max(end or 0, stamp + elapsed)
+        except (ValueError, KeyError, TypeError, OverflowError):
+            issues.append(f"malformed record {number}")
+    for name in sorted(expected.keys() | seen.keys()):
+        if seen[name] != expected[name]:
+            kind = "missing" if seen[name] < expected[name] else (
+                "duplicate" if name in expected else "extra")
+            issues.append(f"{kind} {name} expected {expected[name]} got {seen[name]}")
+    if not expected:
+        issues.append("empty selection")
+    return {"wall_samples": [] if start is None else [round(end - start, 3)],
+            "cumulative_seconds": round(total, 3), "declared_skips": skips,
+            "results": outcomes, "issues": issues}
+
+
+def parse_testlog(build_dir: Path, selected):
+    """Read fresh machine outcomes and retain separate native diagnostics."""
+    logs = build_dir / "meson-logs"
+    source = logs / "testlog.json"
+    content = (logs / "testlog.txt").read_text(errors="replace") if (
+        logs / "testlog.txt").exists() else ""
+    report = reconcile(selected, source.read_text().splitlines() if source.exists() else [])
+    for level in ("critical", "warning"):
+        report["unexpected_" + level + "s"] = len(re.findall(
+            rf"(?im)^.*\b{level} \*\*.*$", content))
+    return report
+
+
 def revision_state(root: Path) -> dict[str, object]:
     """Describe the source revision and whether the worktree is dirty."""
+    if not checkout(root):
+        return {"revision": "unversioned", "dirty": None}
     try:
         revision = run(["git", "rev-parse", "HEAD"], root)
         dirty = bool(run(["git", "status", "--porcelain"], root))
     except (OSError, subprocess.CalledProcessError):
         revision, dirty = "unversioned", None
     return {"revision": revision, "dirty": dirty}
+
+
 def build_measurement(root: Path, build_dir: Path, revision: str | None) -> dict[str, object]:
     """Build a serializable measurement snapshot."""
     result = {
@@ -163,8 +230,11 @@ def build_measurement(root: Path, build_dir: Path, revision: str | None) -> dict
         "test_build_footprint_bytes": build_footprint(build_dir),
     }
     result.update(introspect(root, build_dir))
-    result.update(parse_testlog(build_dir))
+    if "registered_names" in result or (build_dir / "meson-logs").exists():
+        result.update(parse_testlog(build_dir, result.get("registered_names", [])))
     return result
+
+
 def build_footprint(build_dir: Path) -> int:
     """Return the byte footprint of the build tree, not its filesystem."""
     if not build_dir.exists():
@@ -174,25 +244,52 @@ def build_footprint(build_dir: Path) -> int:
         if path.is_file():
             total += path.stat().st_size
     return total
+
+
 def self_check(root: Path) -> None:
     """Exercise the parser against a small synthetic test result set."""
-    with tempfile.TemporaryDirectory() as directory:
-        build_dir = Path(directory)
-        log_dir = build_dir / "meson-logs"
-        log_dir.mkdir()
-        (log_dir / "testlog.txt").write_text(
-            "test: sample:alpha\n"
-            "duration: 0.10s\n"
-            "result: exit status 0\n"
-            "test: sample:beta\n"
-            "duration: 0.20s\n"
-            "result: exit status 77\n",
-            encoding="utf-8",
-        )
-        parsed = parse_testlog(build_dir)
-        assert parsed["cumulative_seconds"] == 0.3
-        assert parsed["declared_skips"] == ["beta"]
-        assert parse_testlog(build_dir / "missing")["wall_samples"] == []
+    for location in (None, root / "build" if (root / "build").exists() else root):
+        with tempfile.TemporaryDirectory(dir=location) as directory:
+            archive = Path(directory)
+            assert revision_state(archive) == {"revision": "unversioned", "dirty": None}
+            try:
+                git_source_files(archive, "HEAD")
+            except ValueError as exc:
+                assert "--revision" in str(exc)
+            else:
+                raise AssertionError("archive inherited parent revision")
+
+    def record(name, state="OK", code=0):
+        return json.dumps(dict(name=name, result=state, returncode=code,
+                               duration=1, starttime=100, stdout="# SKIP: missing bus"
+                               if code == 77 else ""))
+
+    good = record("sample:alpha")
+    assert not reconcile(["sample:alpha"] * 2, [good, good])["issues"]
+    assert reconcile(["sample:alpha"], [good])["wall_samples"] == [1]
+    for lines, kind in (([], "missing"), ([good, good], "duplicate"),
+                        ([record("another:alpha")], "extra"), (["{"], "malformed"),
+                        (["{}"], "malformed"), ([record("sample:alpha", "OTHER")], "ambiguous")):
+        assert any(kind in issue for issue in reconcile(["sample:alpha"], lines)["issues"])
+    names = [f"project:case{i}" for i in range(60)]
+    rows = [record(name) for name in names]
+    rows[-2:] = [record(name, "TIMEOUT", -15) for name in names[-2:]]
+    mixed = reconcile(names, rows)
+    assert mixed["issues"] == [name + "=TIMEOUT" for name in names[-2:]]
+    assert mixed["wall_samples"] == [1] and mixed["cumulative_seconds"] == 60
+    for state, code, label in (("FAIL", 2, "FAIL"), ("FAIL", -6, "signal 6"),
+                               ("SKIP", 77, "missing bus")):
+        assert label in reconcile(["test"], [record("test", state, code)])["issues"][0]
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp)
+        selected = path / "selection.json"
+        observed = path / "outcomes.json"
+        selected.write_text(json.dumps([{"name": "alpha", "suite": ["sample"]}]))
+        for line, status in ((good, 0), (record("sample:wrong"), 1)):
+            observed.write_text(line)
+            child = subprocess.run([sys.executable, __file__, "--verify", selected, observed],
+                                   capture_output=True, text=True)
+            assert child.returncode == status, child.stderr
     assert all("__pycache__" not in str(path) for path in source_files(root))
     print("suite metrics self-check: PASS")
 
@@ -205,19 +302,31 @@ def main() -> int:
     parser.add_argument("--revision", default=None)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-check", action="store_true")
+    parser.add_argument("--verify", nargs=2, type=Path, metavar=("INVENTORY", "RESULTS"))
     args = parser.parse_args()
+    if args.verify:
+        inventory, outcomes = args.verify
+        try:
+            tests = json.loads(inventory.read_text())
+            report = reconcile(selection(tests), outcomes.read_text().splitlines())
+        except (OSError, KeyError, TypeError, IndexError, ValueError) as error:
+            parser.error(f"invalid suite evidence: {error}")
+        print(json.dumps(report, sort_keys=True))
+        return int(bool(report["issues"]))
     root = args.root.resolve()
     build_dir = (args.build_dir or root / "build").resolve()
     if args.self_check:
         self_check(root)
         return 0
+    if args.revision and not checkout(root):
+        parser.error("--revision requires a source checkout")
     measurement = build_measurement(root, build_dir, args.revision)
     if args.json:
         print(json.dumps(measurement, indent=2, sort_keys=True))
     else:
         for key, value in measurement.items():
             print(f"{key}: {value}")
-    return 0
+    return int(bool(measurement.get("issues") or measurement.get("unexpected_criticals")))
 
 
 if __name__ == "__main__":

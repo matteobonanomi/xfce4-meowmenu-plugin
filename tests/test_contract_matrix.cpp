@@ -1,5 +1,6 @@
 /* Compact production-linked checks for independent contracts. */
 
+#include "support/gtk-fixture.h"
 #include "core/category-lifetime.h"
 #include "core/interactive-resize.h"
 #include "core/layout-mode.h"
@@ -9,7 +10,12 @@
 #include "core/window-frame.h"
 #include "core/window-keyboard.h"
 #include "core/window-size-clamp.h"
+#include "support/temp-tree.h"
+#include <fstream>
+#include <unordered_map>
+#define private public
 #include "config/usage-stats.h"
+#undef private
 #include "launcher/application-load-generation.h"
 #include "settings.h"
 #include "ui/grid-cell-metrics.h"
@@ -51,18 +57,12 @@ void test_focus_contract();
  */
 bool ensure_contract_display()
 {
-	if (gtk_init_check(nullptr, nullptr))
-		return true;
-	if (g_strcmp0(g_getenv("MEOWMENU_REQUIRE_DISPLAY"), "1") == 0)
-	{
-		std::fprintf(stderr, "required GTK display unavailable\n");
+	const int status = meowmenu_test::display_status("contract matrix");
+	if (status == 1)
 		++failures;
-	}
-	else
-	{
+	if (status == 77)
 		display_unavailable = true;
-	}
-	return false;
+	return status == 0;
 }
 
 void test_keyboard_contract()
@@ -103,10 +103,99 @@ void test_focus_contract()
 			targets, false) == 0);
 	CHECK(decide_navigation(origin, PhysicalDirection::Right, targets, {}, false)
 			.kind == NavigationDecisionKind::InternalMove);
+	auto target = [&](int x, int y)
+	{
+		FocusTarget item = candidate;
+		item.rectangle = NavigationRect(x, y, 10, 10);
+		return item;
+	};
+	for (auto direction : {PhysicalDirection::Left, PhysicalDirection::Right,
+			PhysicalDirection::Up, PhysicalDirection::Down})
+	{
+		const int dx = direction == PhysicalDirection::Left ? -1
+				: direction == PhysicalDirection::Right ? 1 : 0;
+		const int dy = direction == PhysicalDirection::Up ? -1
+				: direction == PhysicalDirection::Down ? 1 : 0;
+		const auto near = target(50 + 20 * dx, 50 + 20 * dy);
+		const auto far = target(50 + 40 * dx, 50 + 40 * dy);
+		const auto offset = target(50 + 20 * dx + 5 * dy, 50 + 20 * dy + 5 * dx);
+		CHECK(choose_spatial_target(origin.rectangle, direction, {far, offset}, false) == 1);
+		CHECK(choose_spatial_target(origin.rectangle, direction, {offset, near}, false) == 1);
+		FocusTarget disabled = near;
+		disabled.usable = false;
+		CHECK(choose_spatial_target(origin.rectangle, direction, {disabled, far}, false) == 1);
+		CHECK(decide_navigation(origin, direction, {disabled}, {}, false).kind
+				== NavigationDecisionKind::NoOp);
+		CHECK(choose_spatial_target(near.rectangle, direction, {origin}, false) == NO_TARGET);
+	}
+	const std::vector<FocusTarget> tied{target(40, 70), target(60, 70)};
+	CHECK(choose_spatial_target(origin.rectangle, PhysicalDirection::Down, tied, false) == 0);
+	CHECK(choose_spatial_target(origin.rectangle, PhysicalDirection::Down, tied, true) == 1);
+}
+
+/* check_resize:
+ *
+ * Vary the anchor, backend and terminal event independently. Drain pending
+ * geometry after each terminal event to catch a late frame.
+ */
+void check_resize()
+{
+	using namespace InteractiveResize;
+	const Rectangle monitor{0, 0, 800, 600};
+	const Rectangle initial{200, 150, 400, 300};
+	const DisplaySignature screen{1, monitor, monitor, 1, 1};
+	for (bool centered : {false, true})
+	for (bool live : {false, true})
+	for (int finish = 0; finish < 3; ++finish)
+	{
+		Transaction transaction;
+		const auto policy = live ? BackendPolicy::X11Live : BackendPolicy::WaylandReleaseToApply;
+		const auto space = live ? CoordinateSpace::Screen : CoordinateSpace::Handle;
+		const auto anchor = centered ? monitor_center_anchor(monitor) : opposite_edge_anchor(initial);
+		CHECK(transaction.begin(Direction::Right, policy, initial, {600, 300, 1, space},
+				{{200, 700}, {150, 550}}, anchor, {385, 280}, screen, true));
+		Rectangle rect = {};
+		SavedNormalSize saved = {};
+		CHECK(transaction.motion({610, 300, 2, space}, &rect));
+		CHECK(transaction.motion({620, 300, 3, space}, &rect));
+		CHECK(transaction.take_pending(&rect) == live);
+		const int width = centered ? 440 : 420;
+		if (live)
+		{
+			CHECK(rect.width == width && rect.x == (centered ? 180 : 200));
+			transaction.mark_displayed(rect);
+		}
+		CHECK(transaction.motion({630, 300, 4, space}, &rect));
+		const PointerSample invalid{1500, 300, 5, space};
+		CHECK(transaction.motion(invalid, &rect));
+		CHECK(!transaction.take_pending(&rect));
+		CHECK(transaction.rectangle().width == (live ? width : 400));
+		CHECK(transaction.motion({610, 300, 6, space}, &rect));
+		if (finish == 0)
+		{
+			DisplaySignature changed = screen;
+			changed.scale = 2;
+			CHECK(transaction.display_matches(screen) && !transaction.display_matches(changed));
+			CHECK(transaction.cancel(&rect, &saved));
+			CHECK(transaction.cancel(&rect, &saved));
+			CHECK(rect.x == 200 && rect.width == 400 && saved.width == 385);
+		}
+		else
+		{
+			const PointerSample valid{620, 300, 7, space};
+			CHECK(transaction.complete(finish == 1 ? valid : invalid, &rect, &saved));
+			CHECK(transaction.complete({640, 300, 8, space}, &rect, &saved));
+			CHECK(transaction.completion_valid() == (finish == 1));
+			CHECK(rect.width == (live || finish == 1 ? width : 400));
+			CHECK(saved.width == (finish == 1 ? width : 385));
+		}
+		CHECK(!transaction.take_pending(&rect) && !transaction.frame_pending());
+	}
 }
 
 void test_geometry_contract()
 {
+	check_resize();
 	int width = 0;
 	int height = 0;
 	meow::clamp_default_size(820, 600, 640, 480, &width, &height);
@@ -215,15 +304,101 @@ void test_generation_contract()
 	CHECK(generation.status() == ApplicationLoadStatus::Committed);
 	ApplicationLoadGeneration stale(5);
 	CHECK(stale.start());
+	CHECK(stale.candidate_ready(true));
+	CHECK(stale.status() == ApplicationLoadStatus::CandidateReady);
 	CHECK(!stale.commit(6, true));
 	CHECK(stale.status() == ApplicationLoadStatus::Discarded);
+	for (int fault = 0; fault < 4; ++fault)
+	{
+		ApplicationLoadGeneration load(7);
+		CHECK(load.start());
+		CHECK(load.candidate_ready(fault != 0) == (fault != 0));
+		if (fault == 1)
+			load.cancel();
+		if (fault == 2)
+			load.invalidate();
+		CHECK(load.follow_up_required() == (fault == 2));
+		CHECK(!load.commit(7, fault != 3));
+		CHECK(load.status() == ApplicationLoadStatus::Discarded);
+	}
+	ApplicationLoadGeneration replacement(8);
+	CHECK(replacement.start() && replacement.candidate_ready(true));
+	CHECK(replacement.commit(8, true));
 }
 
+const char* program;
+
+/* usage_child:
+ *
+ * Select the cache before GLib can resolve a user directory, including
+ * when the parent runs all cases and has already initialized GTK.
+ */
+int usage_child()
+{
+	meowmenu_test::TemporaryTree tree;
+	if (!tree.valid() || !g_setenv("XDG_CACHE_HOME", tree.root().c_str(), TRUE)
+			|| tree.root() != g_get_user_cache_dir()
+			|| !tree.mkdir("xfce4/meowmenu")
+			|| !tree.write("xfce4/meowmenu/stats",
+					"two words.desktop\t42\t3\nother\t5\t8\ncap\t6\t100000\n"))
+		return 1;
+	const char* id = "two words.desktop";
+	const gint64 start = g_get_real_time() / G_USEC_PER_SEC;
+	for (int pass = 0; pass < 2; ++pass)
+	{
+		{
+			UsageStats stats;
+			CHECK(stats.get_frecency("missing.desktop", 0.5) == 0.0);
+			CHECK(stats.get_frecency(nullptr, 0.5) == 0.0);
+			CHECK(stats.get_frecency(id, 0) > 0);
+			CHECK(stats.get_frecency("two", 0) == 0);
+			CHECK(stats.get_frecency("cap", 0) == 1);
+			stats.record_launch(nullptr);
+			CHECK(!stats.m_write_idle_id);
+			stats.record_launch(id);
+			const guint pending = stats.m_write_idle_id;
+			stats.record_launch(id);
+			stats.record_launch("cap");
+			CHECK(pending && pending == stats.m_write_idle_id);
+			if (!pass)
+			{
+				while (g_main_context_iteration(nullptr, FALSE)) {}
+				CHECK(!stats.m_write_idle_id);
+			}
+		}
+		while (g_main_context_iteration(nullptr, FALSE)) {}
+		UsageStats saved;
+		CHECK(saved.m_stats.size() == 3);
+		CHECK(saved.m_stats[id].launch_count == 5 + pass * 2);
+		CHECK(saved.m_stats[id].last_launch_unix >= start);
+		CHECK(saved.m_stats[id].last_launch_unix <= g_get_real_time() / G_USEC_PER_SEC);
+		CHECK(saved.m_stats["other"].launch_count == 8);
+		CHECK(saved.m_stats["other"].last_launch_unix == 5);
+		CHECK(saved.m_stats["cap"].launch_count == 100000);
+		if (pass)
+		{
+			saved.m_stats.clear();
+			saved.save();
+			std::ifstream disk(saved.m_cache_path);
+			CHECK(disk && disk.peek() == EOF);
+			CHECK(UsageStats().m_stats.empty());
+		}
+	}
+	return failures ? 1 : 0;
+}
+
+/* test_usage_contract:
+ *
+ * A new process prevents prior lookups from pinning the real cache path.
+ */
 void test_usage_contract()
 {
-	UsageStats stats;
-	CHECK(stats.get_frecency("missing.desktop", 0.5) == 0.0);
-	CHECK(stats.get_frecency(nullptr, 0.5) == 0.0);
+	gchar* args[] = {const_cast<char*>(program),
+			const_cast<char*>("--usage-child"), nullptr};
+	int status = -1;
+	CHECK(g_spawn_sync(nullptr, args, nullptr, G_SPAWN_SEARCH_PATH,
+			nullptr, nullptr, nullptr, nullptr, &status, nullptr));
+	CHECK(status == 0);
 }
 
 /* test_category_contract:
@@ -370,6 +545,9 @@ Case find_case(const char* name)
 
 int main(int argc, char** argv)
 {
+	program = argv[0];
+	if (argc == 2 && !strcmp(argv[1], "--usage-child"))
+		return usage_child();
 	const char* requested = nullptr;
 	for (int i = 1; i < argc; ++i)
 	{

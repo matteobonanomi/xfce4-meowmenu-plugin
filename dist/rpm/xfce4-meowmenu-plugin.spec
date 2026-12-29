@@ -23,6 +23,7 @@ Packager:       Matteo Bonanomi <mbonanomi.dev@proton.me>
 # garcon-devel vs libgarcon-1-devel, ninja-build vs ninja); the .pc filenames
 # and /usr/bin paths are stable and match meson.build.
 BuildRequires:  meson
+BuildRequires:  xorg-x11-server-Xvfb xorg-x11-xauth dbus-daemon xfconf
 BuildRequires:  gcc-c++
 BuildRequires:  /usr/bin/ninja
 BuildRequires:  /usr/bin/pkg-config
@@ -57,8 +58,15 @@ modern look and a more capable search bar.
 %meson_build
 
 %check
-%meson_test
+export MEOWMENU_REQUIRE_DISPLAY=1 MEOWMENU_REQUIRE_XFCONF=1
+status=0
+xvfb-run -a meson test -C redhat-linux-build --print-errorlogs || status=$?
+%{?meowmenu_testlog:cp redhat-linux-build/meson-info/intro-tests.json %{meowmenu_testlog}.selection}
+%{?meowmenu_testlog:cp redhat-linux-build/meson-logs/testlog.json %{meowmenu_testlog}.json}
 %{?meowmenu_testlog:cp -p redhat-linux-build/meson-logs/testlog.txt %{meowmenu_testlog}}
+
+python3 tests/test_suite_metrics.py --verify redhat-linux-build/meson-info/intro-tests.json redhat-linux-build/meson-logs/testlog.json || exit 1
+exit "$status"
 
 %install
 %meson_install

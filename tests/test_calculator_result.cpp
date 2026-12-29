@@ -1,3 +1,4 @@
+#include "support/gtk-fixture.h"
 #include "search/calculator-result.h"
 
 #include <atk/atk.h>
@@ -280,13 +281,16 @@ void test_auto_restyles_existing_result()
 
 int main(int argc, char** argv)
 {
-	test_auto_preset_mapping();
-	test_grid_banner_stays_compact();
-	if (!gtk_init_check(&argc, &argv))
+	if (argc == 2 && !g_strcmp0(argv[1], "--pure"))
 	{
-		g_test_message("SKIP: GTK display unavailable");
+		test_auto_preset_mapping();
+		test_grid_banner_stays_compact();
 		return 0;
 	}
+	(void) argc;
+	(void) argv;
+	if (const int display = meowmenu_test::display_status("calculator_result"))
+		return display;
 	g_test_init(&argc, &argv, nullptr);
 	g_test_add_func("/calculator/result/states-activation", test_states_and_activation);
 	g_test_add_func("/calculator/result/typography", test_one_line_typography);

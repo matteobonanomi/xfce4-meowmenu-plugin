@@ -4,6 +4,7 @@
 /* run_with_private_xfconf:
  * @argc: test process argument count.
  * @argv: test process arguments; argv[0] must relaunch this executable.
+ * @needs_display: check GTK in the isolated process.
  * @child_main: assertions that construct the runtime graph in the child.
  *
  * Runs @child_main in a subprocess connected to a private session bus and
@@ -13,7 +14,7 @@
  * Returns: the child result, or 77 when the private service is unavailable.
  */
 int run_with_private_xfconf(int argc, char** argv,
-		int (*child_main)(int argc, char** argv));
+		int (*child_main)(int argc, char** argv), bool needs_display = false);
 
 /* settle_private_xfconf:
  *

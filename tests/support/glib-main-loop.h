@@ -30,24 +30,6 @@ bool run_until(const std::function<bool()>& condition, guint timeout_ms,
  */
 void drain_for(guint duration_ms, GMainContext* context = nullptr);
 
-class SourceOwner
-{
-public:
-	SourceOwner();
-	~SourceOwner();
-
-	void attach(guint source_id);
-	void fired();
-	void clear();
-	guint id() const { return source_id_; }
-
-	SourceOwner(const SourceOwner&) = delete;
-	SourceOwner& operator=(const SourceOwner&) = delete;
-
-private:
-	guint source_id_;
-};
-
 class EnvironmentScope
 {
 public:

@@ -2,6 +2,7 @@
  * Direct normal-path checks for preset synchronization and compositor updates.
  */
 
+#include "support/gtk-fixture.h"
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -97,11 +98,10 @@ int count_preset_rows(GtkComboBox* presets, const char* id)
 
 static int run_test(int argc, char** argv)
 {
-	if (!gtk_init_check(&argc, &argv))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77;
-	}
+	(void) argc;
+	(void) argv;
+	if (const int display = meowmenu_test::display_status("settings_dialog_lifecycle"))
+		return display;
 
 	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
 			XFCE_TYPE_PANEL_PLUGIN,
@@ -151,11 +151,28 @@ static int run_test(int argc, char** argv)
 	g_signal_emit_by_name(screen, "composited-changed");
 	assert(gtk_widget_get_sensitive(opacity) != composited);
 
+	// Close while settings updates are queued, then remove the owner
+	// with a second Properties window still open.
+	for (int pass = 0; pass < 2; ++pass)
+	{
+		g_signal_emit_by_name(host, "configure-plugin");
+		assert(plugin->m_settings_dialog);
+		GtkWidget* properties = plugin->m_settings_dialog->get_widget();
+		g_object_add_weak_pointer(G_OBJECT(properties), reinterpret_cast<gpointer*>(&properties));
+		settings->menu_opacity = 77 + pass;
+		if (pass)
+			g_signal_emit_by_name(host, "free-data");
+		else
+			plugin->m_settings_dialog->close();
+		settle_private_xfconf();
+		assert(!properties);
+	}
+
 	std::printf("test_settings_dialog_lifecycle: ok\n");
 	return 0;
 }
 
 int main(int argc, char** argv)
 {
-	return run_with_private_xfconf(argc, argv, &run_test);
+	return run_with_private_xfconf(argc, argv, &run_test, true);
 }
