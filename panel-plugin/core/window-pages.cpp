@@ -61,9 +61,7 @@ Page* WhiskerMenu::Window::get_active_page()
 
 /* Window::get_active_result_surface:
  *
- * Returns the visible generic result surface without transferring ownership.
- * Window owns both concrete page families for longer than any caller may use
- * the returned pointer.
+ * Borrow the visible result surface from Window.
  */
 ResultSurface* WhiskerMenu::Window::get_active_result_surface()
 {
@@ -203,13 +201,11 @@ void WhiskerMenu::Window::show_favorites()
 		return;
 	}
 
-	// Switch to favorites panel
 	const bool already_active = m_favorites->get_button()->get_active();
 	m_favorites->get_button()->set_active(true);
 	if (already_active)
 		m_favorites->present();
 
-	// Clear search entry
 	gtk_entry_set_text(m_search_entry, "");
 	gtk_widget_grab_focus(GTK_WIDGET(m_search_entry));
 }
@@ -233,7 +229,6 @@ void WhiskerMenu::Window::show_default_page()
 		return;
 	}
 
-	// Switch to favorites panel
 	const bool already_active = m_default_button->get_active();
 	m_default_button->set_active(true);
 	if (already_active)
@@ -242,7 +237,6 @@ void WhiskerMenu::Window::show_default_page()
 			surface->present();
 	}
 
-	// Clear search entry
 	gtk_entry_set_text(m_search_entry, "");
 	gtk_widget_grab_focus(GTK_WIDGET(m_search_entry));
 }
@@ -251,7 +245,6 @@ void WhiskerMenu::Window::show_default_page()
 
 void WhiskerMenu::Window::search()
 {
-	// Fetch search string
 	const gchar* text = gtk_entry_get_text(m_search_entry);
 	if (xfce_str_is_empty(text))
 	{
@@ -267,7 +260,7 @@ void WhiskerMenu::Window::search()
 		surface->present();
 		if (text)
 			surface->focus_first_result();
-		// the documented behavior: query empty → return focus to the search entry so the
+		// query empty → return focus to the search entry so the
 		// user is back in Browsing-style entry focus.
 		if (!text)
 		{
@@ -292,7 +285,6 @@ void WhiskerMenu::Window::search()
 			gtk_stack_set_visible_child_name(m_panels_stack, "applications");
 	}
 
-	// Apply filter
 	m_search_results->set_filter(text);
 	if (ResultSurface* surface = get_active_result_surface())
 		surface->present();
@@ -303,7 +295,7 @@ void WhiskerMenu::Window::search()
 	}
 	else
 	{
-		// the documented behavior: query became empty (Backspace-to-empty or Esc-clear);
+		// query became empty (Backspace-to-empty or Esc-clear);
 		// return focus to the entry so the user is back in Browsing.
 		gtk_widget_grab_focus(GTK_WIDGET(m_search_entry));
 	}
@@ -313,9 +305,7 @@ void WhiskerMenu::Window::search()
 
 /* current_menu_content:
  *
- * Maps the active Places section into the pure presentation vocabulary.
- * Applications content is deliberately opaque because live reevaluation keeps
- * its current category or search surface.
+ * Preserve the active Apps category or search on live Places updates.
  *
  * Returns: the current Places section, or RetainCurrent for Applications.
  */
@@ -342,9 +332,7 @@ MenuContentTarget WhiskerMenu::Window::current_menu_content() const
  * @requested_mode: desired top-level mode; unavailable Places resolves to Apps.
  * @transition: Enter selects the mode default, Reevaluate retains valid content.
  *
- * Applies selector state, search context, control visibility, and content as
- * one guarded transaction. This is the only Window path that owns the complete
- * Applications/Places presentation matrix.
+ * Commit switch state, search context, visibility and content under one guard.
  */
 void WhiskerMenu::Window::apply_menu_mode(MenuMode requested_mode,
 		MenuModeTransition transition)

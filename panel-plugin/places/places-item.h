@@ -29,10 +29,7 @@ enum class PlacesOpenAction
 
 /* PlacesItem:
  *
- * Represents a single file or folder rendered in a Places section. Extends
- * Element so it can live in the shared LauncherView GtkListStore column
- * (COLUMN_LAUNCHER, type Element*). PlacesPage intercepts row-activated and
- * dispatches to PlacesItem::open() instead of Element::run().
+ * Places shares the Element model but intercepts activation to call open().
  */
 class PlacesItem : public Element
 {
@@ -46,11 +43,8 @@ public:
 
 	/* get_display_markup:
 	 *
-	 * Returns: the label to feed into the markup-rendered list column. For a
-	 * missing item this is muted Pango markup (theme foreground at reduced
-	 * alpha, no hard-coded colour); for an available item it is the escaped
-	 * literal display text. The returned string is owned by the item and stays
-	 * valid for its lifetime.
+	 * Returns: item-owned escaped markup valid for its lifetime. Missing
+	 * items use reduced theme alpha.
 	 */
 	const char* get_display_markup() const { return m_display_markup.c_str(); }
 	bool is_directory() const   { return m_is_directory; }
@@ -116,12 +110,8 @@ public:
 	 * @display_name: the item's human-readable name; nullptr or empty falls
 	 *         back to a generic phrasing.
 	 *
-	 * Builds the single error-dialog message shown when an open fails: it names
-	 * the item and states a human-readable reason taken from @error->message,
-	 * with a defined non-empty fallback when @error is nullptr or carries an
-	 * empty message. The result is forced to valid UTF-8 with control bytes
-	 * stripped, so a failed open is never reported blank or garbled. GTK-free
-	 * so it is directly unit-testable.
+	 * Include the item name and a nonempty fallback for absent errors.
+	 * Strip controls and repair UTF-8 before display.
 	 *
 	 * Returns: a newly-allocated string the caller must g_free().
 	 */

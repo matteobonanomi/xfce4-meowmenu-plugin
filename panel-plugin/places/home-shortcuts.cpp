@@ -22,10 +22,8 @@ using namespace WhiskerMenu;
  * @home: dedicated Home path; may be NULL.
  * @standard_directories: provider-ordered standard-directory candidates.
  *
- * Produces the stable Places Home shortcut order while filtering invalid,
- * missing, Home-equivalent, and duplicate paths. The function performs only
- * synchronous bounded qualification over the supplied candidates; it neither
- * scans Home nor mutates GLib's process-global directory cache.
+ * Check only supplied paths synchronously. Skip missing, invalid and duplicate
+ * Home entries without scanning or changing GLib caches.
  *
  * Returns: owned path strings with Home first and every path unique.
  */

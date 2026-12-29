@@ -36,7 +36,6 @@ using namespace WhiskerMenu;
 RecentPage::RecentPage(Settings* settings, Window* window) :
 	Page(settings, window, "document-open-recent", _("Recently Used"))
 {
-	// Prevent going over max
 	if (m_settings->recent.size() > m_settings->recent_items_max)
 	{
 		m_settings->recent.resize(m_settings->recent_items_max);
@@ -64,12 +63,10 @@ void RecentPage::add(Launcher* launcher)
 	{
 		auto i = std::find(m_settings->recent.begin(), m_settings->recent.end(), desktop_id);
 
-		// Skip if already first launcher
 		if (i == m_settings->recent.begin())
 		{
 			return;
 		}
-		// Move to front if already in list
 		else if (i != m_settings->recent.end())
 		{
 			const int pos = std::distance(m_settings->recent.begin(), i);
@@ -83,7 +80,6 @@ void RecentPage::add(Launcher* launcher)
 		}
 	}
 
-	// Prepend to list of items
 	GtkListStore* store = GTK_LIST_STORE(get_view()->get_model());
 	gtk_list_store_insert_with_values(
 			store, nullptr, 0,
@@ -94,7 +90,6 @@ void RecentPage::add(Launcher* launcher)
 			-1);
 	m_settings->recent.insert(0, desktop_id);
 
-	// Prevent going over max
 	enforce_item_count();
 }
 
@@ -133,7 +128,6 @@ void RecentPage::set_menu_items()
 
 void RecentPage::unset_menu_items()
 {
-	// Clear treeview
 	get_view()->unset_model();
 }
 

@@ -185,7 +185,6 @@ private:
 	void show_context_menu(PlacesItem* item, GdkEvent* event);
 	void rebuild_model();
 
-	// Home recursive-search dispatch (the documented behavior, the documented behavior–f).
 	void start_home_search();
 	void cancel_home_search();
 	void clear_home_search_items();
@@ -216,7 +215,6 @@ private:
 
 	std::string m_filter; // case-folded text or empty for no-filter
 
-	// Home recursive-search state.
 	guint m_debounce_id;
 	bool m_home_search_active;
 	std::vector<PlacesItem*> m_home_search_items;

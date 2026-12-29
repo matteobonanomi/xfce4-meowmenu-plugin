@@ -62,15 +62,12 @@ Plugin::Plugin(XfcePanelPlugin* plugin) :
 	m_autohide_blocked(false),
 	m_hide_time(0)
 {
-	// Create settings
 	m_settings = new Settings(this);
 
-	// Load default settings
 	gchar* defaults_file = xfce_resource_lookup(XFCE_RESOURCE_CONFIG, "xfce4/meowmenu/defaults.rc");
 	m_settings->load(defaults_file, true);
 	g_free(defaults_file);
 
-	// Load user settings
 	m_settings->load(xfce_panel_plugin_get_property_base(m_plugin));
 
 	m_opacity = m_settings->menu_opacity;
@@ -82,7 +79,6 @@ Plugin::Plugin(XfcePanelPlugin* plugin) :
 		m_settings->button_icon_name = "org.xfce.panel.meowmenu";
 	}
 
-	// Create toggle button
 	m_button = xfce_panel_create_toggle_button();
 	gtk_widget_set_name(m_button, "meowmenu-button");
 	connect(m_button, "button-press-event",
@@ -134,11 +130,9 @@ Plugin::Plugin(XfcePanelPlugin* plugin) :
 	gtk_widget_set_sensitive(GTK_WIDGET(m_button_label), false);
 	apply_button_title();
 
-	// Add plugin to panel
 	gtk_container_add(GTK_CONTAINER(plugin), m_button);
 	xfce_panel_plugin_add_action_widget(plugin, m_button);
 
-	// Connect plugin signals to functions
 	connect(m_plugin, "free-data",
 		[this](XfcePanelPlugin*)
 		{
@@ -181,7 +175,6 @@ Plugin::Plugin(XfcePanelPlugin* plugin) :
 
 	mode_changed(xfce_panel_plugin_get_mode(m_plugin));
 
-	// Create menu window
 	m_window = new Window(m_settings, this);
 	connect(m_window->get_widget(), "hide",
 		[this](GtkWidget*)
@@ -484,10 +477,7 @@ static void show_news_dialog(GtkWindow* parent)
 		static_cast<GtkDialogFlags>(GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT),
 		_("Close"), GTK_RESPONSE_CLOSE,
 		nullptr);
-	// Clamp the 520x420 logical default to the active monitor's work area so
-	// the dialog can never open off-screen or larger than the screen at very
-	// large effective scales. Shrink-only, so at a normal 1x work area the
-	// size passes through unchanged.
+	// Shrink to fit the work area at high scales.
 	//
 	// HACK: the dialog is not realized yet here, so we resolve the monitor
 	// under its (already-shown) parent when possible, falling back to the
@@ -618,7 +608,6 @@ gboolean Plugin::size_changed(gint size)
 			!m_settings->button_title_visible,
 			0, GTK_PACK_START);
 
-	// Resize icon
 	if (m_settings->button_single_row)
 	{
 		size /= xfce_panel_plugin_get_nrows(m_plugin);
@@ -630,7 +619,6 @@ gboolean Plugin::size_changed(gint size)
 	}
 	gtk_image_set_pixel_size(m_button_icon, icon_size);
 
-	// Load icon from absolute path
 	if (m_file_icon)
 	{
 		const gint scale = gtk_widget_get_scale_factor(m_button);
@@ -648,7 +636,6 @@ gboolean Plugin::size_changed(gint size)
 		GdkPixbuf* pixbuf = gdk_pixbuf_new_from_file_at_size(m_settings->button_icon_name, max_width, max_height, nullptr);
 		if (pixbuf)
 		{
-			// Handle high dpi
 			cairo_surface_t* surface = gdk_cairo_surface_create_from_pixbuf(pixbuf, scale, nullptr);
 			gtk_image_set_from_surface(m_button_icon, surface);
 			cairo_surface_destroy(surface);
@@ -713,14 +700,8 @@ void Plugin::update_size()
 
 void Plugin::show_menu(int position)
 {
-	// Recreate the menu window only when /menu-opacity crosses the solid<->
-	// translucent boundary (either the old or the new value is 100). A fully
-	// solid menu uses the system visual; a translucent one needs the RGBA visual
-	// acquired at construction, so the window must be rebuilt when crossing that
-	// boundary. Same-band changes (e.g. 80->60) need no rebuild: the in-window
-	// property-changed handler re-runs the background CSS live on the existing
-	// window, so the two paths are complementary and never both fire for one
-	// change.
+	// Crossing 100% opacity changes the GTK visual and requires a new
+	// window. Within one visual, the live CSS update suffices.
 	if (m_settings->menu_opacity != m_opacity)
 	{
 		if ((m_opacity == 100) || (m_settings->menu_opacity == 100))

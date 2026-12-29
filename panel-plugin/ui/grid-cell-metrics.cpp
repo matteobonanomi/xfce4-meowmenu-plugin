@@ -36,11 +36,8 @@ const int k_grid_label_line_height = 14;
  * @stretch: true when the grid stretches cells across available width.
  * @label_lines: stable label-line count to reserve for every source.
  *
- * Calculates the shared icon-grid cell geometry without consulting GTK state or
- * item text. The width formula is the historical renderer contract; the height
- * formula adds a compact deterministic label allowance so one-line Places
- * labels still occupy the same application-style tile height as application
- * labels without over-reserving vertical space.
+ * Use a fixed label allowance so single-line Places labels and application
+ * labels share tile height.
  *
  * Returns: the renderer's minimum and natural grid-cell metrics.
  */

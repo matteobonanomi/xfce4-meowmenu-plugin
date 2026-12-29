@@ -38,9 +38,7 @@ using namespace WhiskerMenu;
 namespace
 {
 
-// Column indices for the per-application aliases list-store. Local to this
-// translation unit; the same scheme is re-declared inside the edit/add/remove
-// lambdas to keep them self-contained.
+// Keep the aliases model consistent with the edit callbacks.
 enum { ALIAS_COL_NAME, ALIAS_COL_TERMS, ALIAS_COL_ID, ALIAS_N_COLS };
 
 }

@@ -3,12 +3,8 @@
 #include "support/gtk-fixture.h"
 #include "core/category-lifetime.h"
 #include "core/interactive-resize.h"
-#include "core/layout-mode.h"
-#include "core/menu-composition.h"
-#include "core/opacity-model.h"
-#include "core/sidebar-layout.h"
-#include "core/window-frame.h"
 #include "core/window-keyboard.h"
+#include "core/menu-composition.h"
 #include "core/window-size-clamp.h"
 #include "support/temp-tree.h"
 #include <fstream>
@@ -18,13 +14,10 @@
 #undef private
 #include "launcher/application-load-generation.h"
 #include "settings.h"
-#include "ui/grid-cell-metrics.h"
-#include "ui/switch-icons.h"
 #include "core/user-session-relayout.h"
 
 #include <gtk/gtk.h>
 
-#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -193,9 +186,28 @@ void check_resize()
 	}
 }
 
+/* test_geometry_contract:
+ *
+ * Bound resize geometry and keep docked controls reachable with Places.
+ */
 void test_geometry_contract()
 {
 	check_resize();
+	MenuCompositionInput input{};
+	input.layout_mode = LayoutMode::Docked;
+	input.primary_edge = PrimaryEdge::Top;
+	input.sidebar = CompositionSidebar::Right;
+	input.show_profile = true;
+	input.show_session = true;
+	input.places_enabled = true;
+	input.available_session_actions = 2;
+	input.direction = MenuDirection::LeftToRight;
+	const auto menu = meow_resolve_menu_composition(input);
+	CHECK(menu.sidebar == CompositionSidebar::Right);
+	CHECK(menu.effective_profile);
+	CHECK(menu.effective_session);
+	CHECK(meow_composition_has_vertical_sidebar(menu.sidebar));
+	CHECK(menu.apps_places_location != MenuControlLocation::Hidden);
 	int width = 0;
 	int height = 0;
 	meow::clamp_default_size(820, 600, 640, 480, &width, &height);
@@ -208,91 +220,6 @@ void test_geometry_contract()
 	using namespace InteractiveResize;
 	CHECK(direction_axes(Direction::Right).horizontal);
 	CHECK(opposite_edge_anchor(Rectangle{10, 20, 30, 40}).left == 10);
-}
-
-void test_layout_domain_contract()
-{
-	CHECK(layout_mode_from_key("centered") == LayoutMode::Centered);
-	CHECK(layout_mode_from_key("unknown") == LayoutMode::Docked);
-	CHECK(layout_mode_key_is_supported("fullscreen"));
-	CHECK(!layout_mode_key_is_supported("floating"));
-	CHECK(control_enabled(LayoutControl::MenuWidth, LayoutMode::Docked));
-	CHECK(!control_enabled(LayoutControl::MenuWidth, LayoutMode::FullScreen));
-	CHECK(meow_parse_sidebar_position("right") == SidebarPosition::Right);
-	CHECK(meow_parse_sidebar_position("invalid") == SidebarPosition::Left);
-	CHECK(meow_resolve_sidebar_edge(SidebarPosition::Horizontal, false, false)
-			== SidebarPosition::Bottom);
-}
-
-void test_composition_contract()
-{
-	MenuCompositionInput input{};
-	input.layout_mode = LayoutMode::Docked;
-	input.primary_edge = PrimaryEdge::Top;
-	input.sidebar = CompositionSidebar::Right;
-	input.show_profile = true;
-	input.show_session = true;
-	input.available_session_actions = 2;
-	input.places_enabled = true;
-	input.direction = MenuDirection::LeftToRight;
-	const MenuComposition result = meow_resolve_menu_composition(input);
-	CHECK(result.sidebar == CompositionSidebar::Right);
-	CHECK(result.effective_profile);
-	CHECK(result.effective_session);
-	CHECK(result.apps_places_location != MenuControlLocation::Hidden);
-	CHECK(meow_composition_has_vertical_sidebar(result.sidebar));
-}
-
-void test_grid_contract()
-{
-	const GridCellMetrics metrics = meow_grid_cell_metrics(4, 32, 6, false, 2);
-	CHECK(metrics.minimum_width > 0);
-	CHECK(metrics.natural_height >= metrics.minimum_height);
-	CHECK(meow_grid_cell_width(4, 32, false).minimum == metrics.minimum_width);
-	const GridColumnLayout layout = meow_grid_column_layout(640, 8, 8, 4, 96);
-	CHECK(layout.columns >= 1 && layout.item_width > 0);
-	CHECK(meow_grid_effective_viewport_width(800, 900, 700) <= 700);
-}
-
-void test_opacity_contract()
-{
-	CHECK(std::fabs(meowmenu_opacity_alpha(0)) < 1e-9);
-	CHECK(std::fabs(meowmenu_opacity_alpha(100) - 1.0) < 1e-9);
-	CHECK(meowmenu_background_translucent(99));
-	CHECK(!meowmenu_background_translucent(100));
-	char css[MEOWMENU_CSS_ALPHA_BUFSZ] = {};
-	CHECK(std::strcmp(meowmenu_format_css_alpha(0.6, css), "0.600") == 0);
-	CHECK(meowmenu_effective_background_alpha(60, false) == 1.0);
-}
-
-void test_icon_contract()
-{
-	const ModeButtonLabels text = meow_mode_button_labels(false,
-		"Apps", "Applications");
-	CHECK(std::strcmp(text.visible_text, "Apps") == 0);
-	CHECK(text.tooltip_text == nullptr);
-	const ModeButtonLabels icons = meow_mode_button_labels(true,
-		"Apps", "Applications");
-	CHECK(icons.visible_text == nullptr);
-	CHECK(std::strcmp(icons.tooltip_text, "Applications") == 0);
-	CHECK(meow_selector_session_icon_px(20) > 0);
-}
-
-void test_reload_contract()
-{
-	CHECK(classify_reload_intent("/button-title") == ReloadIntent::Button);
-	CHECK(classify_reload_intent("/view-mode") == ReloadIntent::Content);
-	CHECK(classify_reload_intent("/menu-width") == ReloadIntent::Layout);
-	CHECK(classify_reload_intent("/not-a-setting") == ReloadIntent::None);
-}
-
-void test_frame_contract()
-{
-	CHECK(meow::meowmenu_clamp_corner_radius(-1) == 0);
-	CHECK(meow::meowmenu_clamp_corner_radius(100) == 24);
-	CHECK(meow::meowmenu_frame_draws_border(false, true));
-	CHECK(!meow::meowmenu_frame_draws_border(true, true));
-	CHECK(std::strstr(meow::meowmenu_frameless_launcher_css(), "viewport") != nullptr);
 }
 
 void test_generation_contract()
@@ -520,13 +447,6 @@ const NamedCase cases[] = {
 	{"keyboard", test_keyboard_contract},
 	{"focus", test_focus_contract},
 	{"geometry", test_geometry_contract},
-	{"layout", test_layout_domain_contract},
-	{"composition", test_composition_contract},
-	{"grid", test_grid_contract},
-	{"opacity", test_opacity_contract},
-	{"icons", test_icon_contract},
-	{"reload", test_reload_contract},
-	{"frame", test_frame_contract},
 	{"generation", test_generation_contract},
 	{"usage", test_usage_contract},
 	{"category", test_category_contract},

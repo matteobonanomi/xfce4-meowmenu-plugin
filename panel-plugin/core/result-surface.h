@@ -19,9 +19,7 @@ class LauncherView;
 
 /* ResultSurface:
  *
- * Provides the generic presentation operations shared by Applications and
- * Places results. The interface is non-owning: callers must not retain it past
- * the lifetime of the concrete page owned by Window.
+ * Borrow the common result interface only while Window owns the page.
  *
  * Activation, menus, drag payloads, asynchronous publication, focus leases,
  * and mapped-frame lifetime remain responsibilities of the concrete pages.

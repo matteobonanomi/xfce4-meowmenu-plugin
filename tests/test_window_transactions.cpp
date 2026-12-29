@@ -18,6 +18,8 @@
 #include <cstring>
 
 #include "core/plugin.h"
+#include "core/menu-mode-state.h"
+#include "core/theme-fallback.h"
 #include "core/window.h"
 #include "launcher/applications-page.h"
 #include "launcher/category-button.h"
@@ -68,13 +70,8 @@ void assert_dismissal_family_inventory()
 
 bool wait_for_publication(ApplicationsPage* applications)
 {
-	const gint64 deadline = g_get_monotonic_time() + (5 * G_USEC_PER_SEC);
-	while (!applications->has_publication()
-			&& g_get_monotonic_time() < deadline)
-	{
-		g_main_context_iteration(nullptr, TRUE);
-	}
-	return applications->has_publication();
+	return meowmenu_test::run_until([&]() { return applications->has_publication(); },
+			k_window_visibility_timeout_ms, "application publication");
 }
 
 void drain_ready_sources()
@@ -284,12 +281,11 @@ void activate(Page* page, const char* id, bool repeat = false)
 {
 	const int row = row_index(page, id);
 	assert(row >= 0);
-	GtkTreePath* path = gtk_tree_path_new_from_indices(row, -1);
+	g_autoptr(GtkTreePath) path = gtk_tree_path_new_from_indices(row, -1);
 	meowmenu_test::drain_for(260);
 	page->get_view()->activate_path(path);
 	if (repeat)
 		page->get_view()->activate_path(path);
-	gtk_tree_path_free(path);
 }
 
 /* close_error:
@@ -299,7 +295,7 @@ void activate(Page* page, const char* id, bool repeat = false)
  */
 gboolean close_error(gpointer data)
 {
-	GList* windows = gtk_window_list_toplevels();
+	g_autoptr(GList) windows = gtk_window_list_toplevels();
 	for (GList* row = windows; row; row = row->next)
 	{
 		if (GTK_IS_DIALOG(row->data) && gtk_widget_get_visible(GTK_WIDGET(row->data)))
@@ -309,7 +305,6 @@ gboolean close_error(gpointer data)
 			break;
 		}
 	}
-	g_list_free(windows);
 	return *static_cast<bool*>(data) ? G_SOURCE_REMOVE : G_SOURCE_CONTINUE;
 }
 
@@ -321,7 +316,7 @@ gboolean close_error(gpointer data)
 void check_result_order()
 {
 	XfcePanelPlugin* host = nullptr;
-	Plugin* plugin = open_profile(9011, host);
+	auto* plugin = open_profile(9011, host);
 	// Invalidate before main-context delivery so a second load must win.
 	auto* owner = plugin->get_window()->get_applications();
 	auto* original = owner->find(sample_id);
@@ -336,8 +331,8 @@ void check_result_order()
 	assert(owner->has_publication() && owner->find(sample_id));
 	assert(owner->m_status == ApplicationsPage::LoadStatus::Done);
 	assert_publication_order(owner);
-	const std::string menu = std::string(g_get_home_dir()) + "/missing.menu";
-	plugin->get_settings()->custom_menu_file = menu;
+	auto* settings = plugin->get_settings();
+	settings->custom_menu_file = std::string(g_get_home_dir()) + "/missing.menu";
 	original = owner->find(sample_id);
 	owner->invalidate();
 	owner->load();
@@ -345,14 +340,13 @@ void check_result_order()
 			5000, "incomplete menu"));
 	assert(owner->find(sample_id) == original);
 	assert(owner->m_status == ApplicationsPage::LoadStatus::Invalid);
-	plugin->get_settings()->custom_menu_file = "";
+	settings->custom_menu_file = "";
 	owner->invalidate();
 	owner->load();
 	assert(meowmenu_test::run_until([&]() { return !owner->m_load_job; },
 			5000, "recovered menu"));
 	assert(owner->find(sample_id));
 	Window* window = plugin->get_window();
-	Settings* settings = plugin->get_settings();
 	const char* a = "meow-a.desktop";
 	const char* b = "meow-b.desktop";
 	settings->recent_items_max = 0;
@@ -378,8 +372,10 @@ void check_result_order()
 	};
 	order(false, true);
 	activate(window->get_active_page(), b);
-	assert(meowmenu_test::run_until([]() { return starts("second") == 1; },
-			2000, "ranking marker"));
+	// The child signal and the idle stats write can arrive in either order.
+	assert(meowmenu_test::run_until([&]() {
+		return starts("second") == 1 && saved_count(b) == 1;
+	}, 2000, "ranking marker and saved count"));
 	settle_private_xfconf();
 	assert(saved_count(b) == 1 && !starts("first"));
 	order(false, false);
@@ -407,12 +403,11 @@ void press(Window* window, guint key, guint state = 0)
 	event->key.state = state;
 	GdkDisplay* display = gtk_widget_get_display(widget);
 	gdk_event_set_device(event, gdk_seat_get_keyboard(gdk_display_get_default_seat(display)));
-	GdkKeymapKey* codes = nullptr;
+	g_autofree GdkKeymapKey* codes = nullptr;
 	gint count = 0;
 	if (gdk_keymap_get_entries_for_keyval(gdk_keymap_get_for_display(display),
 			key, &codes, &count))
 		event->key.hardware_keycode = codes[0].keycode;
-	g_free(codes);
 	gtk_widget_event(widget, event);
 	gdk_event_free(event);
 }
@@ -549,8 +544,16 @@ void check_input(Plugin* plugin)
 	assert(text() == "Meo" && !window->m_resize_tick_id);
 	press(window, GDK_KEY_Escape);
 	assert(text().empty() && gtk_widget_get_visible(window->get_widget()));
+	const char* saved = mode_to_persist(true, true, MenuMode::Places);
+	assert(saved && !g_strcmp0(saved, "places"));
+	assert(!g_strcmp0(mode_to_persist(true, true, MenuMode::Applications), "apps"));
+	assert(resolve_opening_mode(true, true, saved) == MenuMode::Places);
+	assert(!mode_to_persist(true, false, MenuMode::Places));
+	assert(!mode_to_persist(false, true, MenuMode::Places));
+	assert(resolve_opening_mode(true, false, saved) == MenuMode::Applications);
 	settings->places_enabled = false;
 	settle_private_xfconf();
+	assert(resolve_opening_mode(false, true, saved) == MenuMode::Applications);
 	press(window, GDK_KEY_Tab);
 	assert(!window->is_places_active());
 	settings->places_enabled = true;
@@ -631,8 +634,8 @@ void check_launches()
 		assert(!gtk_widget_get_visible(window->get_widget()));
 		++expected;
 		assert(meowmenu_test::run_until([&]() {
-			return starts("ordinary") >= expected;
-		}, 2000, "launch marker"));
+			return starts("ordinary") >= expected && saved_count(sample_id) > before;
+		}, 2000, "launch marker and saved count"));
 		settle_private_xfconf();
 		const int after = saved_count(sample_id);
 		const bool remembered = settings->recent.find(sample_id) >= 0;
@@ -692,11 +695,10 @@ void check_launches()
 	if (!collision)
 		g_source_remove(timer);
 	assert(collision);
-	gchar* bytes = nullptr;
+	g_autofree gchar* bytes = nullptr;
 	gsize length = 0;
 	assert(g_file_get_contents(destination.c_str(), &bytes, &length, nullptr));
 	assert(length == 8 && !memcmp(bytes, "preserve", 8));
-	g_free(bytes);
 	apps->m_selected_launcher = nullptr;
 	check_input(plugin);
 	g_signal_emit_by_name(host, "free-data");
@@ -706,23 +708,17 @@ void check_launches()
 
 }
 
-static int run_test(int argc, char** argv)
+static int run_test(int, char**)
 {
 	assert_dismissal_family_inventory();
 	prepare_launchers();
 
-	(void) argc;
-	(void) argv;
 	if (const int display = meowmenu_test::display_status("window_transactions"))
 		return display;
 
-	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
-			XFCE_TYPE_PANEL_PLUGIN,
-			"name", "meowmenu",
-			"display-name", "MeowMenu",
-			"comment", "Window transaction test host",
-			"unique-id", 9004,
-			nullptr));
+	auto* host = XFCE_PANEL_PLUGIN(g_object_new(XFCE_TYPE_PANEL_PLUGIN,
+			"name", "meowmenu", "display-name", "MeowMenu",
+			"comment", "Window transaction test host", "unique-id", 9004, nullptr));
 	assert(host);
 	seed_private_xfconf_profile(xfce_panel_get_channel_name(),
 			xfce_panel_plugin_get_property_base(host), SETTINGS_SCHEMA_VERSION);
@@ -738,6 +734,11 @@ static int run_test(int argc, char** argv)
 	settings->menu_width = 480;
 	settings->menu_height = 520;
 	settings->menu_opacity = 83;
+	const GdkRGBA dark{0.12, 0.12, 0.12, 1};
+	const auto palette = meow_resolve_surface_palette(
+			false, nullptr, false, nullptr, dark);
+	assert(palette.source == ThemePaletteSource::DarkFallback);
+	assert(palette.distinguishable && palette.fullscreen.red == dark.red);
 	settings->layout_mode = "docked";
 	settings->sidebar_enabled = true;
 	settings->sidebar_position = "horizontal";
@@ -747,16 +748,13 @@ static int run_test(int argc, char** argv)
 	assert(meowmenu_test::run_until(
 			[&]() { return gtk_widget_get_visible(window->get_widget()); },
 			k_window_visibility_timeout_ms, "window visibility after show"));
-	assert(window->get_result_toplevel_width_authority() == 480);
-	assert(window->get_result_viewport_width_cap() == -1);
-	settings->layout_mode = "centered";
-	settle_private_xfconf();
-	assert(window->get_result_toplevel_width_authority() == 480);
-	assert(window->get_result_viewport_width_cap() == -1);
-	settings->layout_mode = "unsupported";
-	settle_private_xfconf();
-	assert(window->get_result_toplevel_width_authority() == 480);
-	assert(window->get_result_viewport_width_cap() == -1);
+	for (const char* mode : {"docked", "centered", "unsupported"})
+	{
+		settings->layout_mode = mode;
+		settle_private_xfconf();
+		assert(window->get_result_toplevel_width_authority() == 480);
+		assert(window->get_result_viewport_width_cap() == -1);
+	}
 	settings->layout_mode = "fullscreen";
 	settle_private_xfconf();
 	const int fullscreen_width = window->get_result_toplevel_width_authority();

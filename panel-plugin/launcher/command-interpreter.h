@@ -26,10 +26,8 @@ enum class CommandInterpretationFailure
 
 /* CommandInterpretation:
  *
- * Owns the GLib shell parsing result shared by command availability and launch.
- * It deliberately performs no expansion or shell execution; executable lookup
- * remains a separate observation so disappearance before launch still reaches
- * the existing spawn-error path.
+ * Own parsed arguments without shell expansion. Check availability separately
+ * so vanished executables still yield spawn errors.
  */
 class CommandInterpretation
 {

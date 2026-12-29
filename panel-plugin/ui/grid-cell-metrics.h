@@ -23,10 +23,8 @@ namespace WhiskerMenu
 
 /* GridCellMetrics:
  *
- * The minimum and natural size an icon-grid cell reports from the renderer,
- * in device-independent pixels. Both width and height depend only on the view
- * geometry inputs — never on the label text — so the value is identical for an
- * Applications item and a Places item at the same icon size and density.
+ * Device-independent tile sizes depend on geometry alone, keeping Places and
+ * Apps aligned.
  */
 struct GridCellMetrics
 {
@@ -66,10 +64,7 @@ struct GridColumnLayout
  * @stretch: whether the cell stretches to fill extra width (justified grid).
  * @label_lines: number of label lines the grid reserves for every source.
  *
- * Pure reproduction of the icon renderer's preferred-size arithmetic. The
- * width side preserves the historical width contract. The height side reserves
- * a stable application-style label allowance for every result source so Places
- * and Applications cannot diverge just because their current labels differ.
+ * Preserve renderer width and reserve the same label height for all sources.
  *
  * Returns: the cell's minimum and natural size in px.
  */

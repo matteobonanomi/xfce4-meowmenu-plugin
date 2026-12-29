@@ -32,14 +32,12 @@
 
 static int listInstances()
 {
-	// Connect to Xfconf
 	if (!xfconf_init(nullptr))
 	{
 		return EXIT_FAILURE;
 	}
 	XfconfChannel* channel = xfconf_channel_get("xfce4-panel");
 
-	// Find all plugins in each panel
 	std::vector<std::string> panels;
 	GPtrArray* values = xfconf_channel_get_arrayv(channel, "/panels");
 	const guint size = (values) ? values->len : xfconf_channel_get_uint(channel, "/panels", 0);
@@ -53,7 +51,6 @@ static int listInstances()
 	}
 	xfconf_array_free(values);
 
-	// Find MeowMenu plugins
 	for (const std::string& panel : panels)
 	{
 		values = xfconf_channel_get_arrayv(channel, panel.c_str());
@@ -83,7 +80,6 @@ static int listInstances()
 		xfconf_array_free(values);
 	}
 
-	// Disconnect from Xfconf
 	xfconf_shutdown();
 
 	return EXIT_SUCCESS;
@@ -93,13 +89,11 @@ static int listInstances()
 
 int main(int argc, char** argv)
 {
-	// Set up gettext
 	setlocale(LC_ALL, "");
 	bindtextdomain(GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
 	bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
 	textdomain(GETTEXT_PACKAGE);
 
-	// Parse commandline options
 	gboolean at_pointer = FALSE;
 	gboolean at_center = FALSE;
 	gboolean print_version = FALSE;
@@ -138,7 +132,6 @@ int main(int argc, char** argv)
 		return listInstances();
 	}
 
-	// Connect to Xfce panel through D-Bus
 	error = nullptr;
 	GDBusProxy* proxy = g_dbus_proxy_new_for_bus_sync(G_BUS_TYPE_SESSION,
 			G_DBUS_PROXY_FLAGS_NONE,
@@ -155,7 +148,6 @@ int main(int argc, char** argv)
 		return EXIT_FAILURE;
 	}
 
-	// Tell panel to call remote-event on MeowMenu
 	const std::string instance = !instance_number ? "meowmenu" : ("meowmenu-" + std::to_string(instance_number));
 
 	int result = EXIT_SUCCESS;
@@ -178,7 +170,6 @@ int main(int argc, char** argv)
 		g_variant_unref(ret);
 	}
 
-	// Disconnect from D-Bus
 	g_object_unref(G_OBJECT(proxy));
 
 	return result;

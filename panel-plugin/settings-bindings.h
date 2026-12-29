@@ -41,10 +41,8 @@ enum class SearchActionPropertyField
  * @index: receives the parsed action index when valid.
  * @field: receives the recognized action field when valid.
  *
- * Recognizes /search-actions/action-N/FIELD paths and rejects negative,
- * oversized, malformed, or unknown values before callers index the action
- * vector. Unknown action paths are still considered handled by the
- * search-action binding; they simply do not mutate anything.
+ * Validate the index and field before accessing actions. Consume malformed
+ * action keys without changing settings.
  *
  * Returns: true when @property belongs to the search-action namespace.
  */

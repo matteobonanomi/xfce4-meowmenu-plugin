@@ -112,19 +112,19 @@ void check_startup(int id, const char* file)
 		{
 			assert(std::vector<std::string>(settings.favorites.begin(), settings.favorites.end()) == favorites);
 			assert(std::vector<std::string>(settings.recent.begin(), settings.recent.end()) == recent);
-			const std::string terms = "/search/aliases/" + favorites.front() + "/terms";
-			assert(settings.get_aliases(favorites.front().c_str()) == string_array(channel, terms.c_str()));
-			assert(settings.get_aliases(favorites.front().c_str()).size() == 2);
+			const auto& aliases = settings.get_aliases(favorites.front().c_str());
+			const auto terms = "/search/aliases/" + favorites.front() + "/terms";
+			assert(aliases.size() == 2 && aliases == string_array(channel, terms.c_str()));
 			auto* command = settings.command[Settings::CommandSettings];
-			gchar* expected = xfconf_channel_get_string(channel, "/command-settings", nullptr);
+			g_autofree gchar* expected = xfconf_channel_get_string(channel,
+					"/command-settings", nullptr);
 			assert(!g_strcmp0(command->get(), expected));
-			g_free(expected);
 			assert(command->get_shown() == (id == 9104));
 			assert(settings.search_actions.size() == 1);
 			auto* action = settings.search_actions[0];
-			expected = xfconf_channel_get_string(channel, "/search-actions/action-0/command", nullptr);
-			assert(!g_strcmp0(action->get_command(), expected));
-			g_free(expected);
+			g_autofree gchar* stored = xfconf_channel_get_string(channel,
+					"/search-actions/action-0/command", nullptr);
+			assert(!g_strcmp0(action->get_command(), stored));
 			const auto& presets = enumerate_user_presets(channel);
 			assert(presets.size() == 1 && presets[0].values.at("corner-radius").i
 					== (id == 9103 ? 11 : id == 9104 ? 9 : 13));
@@ -186,8 +186,7 @@ void check_presets(Settings& settings)
 			}
 		}
 	}
-	const std::string name = "Literal & <layout>";
-	const std::string uuid = save_current_as_user_preset(name, settings);
+	const auto uuid = save_current_as_user_preset("Literal & <layout>", settings);
 	assert(!uuid.empty());
 	settle_private_xfconf();
 	assert(rename_user_preset(uuid, "Custom & <new>", settings));
@@ -243,10 +242,8 @@ void check_loader_errors()
 
 }
 
-static int run_test(int argc, char** argv)
+static int run_test(int, char**)
 {
-	(void) argc;
-	(void) argv;
 	if (const int display = meowmenu_test::display_status("settings_lifecycle"))
 		return display;
 
@@ -258,21 +255,23 @@ static int run_test(int argc, char** argv)
 	check_startup(9104, MEOWMENU_FIXTURES "/xfconf-1.0.0-rc2.xml");
 	check_startup(9105, MEOWMENU_FIXTURES "/xfconf-affected-composition-reset.xml");
 
-	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
-			XFCE_TYPE_PANEL_PLUGIN,
-			"name", "meowmenu",
-			"display-name", "MeowMenu",
-			"comment", "Settings lifecycle test host",
-			"unique-id", 9007,
-			nullptr));
+	XfcePanelPlugin* host = make_host(9007);
 	assert(host);
 	assert(xfconf_init(nullptr));
 	seed_private_xfconf_profile(xfce_panel_get_channel_name(),
 			xfce_panel_plugin_get_property_base(host), SETTINGS_SCHEMA_VERSION);
 	Plugin* plugin = new Plugin(host);
-	check_presets(*plugin->get_settings());
-	XfconfChannel* channel = XFCONF_CHANNEL(
-			g_object_ref(plugin->get_settings()->channel));
+	// This initialized, current-schema channel has no preset overrides.
+	Settings& settings = *plugin->get_settings();
+	assert(!settings.places_enabled && !settings.places_remember_last_mode);
+	assert(settings.places_last_mode == "apps");
+	assert(settings.places_max_items == 20);
+	assert(settings.calculator_engine == "none");
+	assert(settings.calculator_max_decimal_places == 4);
+	assert(settings.calculator_result_font_size == -1);
+	assert(settings.corner_radius == 0 && settings.panel_gap == 0);
+	check_presets(settings);
+	auto* channel = XFCONF_CHANNEL(g_object_ref(settings.channel));
 
 	g_signal_emit_by_name(host, "free-data");
 

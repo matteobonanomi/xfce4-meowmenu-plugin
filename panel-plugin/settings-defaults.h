@@ -146,10 +146,8 @@ inline const char* settings_relative_property(const char* property,
 /* migrate_layout_schema_v13:
  * @channel: property-base-anchored panel Xfconf channel.
  *
- * Applies the bounded layout cleanup introduced by schema version 13. The
- * caller remains responsible for advancing /schema-version after updating its
- * in-memory setting. Unrelated properties, including obsolete reset markers,
- * are never inspected or changed.
+ * Limit schema 13 cleanup to layout keys. The caller advances /schema-version
+ * after updating memory.
  *
  * Returns: the canonical sidebar value when it changed, otherwise nullptr.
  */

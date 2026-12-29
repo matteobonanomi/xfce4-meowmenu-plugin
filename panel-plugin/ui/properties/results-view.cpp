@@ -32,15 +32,7 @@ using namespace WhiskerMenu;
 
 /* init_app_grid_tab:
  *
- * Builds the App Grid tab in the 003-properties-refactor 5-tab dictionary.
- * Sections (top-to-bottom, the documented behavior):
- *   1. View              — Show applications as (Icons / List / Tree) icon-radios.
- *   2. Layout            — Grid density, application icon size, show flags.
- *   3. Opacity           — App box opacity (enable-when-docked).
- *
- * Sub-enable rules per view-mode (the documented behavior / the documented behavior): grid-density and
- * launcher-icon-size are sensitive only when view-mode == icons;
- * launcher-show-description only when view-mode == list.
+ * Density and icon size require Icons mode. Descriptions require List mode.
  *
  * Returns: a scrolled container ready to be packed into the dialog's stack.
  */
@@ -49,9 +41,6 @@ GtkWidget* SettingsDialog::init_app_grid_tab()
 	GtkBox* page = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 18));
 	gtk_container_set_border_width(GTK_CONTAINER(page), 12);
 
-	// =========================================================================
-	// 1. View section — three exclusive icon-buttons (the documented behavior).
-	// =========================================================================
 	GtkGrid* view_table = GTK_GRID(gtk_grid_new());
 	gtk_grid_set_column_spacing(view_table, 12);
 	gtk_grid_set_row_spacing(view_table, 6);
@@ -110,16 +99,10 @@ GtkWidget* SettingsDialog::init_app_grid_tab()
 	else
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(m_show_as_list), true);
 
-	// =========================================================================
-	// 2. Layout section — grid density, icon size, show flags (the documented behavior).
-	// =========================================================================
-	// density C1 / icon-size C2; generic-names C1 / tooltips C2; descriptions C1
-	// with C2 left empty.
 	GtkWidget* layout_grid = make_two_column_section();
 	GtkWidget* layout_frame = make_aligned_frame(_("Layout"), layout_grid);
 	gtk_box_pack_start(page, layout_frame, false, false, 0);
 
-	// Grid density (icons-only sub-enable)
 	GtkWidget* density_label = gtk_label_new_with_mnemonic(_("Grid _density:"));
 	m_grid_density_combo = gtk_combo_box_text_new();
 	gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(m_grid_density_combo), "low", _("Low"));
@@ -141,7 +124,6 @@ GtkWidget* SettingsDialog::init_app_grid_tab()
 			refresh_customized_indicator();
 		});
 
-	// Application icon size (icons-only sub-enable)
 	GtkWidget* icon_size_label = gtk_label_new_with_mnemonic(_("Application icon si_ze:"));
 	m_item_icon_size = gtk_combo_box_text_new();
 	const auto icon_sizes = IconSize::get_strings();
@@ -184,7 +166,6 @@ GtkWidget* SettingsDialog::init_app_grid_tab()
 			m_settings->dispatch_property_change("/launcher-show-tooltip");
 		});
 
-	// Show descriptions — list-only sub-enable. C1 with C2 left empty (the documented behavior).
 	m_show_descriptions = gtk_check_button_new_with_mnemonic(_("Show application _descriptions"));
 	add_form_row(layout_grid, COLUMN_C1, 2, nullptr, m_show_descriptions, false, nullptr);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(m_show_descriptions), m_settings->launcher_show_description);
@@ -209,7 +190,6 @@ GtkWidget* SettingsDialog::init_app_grid_tab()
 			m_settings->dispatch_property_change("/transparent-grid");
 		});
 
-	// Apply the view-mode sub-enables now and on every toggle.
 	auto apply_view_mode_sub_enables = [this, density_label, icon_size_label]()
 	{
 		const bool is_icons = (m_settings->view_mode == Settings::ViewAsIcons);

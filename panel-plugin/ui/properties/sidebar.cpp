@@ -34,15 +34,7 @@ using namespace WhiskerMenu;
 
 /* init_sidebar_tab:
  *
- * Builds the Sidebar tab in the 003-properties-refactor 5-tab dictionary.
- * Sections (top-to-bottom, supported behavior):
- *   1. Visuals      — show category names, icon size, sidebar opacity.
- *   2. Position     — sidebar position (Left/Right/Horizontal).
- *   3. Behavior     — hover-switch, sort categories, default category.
- *   4. Recently used — max items, include favorites.
- *
- * Sub-enable rule for category-show-name: greyed when sidebar-position
- * is not one of {left, right} (behavior table §SidebarLeftRight).
+ * Category labels require a left or right sidebar.
  *
  * Returns: a scrolled container ready to be packed into the dialog's stack.
  */
@@ -51,14 +43,8 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 	GtkBox* page = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 18));
 	gtk_container_set_border_width(GTK_CONTAINER(page), 12);
 
-	// =========================================================================
-	// 0. Enable sidebar (supported behavior)
-	// =========================================================================
-	// "Enable sidebar" OFF removes the category sidebar entirely; the
-	// Apps/Places switch relocates into the search-bar row. Bound to
-	// /sidebar-enabled with the binding's reset-to-default. When OFF, every
-	// other Sidebar section is greyed except the Default category section. The
-	// switch sits in C1 with C2 left empty.
+	// Hiding the sidebar moves the switch to Search. Default category
+	// stays editable.
 	GtkWidget* enable_grid = make_two_column_section();
 	gtk_box_pack_start(page, make_aligned_frame(_("Sidebar"), enable_grid), false, false, 0);
 
@@ -70,19 +56,11 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 	add_form_row(enable_grid, COLUMN_C1, 0, enable_sidebar_label, enable_sidebar_switch, false, nullptr);
 	gtk_label_set_mnemonic_widget(GTK_LABEL(enable_sidebar_label), enable_sidebar_switch);
 
-	// Section frames greyed when the sidebar is disabled (supported behavior). Populated
-	// as each section frame is created below. Held in a shared_ptr so the
-	// sensitivity lambda (connected to signals that outlive this function)
-	// observes every frame appended after it is defined, not just the frames
-	// present at capture time.
+	// Share the frame list so long-lived callbacks see sections added
+	// after capture.
 	auto sidebar_section_frames = std::make_shared<std::vector<GtkWidget*>>();
 
-	// =========================================================================
-	// 1. Visuals section (supported behavior)
-	// =========================================================================
-	// Show category names C1 / icon size C2 share a row; the opacity slider
-	// spans the full section width below the grid (Full), packed into the
-	// section vbox so it has no phantom empty C2.
+	// Pack opacity below the grid to span both columns.
 	GtkWidget* visuals_content = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
 	GtkWidget* visuals_grid = make_two_column_section();
 	gtk_box_pack_start(GTK_BOX(visuals_content), visuals_grid, false, false, 0);
@@ -106,7 +84,6 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 			refresh_customized_indicator();
 		});
 
-	// Category icon size
 	GtkWidget* cat_size_label = gtk_label_new_with_mnemonic(_("Categ_ory icon size:"));
 	m_category_icon_size = gtk_combo_box_text_new();
 	const auto cat_icon_sizes = IconSize::get_strings();
@@ -127,9 +104,6 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 			refresh_customized_indicator();
 		});
 
-	// =========================================================================
-	// 2. Position section (supported behavior) — combo in C1, C2 left empty.
-	// =========================================================================
 	GtkWidget* pos_grid = make_two_column_section();
 	GtkWidget* pos_frame = make_aligned_frame(_("Position"), pos_grid);
 	gtk_box_pack_start(page, pos_frame, false, false, 0);
@@ -146,10 +120,8 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 	add_form_row(pos_grid, COLUMN_C1, 0, side_pos_label, m_sidebar_position_combo, false, nullptr);
 	gtk_label_set_mnemonic_widget(GTK_LABEL(side_pos_label), m_sidebar_position_combo);
 
-	// Sensitivity: when the sidebar is disabled every section is greyed except
-	// the Default category section (supported behavior). When enabled, "Show category
-	// names" is greyed for Horizontal because the strip is icon-only;
-	// greying never changes the stored value (supported behavior).
+	// Keep Default category available with the sidebar off. Horizontal
+	// strips disable names without changing stored intent.
 	auto apply_sidebar_sub_enable = [this, sidebar_section_frames]()
 	{
 		const bool enabled = m_settings->sidebar_enabled;
@@ -162,7 +134,7 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 	};
 
 	// Expose this tab's sub-enable recompute so sync_preset_widgets() can refresh
-	// the Sidebar greying after a preset switch (supported behavior).
+	// the Sidebar greying after a preset switch.
 	m_sidebar_apply_sub_enable = apply_sidebar_sub_enable;
 
 	connect(enable_sidebar_switch, "state-set",
@@ -195,9 +167,6 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 			refresh_customized_indicator();
 		});
 
-	// =========================================================================
-	// 3. Behavior section (supported behavior) — hover C1 / sort C2.
-	// =========================================================================
 	GtkWidget* behavior_grid = make_two_column_section();
 	GtkWidget* behavior_frame = make_aligned_frame(_("Behavior"), behavior_grid);
 	gtk_box_pack_start(page, behavior_frame, false, false, 0);
@@ -227,7 +196,6 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 			m_settings->dispatch_property_change("/sort-categories");
 		});
 
-	// Default category — three radio buttons.
 	GtkBox* default_vbox = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 6));
 	GtkWidget* default_frame = make_aligned_frame(_("Default category"), GTK_WIDGET(default_vbox));
 	gtk_box_pack_start(page, default_frame, false, false, 0);
@@ -293,9 +261,6 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 			}
 		});
 
-	// =========================================================================
-	// 4. Recently used section (supported behavior) — max items C1 / include favorites C2.
-	// =========================================================================
 	GtkWidget* recent_grid = make_two_column_section();
 	GtkWidget* recent_frame = make_aligned_frame(_("Recently used"), recent_grid);
 	gtk_box_pack_start(page, recent_frame, false, false, 0);
@@ -330,9 +295,7 @@ GtkWidget* SettingsDialog::init_sidebar_tab()
 			m_settings->dispatch_property_change("/favorites-in-recent");
 		});
 
-	// Initial sensitivity pass: run once every section frame exists so a
-	// sidebar that starts disabled greys Behaviour and Recently used too,
-	// not only the frames present when the lambda was defined.
+	// Wait for all sections before applying the initial disabled state.
 	apply_sidebar_sub_enable();
 
 	return wrap_in_scrolled(GTK_WIDGET(page));

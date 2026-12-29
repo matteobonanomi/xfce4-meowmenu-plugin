@@ -239,10 +239,8 @@ void PlacesPage::reload_view()
 
 /* sync_viewport_width:
  *
- * Supplies the Places grid with the same effective Results allocation used by
- * application pages. Toplevel overshoot and the Full Screen main-column cap
- * prevent explicit grid columns from feeding their current requisition back
- * into the next allocation.
+ * Cap Places to the same viewport as Apps to prevent column requests feeding
+ * back into the next allocation.
  */
 void PlacesPage::sync_viewport_width()
 {
@@ -395,11 +393,9 @@ void PlacesPage::refresh_active()
 
 /* set_filter:
  *
- * Section-aware dispatcher. For non-Home sections or queries below the
- * 2-character recursive-search threshold (the documented behavior, the documented behavior), keeps the
- * existing visible-items substring filter. For Home with a query of at
- * least 2 characters, cancels any in-flight recursive walk, debounces
- * 150 ms, then kicks off a HomeSearchWorker via HomeSection::start_search.
+ * Home queries of at least two characters cancel the previous walk and
+ * debounce recursive search for 150 ms. Shorter queries and other sections
+ * filter visible items.
  */
 void PlacesPage::set_filter(const gchar* filter)
 {
@@ -549,7 +545,6 @@ void PlacesPage::on_home_search_done(std::uint64_t generation)
 	m_focus_lease.settle_empty(generation, m_filter, m_active_section,
 			m_window && m_window->is_places_active());
 
-	// If the walk produced no matches at all, surface the empty-state.
 	GtkTreeIter iter;
 	if (!gtk_tree_model_get_iter_first(GTK_TREE_MODEL(m_model), &iter))
 	{
@@ -801,10 +796,8 @@ void PlacesPage::on_drag_end()
 
 /* clear_drag_state:
  *
- * Resets transient Places drag state. Folder launcher cleanup is optionally
- * deferred because external destinations may still need to copy the artifact
- * after GTK emits drag-end. It deliberately does not hide the menu; focus loss
- * remains the only close authority after drag completion or cancellation.
+ * Defer folder cleanup if the destination still needs the file after drag-end.
+ * Only focus loss closes the menu, including after cancellation.
  */
 void PlacesPage::clear_drag_state(bool defer_folder_cleanup)
 {
@@ -829,9 +822,7 @@ void PlacesPage::clear_drag_state(bool defer_folder_cleanup)
 
 /* show_context_menu:
  *
- * Builds the per-item context menu fresh on every right-click (the documented behavior). Action
- * visibility depends on item type and active favorite-sync mode. Add/Remove
- * Favorites are omitted in ThunarBookmarks mode (read-only).
+ * Rebuild the context menu on each right-click to reflect current actions.
  */
 void PlacesPage::show_context_menu(PlacesItem* item, GdkEvent* event)
 {

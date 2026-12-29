@@ -194,9 +194,7 @@ std::vector<std::string> WhiskerMenu::calculator_engine_argv(CalculatorEngine en
  * @expression: exact, validated expression.
  * @maximum_decimals: configured precision ceiling in the range 0..10.
  *
- * Produces the complete bounded stdin request for stdin-transport engines.
- * bc requires complete lines, so both the scale command and expression end in
- * newlines before EOF closes the request.
+ * Terminate both scale and expression lines before EOF for bc.
  *
  * Returns: complete stdin payload, or an empty string for argument engines.
  */

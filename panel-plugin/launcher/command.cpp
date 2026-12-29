@@ -266,14 +266,12 @@ void Command::load(XfceRc* rc, bool is_default)
 
 bool Command::load(const gchar* property, const GValue* value)
 {
-	// Update command
 	if (m_command.load(property, value))
 	{
 		m_status = CommandStatus::Unchecked;
 		return true;
 	}
 
-	// Update shown
 	if (m_shown.load(property, value))
 	{
 		return true;
@@ -287,7 +285,6 @@ bool Command::load(const gchar* property, const GValue* value)
 // Adapted from https://git.xfce.org/xfce/xfce4-panel/tree/plugins/actions/actions.c
 bool Command::confirm()
 {
-	// Create dialog
 	m_timeout_details.dialog = gtk_message_dialog_new(nullptr, GtkDialogFlags(0),
 			GTK_MESSAGE_QUESTION, GTK_BUTTONS_CANCEL,
 			"%s", m_timeout_details.question);
@@ -305,20 +302,17 @@ bool Command::confirm()
 	gtk_widget_show(header);
 	gtk_window_set_titlebar(window, header);
 
-	// Add icon
 	GtkWidget* image = gtk_image_new_from_icon_name(m_icon, GTK_ICON_SIZE_DIALOG);
 	gtk_widget_show(image);
 G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	gtk_message_dialog_set_image(GTK_MESSAGE_DIALOG(dialog), image);
 G_GNUC_END_IGNORE_DEPRECATIONS
 
-	// Create accept button
 	GtkWidget* button = gtk_dialog_add_button(dialog, m_mnemonic, GTK_RESPONSE_ACCEPT);
 	image = gtk_image_new_from_icon_name(m_icon, GTK_ICON_SIZE_BUTTON);
 	gtk_button_set_image(GTK_BUTTON(button), image);
 	gtk_dialog_set_default_response(dialog, GTK_RESPONSE_ACCEPT);
 
-	// Run dialog
 	m_timeout_details.time_left = 60;
 	guint timeout_id = g_timeout_add(1000, &Command::confirm_countdown, &m_timeout_details);
 	confirm_countdown(&m_timeout_details);

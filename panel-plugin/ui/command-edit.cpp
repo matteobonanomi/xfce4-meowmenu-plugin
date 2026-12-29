@@ -33,7 +33,6 @@ CommandEdit::CommandEdit(Command* command, GtkSizeGroup* label_size_group) :
 
 	const bool is_active = m_command->get_shown();
 
-	// Add toggle to hide and disable command
 	m_shown = GTK_TOGGLE_BUTTON(gtk_check_button_new_with_mnemonic(m_command->get_text()));
 	gtk_toggle_button_set_active(m_shown, is_active);
 	gtk_box_pack_start(GTK_BOX(m_widget), GTK_WIDGET(m_shown), false, false, 0);
@@ -48,7 +47,6 @@ CommandEdit::CommandEdit(Command* command, GtkSizeGroup* label_size_group) :
 			gtk_widget_set_sensitive(GTK_WIDGET(m_browse_button), active);
 		});
 
-	// Add entry to set command
 	m_entry = GTK_ENTRY(gtk_entry_new());
 	gtk_entry_set_text(m_entry, m_command->get());
 	gtk_widget_set_sensitive(GTK_WIDGET(m_entry), is_active);
@@ -60,7 +58,6 @@ CommandEdit::CommandEdit(Command* command, GtkSizeGroup* label_size_group) :
 			m_command->set(gtk_entry_get_text(GTK_ENTRY(entry)));
 		});
 
-	// Add browse button
 	m_browse_button = gtk_button_new();
 	gtk_widget_set_tooltip_text(m_browse_button, _("Browse the file system to choose a custom command."));
 	gtk_widget_set_sensitive(GTK_WIDGET(m_browse_button), is_active);
@@ -81,11 +78,9 @@ CommandEdit::CommandEdit(Command* command, GtkSizeGroup* label_size_group) :
 			gtk_file_chooser_set_local_only(chooser, true);
 			gtk_file_chooser_set_current_folder(chooser, BINDIR);
 
-			// Select current command
 			gchar* filename = g_strdup(m_command->get());
 			if (filename)
 			{
-				// Make sure command is absolute path
 				if (!g_path_is_absolute(filename))
 				{
 					gchar* absolute_path = g_find_program_in_path(filename);
@@ -103,7 +98,6 @@ CommandEdit::CommandEdit(Command* command, GtkSizeGroup* label_size_group) :
 				g_free(filename);
 			}
 
-			// Set new command
 			if (gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_ACCEPT)
 			{
 				filename = gtk_file_chooser_get_filename(chooser);

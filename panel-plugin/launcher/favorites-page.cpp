@@ -142,7 +142,6 @@ void FavoritesPage::set_menu_items()
 
 void FavoritesPage::unset_menu_items()
 {
-	// Clear treeview
 	get_view()->unset_model();
 }
 

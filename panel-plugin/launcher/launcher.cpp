@@ -59,11 +59,9 @@ Launcher::Launcher(Settings* settings, GarconMenuItem* item) :
 	m_settings(settings),
 	m_item(item)
 {
-	// Fetch icon
 	const gchar* icon = garcon_menu_item_get_icon_name(m_item);
 	set_icon(icon ? icon : "application-x-executable");
 
-	// Fetch text
 	const gchar* name = garcon_menu_item_get_name(m_item);
 	if (G_UNLIKELY(!name) || !g_utf8_validate(name, -1, nullptr))
 	{
@@ -88,7 +86,6 @@ Launcher::Launcher(Settings* settings, GarconMenuItem* item) :
 		details = generic_name;
 	}
 
-	// Create display text
 	const gchar* direction = (gtk_widget_get_default_direction() != GTK_TEXT_DIR_RTL) ? "\342\200\216" : "\342\200\217";
 	if (settings->launcher_show_description && (settings->view_mode != Settings::ViewAsIcons))
 	{
@@ -100,12 +97,10 @@ Launcher::Launcher(Settings* settings, GarconMenuItem* item) :
 	}
 	set_tooltip(details);
 
-	// Create search text for display name
 	m_search_name = normalize(m_display_name);
 	m_search_generic_name = normalize(generic_name);
 	m_search_comment = normalize(details);
 
-	// Create search text for keywords
 	GList* keywords = garcon_menu_item_get_keywords(m_item);
 	for (GList* i = keywords; i; i = i->next)
 	{
@@ -116,14 +111,12 @@ Launcher::Launcher(Settings* settings, GarconMenuItem* item) :
 		}
 	}
 
-	// Create search text for command
 	const gchar* command = garcon_menu_item_get_command(m_item);
 	if (!xfce_str_is_empty(command) && g_utf8_validate(command, -1, nullptr))
 	{
 		m_search_command = normalize(command);
 	}
 
-	// Fetch desktop actions
 	GList* actions = garcon_menu_item_get_actions(m_item);
 	for (GList* i = actions; i; i = i->next)
 	{
@@ -152,7 +145,6 @@ bool Launcher::has_auto_start() const
 {
 	const std::string filename = std::string("autostart/") + get_desktop_id();
 
-	// Check if autostart launcher exists
 	gchar* path = xfce_resource_lookup(XFCE_RESOURCE_CONFIG, filename.c_str());
 	if (!path)
 	{
@@ -160,7 +152,6 @@ bool Launcher::has_auto_start() const
 	}
 	g_free(path);
 
-	// Check if launcher is hidden or invalid
 	XfceRc* rc = xfce_rc_config_open(XFCE_RESOURCE_CONFIG, filename.c_str(), true);
 	if (!rc)
 	{
@@ -181,7 +172,6 @@ bool Launcher::has_auto_start() const
 // Adapted from https://git.xfce.org/xfce/xfce4-appfinder/tree/src/appfinder-window.c#n945
 void Launcher::hide()
 {
-	// Look up the correct relative path
 	gchar* relpath = nullptr;
 	gchar* uri = get_uri();
 	if (uri)
@@ -269,7 +259,6 @@ void Launcher::run(GdkScreen* screen) const
  */
 void Launcher::run_command(GdkScreen* screen, bool already_recorded) const
 {
-	// Expand the field codes
 	const gchar* string = garcon_menu_item_get_command(m_item);
 	if (xfce_str_is_empty(string))
 	{
@@ -285,7 +274,6 @@ void Launcher::run_command(GdkScreen* screen, bool already_recorded) const
 			garcon_menu_item_requires_terminal(m_item));
 	g_free(uri);
 
-	// Parse and spawn command
 	const bool started = spawn(screen, command,
 			garcon_menu_item_get_path(m_item),
 			garcon_menu_item_supports_startup_notification(m_item),
@@ -301,7 +289,6 @@ void Launcher::run_command(GdkScreen* screen, bool already_recorded) const
 
 void Launcher::run(GdkScreen* screen, DesktopAction* action) const
 {
-	// Expand the field codes
 	const gchar* string = action->get_command();
 	if (xfce_str_is_empty(string))
 	{
@@ -317,7 +304,6 @@ void Launcher::run(GdkScreen* screen, DesktopAction* action) const
 			false);
 	g_free(uri);
 
-	// Parse and spawn command
 	spawn(screen, command,
 			garcon_menu_item_get_path(m_item),
 			garcon_menu_item_supports_startup_notification(m_item),
@@ -330,7 +316,6 @@ void Launcher::run(GdkScreen* screen, DesktopAction* action) const
 
 unsigned int Launcher::search(const Query& query)
 {
-	// Sort matches in names first
 	unsigned int match = query.match(m_search_name);
 	if (match != UINT_MAX)
 	{
@@ -349,14 +334,12 @@ unsigned int Launcher::search(const Query& query)
 		return match | 0x800;
 	}
 
-	// Sort matches in comments next
 	match = query.match(m_search_comment);
 	if (match != UINT_MAX)
 	{
 		return match | 0x1000;
 	}
 
-	// Sort matches in keywords next
 	for (const auto& keyword : m_search_keywords)
 	{
 		match = query.match(keyword);
@@ -366,7 +349,6 @@ unsigned int Launcher::search(const Query& query)
 		}
 	}
 
-	// Sort matches in executables last
 	match = query.match(m_search_command);
 	if (match != UINT_MAX)
 	{
@@ -399,7 +381,6 @@ unsigned int Launcher::search(const Query& query)
 
 void Launcher::set_auto_start(bool enabled)
 {
-	// Fetch autostart path for launcher
 	const std::string filename = std::string("autostart/") + get_desktop_id();
 	gchar* path = xfce_resource_save_location(XFCE_RESOURCE_CONFIG, filename.c_str(), true);
 
@@ -408,7 +389,6 @@ void Launcher::set_auto_start(bool enabled)
 
 	if (enabled)
 	{
-		// Copy launcher to autostart directory
 		GFile* source = get_file();
 		GFile* dest = g_file_new_for_path(path);
 		g_file_copy(source, dest, G_FILE_COPY_NONE, nullptr, nullptr, nullptr, nullptr);
@@ -417,7 +397,6 @@ void Launcher::set_auto_start(bool enabled)
 	}
 	else if (has_auto_start())
 	{
-		// Disable global autostart
 		XfceRc* rc = xfce_rc_config_open(XFCE_RESOURCE_CONFIG, filename.c_str(), false);
 		if (rc)
 		{
@@ -427,7 +406,6 @@ void Launcher::set_auto_start(bool enabled)
 		}
 	}
 
-	// Clean up
 	g_free(path);
 }
 

@@ -139,7 +139,6 @@ void UsageStats::load()
 	char line[512];
 	while (std::fgets(line, sizeof(line), f))
 	{
-		// Trim trailing newline
 		const size_t len = std::strlen(line);
 		if (len > 0 && line[len - 1] == '\n')
 			line[len - 1] = '\0';
@@ -173,7 +172,6 @@ void UsageStats::load()
 
 void UsageStats::save() const
 {
-	// Ensure cache directory exists
 	gchar* dir = g_path_get_dirname(m_cache_path.c_str());
 	if (g_mkdir_with_parents(dir, 0700) != 0)
 	{
@@ -183,7 +181,6 @@ void UsageStats::save() const
 	}
 	g_free(dir);
 
-	// Build content string
 	std::string content;
 	content.reserve(m_stats.size() * 64);
 	for (const auto& kv : m_stats)

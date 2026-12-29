@@ -76,9 +76,7 @@ void HomeSection::clear_items()
 
 /* HomeSection::get_items:
  *
- * Builds a PlacesItem for each XDG user directory that exists on disk, in the
- * the documented behavior order. Non-existent paths are skipped so the list reflects the user's
- * actual home layout.
+ * Keep existing XDG directories in display order.
  */
 std::vector<PlacesItem*> HomeSection::get_items(int /*max*/)
 {

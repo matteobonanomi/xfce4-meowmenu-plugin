@@ -43,10 +43,8 @@ static bool property_matches_any(const gchar* property, const char* const* value
 /* classify_reload_intent:
  * @property: base-relative Xfconf property path such as "/show-profile".
  *
- * Classifies a setting notification by the narrowest live refresh that can make
- * the current UI coherent. Layout refreshes reuse existing widgets and keep the
- * current Garcon category epoch; content refreshes rebuild application/category
- * data; button refreshes touch only the panel button.
+ * Preserve categories during layout changes. Only content reloads rebuild
+ * them. Button changes stay local to the panel.
  *
  * Returns: the refresh intent for @property, or ReloadIntent::None when the
  * setting has no immediate menu/window presentation side effect.

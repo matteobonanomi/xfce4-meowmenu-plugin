@@ -246,13 +246,8 @@ const LayoutPreset WhiskerMenu::BUILTIN_PRESETS[PRESET_BUILTIN_COUNT] = {
 
 /* governed_keys:
  *
- * Returns the canonical list of settings a built-in preset fully determines.
- * Used by the .meowpreset reader validation and by the completeness/agreement
- * unit test. menu-width/menu-height and grid-density are intentionally
- * excluded: they are applied when a preset carries them but are not required of
- * every built-in (FullScreen deliberately omits menu dimensions so a switch
- * back to a docked preset restores the user's size). menu-opacity, by contrast,
- * is governed — every built-in carries its single opacity value.
+ * Validate built-ins against required keys including menu opacity. Density and
+ * dimensions are optional so Full Screen can preserve windowed sizes.
  *
  * Returns: a reference to a process-lifetime static vector.
  */

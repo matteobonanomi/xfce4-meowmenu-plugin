@@ -6,6 +6,8 @@
 #include <glib/gstdio.h>
 
 #include "support/temp-tree.h"
+#include "ui/properties/preset-sync.h"
+#include <set>
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -34,12 +36,12 @@ int failures = 0;
 bool matches_seed(const std::string& directory, const LayoutPreset& actual,
 		const LayoutPreset& expected)
 {
-	GKeyFile* file = g_key_file_new();
+	g_autoptr(GKeyFile) file = g_key_file_new();
 	const std::string path = directory + "/" + expected.id + ".meowpreset";
 	bool ok = g_key_file_load_from_file(file, path.c_str(), G_KEY_FILE_NONE, nullptr);
-	gchar* id = g_key_file_get_string(file, "Preset", "Id", nullptr);
+	g_autofree gchar* id = g_key_file_get_string(file, "Preset", "Id", nullptr);
 	gsize count = 0;
-	gchar** keys = g_key_file_get_keys(file, "Settings", &count, nullptr);
+	g_auto(GStrv) keys = g_key_file_get_keys(file, "Settings", &count, nullptr);
 	ok &= id && expected.id == id && actual.id == expected.id
 			&& actual.name == expected.name && actual.display_name == expected.display_name
 			&& actual.description == expected.description && actual.is_builtin
@@ -59,9 +61,6 @@ bool matches_seed(const std::string& directory, const LayoutPreset& actual,
 			ok = false;
 		}
 	}
-	g_free(id);
-	g_strfreev(keys);
-	g_key_file_unref(file);
 	return ok;
 }
 
@@ -76,8 +75,22 @@ void test_packaged_presets()
 	CHECK(scratch.valid() && scratch.mkdir("overlay"));
 	const auto seeds = enumerate_preset_files(MEOWMENU_TEST_PRESET_DIR, scratch.path("overlay"));
 	CHECK(seeds.size() == PRESET_BUILTIN_COUNT);
+	std::set<std::string> keys;
+	for (const auto& control : preset_sync_descriptors())
+	{
+		CHECK(control.key);
+		if (control.key)
+			CHECK(keys.insert(control.key).second);
+	}
+	for (const auto& key : governed_keys())
+		CHECK(keys.count(key));
+
 	for (const auto& expected : BUILTIN_PRESETS)
 	{
+		CHECK(expected.is_builtin && !expected.name.empty());
+		CHECK(!expected.values.empty());
+		for (const auto& key : governed_keys())
+			CHECK(expected.values.count(key));
 		auto it = std::find_if(seeds.begin(), seeds.end(),
 				[&](const LayoutPreset& p) { return p.id == expected.id; });
 		CHECK(it != seeds.end());
@@ -89,7 +102,7 @@ void test_packaged_presets()
 			++failures;
 		}
 	}
-	GKeyFile* file = g_key_file_new();
+	g_autoptr(GKeyFile) file = g_key_file_new();
 	CHECK(g_key_file_load_from_file(file, MEOWMENU_TEST_PRESET_DIR "/modern.meowpreset",
 			G_KEY_FILE_NONE, nullptr));
 	for (int fault = 0; fault < 3; ++fault)
@@ -108,22 +121,16 @@ void test_packaged_presets()
 		CHECK(altered.size() == 1 && !matches_seed(scratch.root(), altered.front(),
 				BUILTIN_PRESETS[PRESET_MODERN]));
 	}
-	g_key_file_unref(file);
 }
 
 void test_parser_accepts_supported_values()
 {
-	gchar* raw = g_dir_make_tmp("meow-preset-io-XXXXXX", nullptr);
-	CHECK(raw != nullptr);
-	if (!raw)
-		return;
-	const std::string dir(raw);
-	const std::string path = dir + "/sample.meowpreset";
+	meowmenu_test::TemporaryTree tree;
 	const char contents[] =
 		"[Preset]\nName=Sample\nSchemaVersion=99\n\n"
 		"[Settings]\nmenu-opacity=60\nsidebar-position=left\n";
-	CHECK(g_file_set_contents(path.c_str(), contents, -1, nullptr));
-	const auto presets = enumerate_preset_files(dir, dir);
+	CHECK(tree.valid() && tree.write("sample.meowpreset", contents));
+	const auto presets = enumerate_preset_files(tree.root(), tree.root());
 	CHECK(presets.size() == 1);
 	if (!presets.empty())
 	{
@@ -131,47 +138,23 @@ void test_parser_accepts_supported_values()
 		CHECK(presets[0].display_name == "Sample");
 		CHECK(presets[0].values.at("menu-opacity").i == 60);
 	}
-	g_remove(path.c_str());
-	g_rmdir(dir.c_str());
-	g_free(raw);
 }
 
 void test_parser_skips_invalid_and_deduplicates_user_files()
 {
-	gchar* system_raw = g_dir_make_tmp("meow-preset-system-XXXXXX", nullptr);
-	gchar* user_raw = g_dir_make_tmp("meow-preset-user-XXXXXX", nullptr);
-	CHECK(system_raw && user_raw);
-	if (!system_raw || !user_raw)
-	{
-		g_free(system_raw);
-		g_free(user_raw);
-		return;
-	}
-	const std::string system(system_raw);
-	const std::string user(user_raw);
+	meowmenu_test::TemporaryTree system, user;
+	CHECK(system.valid() && user.valid());
 	const char system_file[] =
 		"[Preset]\nName=System\n\n[Settings]\nmenu-opacity=80\n";
 	const char user_file[] =
 		"[Preset]\nName=User\n\n[Settings]\nmenu-opacity=40\n";
-	g_file_set_contents((system + "/same.meowpreset").c_str(),
-			system_file, -1, nullptr);
-	g_file_set_contents((user + "/same.meowpreset").c_str(),
-			user_file, -1, nullptr);
-	g_file_set_contents((system + "/broken.meowpreset").c_str(),
-			"not a key file", -1, nullptr);
-	const auto presets = enumerate_preset_files(system, user);
+	CHECK(system.write("same.meowpreset", system_file));
+	CHECK(user.write("same.meowpreset", user_file));
+	CHECK(system.write("broken.meowpreset", "not a key file"));
+	const auto presets = enumerate_preset_files(system.root(), user.root());
 	CHECK(presets.size() == 1);
 	if (!presets.empty())
 		CHECK(presets[0].display_name == "User");
-	for (const char* name : {"same.meowpreset", "broken.meowpreset"})
-	{
-		g_remove((system + "/" + name).c_str());
-		g_remove((user + "/" + name).c_str());
-	}
-	g_rmdir(system.c_str());
-	g_rmdir(user.c_str());
-	g_free(system_raw);
-	g_free(user_raw);
 }
 
 }

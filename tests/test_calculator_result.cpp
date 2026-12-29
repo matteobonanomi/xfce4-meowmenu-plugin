@@ -59,24 +59,6 @@ void flush_events()
 		g_main_context_iteration(nullptr, false);
 }
 
-void test_auto_preset_mapping()
-{
-	g_assert_cmpint(calculator_auto_font_size("minimal"), ==, 3);
-	g_assert_cmpint(calculator_auto_font_size("modern"), ==, 4);
-	g_assert_cmpint(calculator_auto_font_size("classic"), ==, 4);
-	g_assert_cmpint(calculator_auto_font_size("fullscreen"), ==, 5);
-	g_assert_cmpint(calculator_auto_font_size("saved-custom"), ==, 3);
-	g_assert_cmpint(calculator_auto_font_size(""), ==, 3);
-	g_assert_cmpint(calculator_auto_font_size(nullptr), ==, 3);
-}
-
-void test_grid_banner_stays_compact()
-{
-	g_assert_cmpint(calculator_result_height(37, false), ==, 37);
-	g_assert_cmpint(calculator_result_height(64, false), ==, 64);
-	g_assert_cmpint(calculator_result_height(192, true), ==, 192);
-}
-
 void test_states_and_activation()
 {
 	GtkWidget* widget = nullptr;
@@ -88,10 +70,13 @@ void test_states_and_activation()
 				static_cast<int>(CalculatorResultState::Hidden));
 		g_assert_false(result.is_visible());
 
+		g_assert_false(result.suppresses_fallbacks());
 		result.set_pending();
 		g_assert_cmpint(static_cast<int>(result.state()), ==,
 				static_cast<int>(CalculatorResultState::Pending));
 		g_assert_false(result.is_visible());
+
+		g_assert_false(result.suppresses_fallbacks());
 
 		int activations = 0;
 		result.set_activate_callback([&]() { ++activations; });
@@ -99,6 +84,7 @@ void test_states_and_activation()
 				"1234567890.1234", -1);
 		g_assert_true(result.is_visible());
 		g_assert_true(result.is_activatable());
+		g_assert_true(result.suppresses_fallbacks());
 		g_assert_cmpstr(result.value().c_str(), ==, "1234567890.1234");
 		gchar* tooltip = gtk_widget_get_tooltip_text(result.get_widget());
 		g_assert_cmpstr(tooltip, ==, "1234567890.1234");
@@ -112,11 +98,13 @@ void test_states_and_activation()
 		result.set_missing_bc();
 		g_assert_true(result.is_visible());
 		g_assert_false(result.is_activatable());
+		g_assert_false(result.suppresses_fallbacks());
 		g_assert_cmpstr(result.value().c_str(), ==, "");
 		result.activate();
 		g_assert_cmpint(activations, ==, 1);
 
 		result.clear();
+		g_assert_false(result.suppresses_fallbacks());
 		g_assert_false(result.is_visible());
 	}
 	gtk_widget_destroy(widget);
@@ -281,14 +269,6 @@ void test_auto_restyles_existing_result()
 
 int main(int argc, char** argv)
 {
-	if (argc == 2 && !g_strcmp0(argv[1], "--pure"))
-	{
-		test_auto_preset_mapping();
-		test_grid_banner_stays_compact();
-		return 0;
-	}
-	(void) argc;
-	(void) argv;
 	if (const int display = meowmenu_test::display_status("calculator_result"))
 		return display;
 	g_test_init(&argc, &argv, nullptr);

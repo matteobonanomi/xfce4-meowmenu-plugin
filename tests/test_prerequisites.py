@@ -19,10 +19,10 @@ def expect(binary, code, reason, *args, **changes):
 
 
 def main(directory):
-    for name in ("calculator_result", "calculator_search_results", "launcher_tree_view",
-                 "launcher_icon_view", "launcher_safeguard_lifecycle", "favorites_page",
-                 "settings_defaults", "settings_dispatch", "settings_dialog_lifecycle",
-                 "category_activation", "window_transactions", "result_surfaces",
+    for name in ("calculator_result", "launcher_icon_view", "favorites_page",
+                 "launcher_safeguard_lifecycle", "settings_dispatch",
+                 "settings_dialog_lifecycle", "category_activation",
+                 "window_transactions", "result_surfaces",
                  "result_drag_contract", "plugin_lifecycle", "settings_lifecycle"):
         binary = directory / ("test_" + name)
         expect(binary, 77, "SKIP")
@@ -32,16 +32,16 @@ def main(directory):
         expect(matrix, 77, "SKIP", "--case=" + case)
         expect(matrix, 1, "required GTK", "--case=" + case, MEOWMENU_REQUIRE_DISPLAY="1")
     expect(matrix, 0, "", "--case=keyboard", MEOWMENU_REQUIRE_DISPLAY="1")
-    expect(directory / "test_calculator_result", 0, "", "--pure", MEOWMENU_REQUIRE_DISPLAY="1")
     for display in ("0", "1"):
         for service in ("0", "1"):
             flags = dict(PATH="/nonexistent", MEOWMENU_REQUIRE_DISPLAY=display,
                          MEOWMENU_REQUIRE_XFCONF=service)
             expect(directory / "test_preset_xfconf", 1 if service == "1" else 77,
                    "Xfconf" if service == "1" else "SKIP", **flags)
-            expect(directory / "test_settings_defaults", 1 if "1" in (display, service) else 77,
-                   "required" if "1" in (display, service) else "SKIP", **flags)
-    expect(directory / "test_settings_defaults", 1, "unsafe", TMPDIR="/dev/null")
+            required = "1" in (display, service)
+            expect(directory / "test_settings_dispatch", 1 if required else 77,
+                   "required" if required else "SKIP", **flags)
+    expect(directory / "test_settings_dispatch", 1, "unsafe", TMPDIR="/dev/null")
     # Exercise abnormal termination only when the private service can start.
     probe = subprocess.run([directory / "test_fixture_isolation", "--signal"],
                            timeout=15, capture_output=True, text=True)

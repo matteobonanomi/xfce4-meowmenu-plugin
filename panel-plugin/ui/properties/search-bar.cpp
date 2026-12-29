@@ -31,12 +31,7 @@ using namespace WhiskerMenu;
 
 /* init_search_bar_tab:
  *
- * Builds the Search Bar tab of the Properties dialog. Sections, top-to-bottom:
- *   1. Primary row     — position, Profile visibility, and avatar shape.
- *   2. Ranking         — fuzzy matching, favorites boost, recency weight
- *                        (lifted from the legacy "Advanced Search" tab).
- *   3. Aliases         — built by build_search_bar_aliases_section().
- *   4. Search actions  — built by build_search_bar_actions_section().
+ * Group primary row settings and ranking above aliases and search actions.
  *
  * Returns: a scrolled container ready to be packed into the dialog's stack.
  */
@@ -45,9 +40,6 @@ GtkWidget* SettingsDialog::init_search_bar_tab()
 	GtkBox* page = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 18));
 	gtk_container_set_border_width(GTK_CONTAINER(page), 12);
 
-	// =========================================================================
-	// 1. Primary row section
-	// =========================================================================
 	GtkWidget* pos_grid = make_two_column_section();
 	GtkWidget* pos_frame = make_aligned_frame(_("Primary row"), pos_grid);
 	gtk_box_pack_start(page, pos_frame, false, false, 0);
@@ -130,12 +122,6 @@ GtkWidget* SettingsDialog::init_search_bar_tab()
 			refresh_customized_indicator();
 		});
 
-	// =========================================================================
-	// 2. Fuzzy Search section (lifted from legacy Advanced Search tab)
-	// =========================================================================
-	// The primary switch sits in C1 and its dependent control in C2 of the same
-	// row; the former inline vertical separator is dropped because the column
-	// midpoint now divides the two (supported behavior).
 	{
 		GtkWidget* grid = make_two_column_section();
 
@@ -177,12 +163,7 @@ GtkWidget* SettingsDialog::init_search_bar_tab()
 			false, false, 0);
 	}
 
-	// =========================================================================
-	// 3. Usage Boost section
-	// =========================================================================
-	// Boost switch (C1) / Boost level (C2) share one two-column row; the recency
-	// slider spans the full section width below the grid, packed directly into
-	// the section vbox so it has no phantom empty C2 (supported behavior).
+	// Span both columns below the paired boost controls.
 	{
 		GtkWidget* content = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
 		GtkWidget* grid = make_two_column_section();

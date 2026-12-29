@@ -22,14 +22,12 @@
 
 namespace WhiskerMenu
 {
-// Connect flags
 enum class Connect
 {
 	Default = 0,
 	After = G_CONNECT_AFTER
 };
 
-// Lambda with parameters
 template<typename Func, typename T>
 class Slot
 {

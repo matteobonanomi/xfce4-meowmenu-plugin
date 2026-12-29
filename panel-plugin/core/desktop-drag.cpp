@@ -75,10 +75,8 @@ static bool desktop_drag_is_managed_folder_launcher_path(const char* path)
  * @display_name: label to use for the transient launcher; NULL falls back to
  *                the folder basename.
  *
- * Creates one temporary freedesktop Link launcher that points at @folder. The
- * helper never enumerates or copies folder contents; it writes only metadata
- * for the selected folder so external destinations copy a launcher/link rather
- * than the raw directory.
+ * Export a temporary freedesktop Link containing only folder metadata so a
+ * drop cannot copy the directory tree.
  *
  * Returns: a newly allocated file URI for the artifact, or NULL on failure.
  */
@@ -194,9 +192,7 @@ static gboolean desktop_drag_cleanup_folder_launcher_uri_cb(gpointer data)
  *                NULL when no artifact was exported.
  * @delay_msec: delay before cleanup, in milliseconds.
  *
- * Defers cleanup long enough for the external desktop or file manager to stat
- * and copy the drag payload after GTK reports drag-end. This preserves the
- * export-only contract while avoiding stale temporary files.
+ * Allow external destinations to copy the temporary file after drag-end.
  *
  * Returns: the GLib source id for the scheduled cleanup, or 0 for no-op input.
  */

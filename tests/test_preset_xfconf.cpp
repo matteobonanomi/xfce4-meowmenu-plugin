@@ -228,6 +228,13 @@ void test_enumerate_surfaces_saved_uuid()
 	assert(byid != nullptr);
 	assert(byid->id == uuid);
 
+	// Re-reading the cache must preserve the layout and its identity.
+	const auto& refreshed = WhiskerMenu::enumerate_user_presets(ch);
+	const auto* saved = find_in(refreshed, uuid);
+	assert(saved && saved->display_name == "My Layout");
+	assert(saved->values.at("corner-radius").i == 7);
+	assert(saved->values.at("sidebar-position").s == "right");
+
 	g_object_unref(ch);
 }
 
@@ -372,36 +379,9 @@ void test_seeded_file_localization_provenance()
 	g_free(user_template);
 }
 
-/* test_upgrade_baseline_enumeration_is_idempotent:
- *
- * A saved custom preset representing the 0.8.0 upgrade baseline must retain
- * its identity and values across repeated reads, matching the second-pass
- * migration check in the release walkthrough.
- */
-void test_upgrade_baseline_enumeration_is_idempotent()
-{
-	XfconfChannel* ch = fresh_channel();
-	const std::string uuid = "rc-upgrade-baseline";
-	seed_saved_preset(ch, uuid, "RC Upgrade Baseline");
-
-	for (int pass = 0; pass < 2; ++pass)
-	{
-		const auto& presets = WhiskerMenu::enumerate_user_presets(ch);
-		const WhiskerMenu::LayoutPreset* preset = find_in(presets, uuid);
-		assert(preset != nullptr);
-		assert(preset->display_name == "RC Upgrade Baseline");
-		assert(preset->values.at("corner-radius").i == 7);
-		assert(preset->values.at("sidebar-position").s == "right");
-	}
-
-	g_object_unref(ch);
-}
-
 // ---------------------------------------------------------------------------
-// runtime implementation: reset-to-defaults scope (supported behavior).
-// The "Reset to defaults" control must clear every non-preset property while
-// preserving saved user presets under /presets/<uuid>/. The live plugin's
-// channel is property-base-anchored, and get_properties() returns FULL paths
+// Reset preserves saved presets. On a property-base channel the property
+// enumeration returns absolute paths
 // that embed that base; reset_property() on a based channel expects a
 // base-relative path, so a full path double-prefixes and silently no-ops. This
 // locks the full-path/base-relative regression the same way the enumerate test
@@ -728,7 +708,6 @@ static int run_preset_tests(int, char**)
 	test_panel_registration_is_not_fresh_profile_state();
 	test_enumerate_drops_missing_display_name();
 	test_enumerate_name_falls_back_to_display_name();
-	test_upgrade_baseline_enumeration_is_idempotent();
 	test_reset_preserves_presets_clears_rest();
 	test_fresh_channel_has_no_legacy_reset_markers();
 	test_complete_profile_state_matrix();

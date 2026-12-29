@@ -35,8 +35,7 @@ using namespace WhiskerMenu;
  * @policy: live X11 or release-to-apply fallback behavior.
  * @pointer: event-time press coordinate in the policy's stable space.
  *
- * Captures the exact current rectangle, stable layout anchor, size limits,
- * saved normal size, and display geometry.
+ * Freeze geometry, anchor, bounds and normal size at drag start.
  *
  * Returns: true when a new transaction starts.
  */
@@ -380,7 +379,6 @@ bool WhiskerMenu::Window::set_size(int width, int height)
 
 void WhiskerMenu::Window::check_scrollbar_needed()
 {
-	// Find height of sidebar and buttons
 	int buttons_height = 0;
 	gtk_widget_get_preferred_height(GTK_WIDGET(m_category_buttons), nullptr, &buttons_height);
 

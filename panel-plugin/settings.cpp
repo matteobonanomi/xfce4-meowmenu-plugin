@@ -387,7 +387,6 @@ void Settings::load(const gchar* base)
 		return;
 	}
 
-	// Fetch all settings
 	GHashTable* properties = xfconf_channel_get_properties(channel, nullptr);
 	guint loaded_property_count = 0;
 	if (properties)
@@ -418,11 +417,8 @@ void Settings::load(const gchar* base)
 
 /* Settings::current_preset_name:
  *
- * Resolves the active preset's stored identity name for display as the
- * active-preset label. A single code path serves built-ins (localized display
- * name) and custom presets (user-entered stored name). When the id is
- * unset/empty or resolves to no known preset (e.g. a deleted custom one), the
- * localized "Custom" label is returned so the field is never blank.
+ * Show the localized built-in or saved name. Unknown and empty IDs display the
+ * localized “Custom” label.
  *
  * Returns: the name to show; never empty, never the hard-coded "Classic"
  * default. The "Custom" wording matches save_current_as_user_preset.
@@ -694,7 +690,6 @@ void Settings::save_aliases(XfconfChannel* ch)
 	if (!ch)
 		return;
 
-	// Clear all existing alias entries
 	xfconf_channel_reset_property(ch, "/search/aliases", true);
 
 	begin_property_update();

@@ -45,10 +45,8 @@ const char* meow_resolve_icon_name(GtkIconTheme* theme, const char* const* chain
 
 /* ModeButtonLabels:
  *
- * The resolved label selection for one Apps/Places mode button. visible_text is
- * the text-mode GtkLabel content (NULL in icon mode); accessible_name is the ATK
- * name in both modes; tooltip_text is the hover tooltip (the long name in icon
- * mode, NULL in text mode where the visible label already reads it).
+ * Keep the accessible name in both modes. Text mode omits the tooltip and icon
+ * mode omits visible text.
  */
 struct ModeButtonLabels
 {
@@ -62,9 +60,8 @@ struct ModeButtonLabels
  * @short_label: the short visible name ("Apps"/"Places").
  * @long_label: the long descriptive name ("Applications"/"Places").
  *
- * Pure selection of which label goes where (the documented behavior): the short label is the
- * visible text in text mode, the long label is always the accessible name and is
- * the tooltip in icon mode. No GTK calls.
+ * Show the short name in text mode. Use the long name for accessibility and
+ * icon tooltips.
  *
  * Returns: the resolved ModeButtonLabels (borrowed pointers into the arguments).
  */
@@ -74,10 +71,8 @@ ModeButtonLabels meow_mode_button_labels(bool show_icons, const char* short_labe
 /* meow_selector_session_icon_px:
  * @session_px: resolved Session toolbar icon canvas in logical pixels.
  *
- * Compensates for Apps/Places artwork filling more of its icon canvas than
- * adjacent symbolic Session glyphs. The rounded four-fifths request keeps the
- * visible glyph footprints proportionate; an unavailable metric preserves the
- * GTK icon-size role by returning -1.
+ * Scale the fuller switch artwork to four fifths of the Session icon size,
+ * rounded to the nearest pixel.
  *
  * Returns: a positive compensated pixel size, or -1 when @session_px is not
  * usable.

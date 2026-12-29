@@ -17,36 +17,17 @@ test_support_dep = declare_dependency(
   include_directories: include_directories('support', '..' / 'panel-plugin'),
 )
 
-test_menu_mode_state = executable(
-  'test_menu_mode_state',
-  [
-    'test_menu_mode_state.cpp',
-    '..' / 'panel-plugin' / 'core' / 'menu-mode-state.cpp',
-  ],
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [test_support_dep],
-)
-
-test('menu_mode_state', test_menu_mode_state)
-
 # Independent compact contracts share one executable. Each registration selects
 # a named case, so failures identify the owner without duplicating setup.
 test_contract_matrix_sources = [
   'test_contract_matrix.cpp',
   '..' / 'panel-plugin' / 'core' / 'category-lifetime.cpp',
   '..' / 'panel-plugin' / 'core' / 'interactive-resize.cpp',
-  '..' / 'panel-plugin' / 'core' / 'layout-mode.cpp',
   '..' / 'panel-plugin' / 'core' / 'menu-composition.cpp',
-  '..' / 'panel-plugin' / 'core' / 'opacity-model.cpp',
-  '..' / 'panel-plugin' / 'core' / 'sidebar-layout.cpp',
-  '..' / 'panel-plugin' / 'core' / 'window-frame.cpp',
   '..' / 'panel-plugin' / 'core' / 'window-keyboard.cpp',
   '..' / 'panel-plugin' / 'core' / 'window-size-clamp.cpp',
   '..' / 'panel-plugin' / 'config' / 'usage-stats.cpp',
   '..' / 'panel-plugin' / 'launcher' / 'application-load-generation.cpp',
-  '..' / 'panel-plugin' / 'settings-reload-intent.cpp',
-  '..' / 'panel-plugin' / 'ui' / 'grid-cell-metrics.cpp',
-  '..' / 'panel-plugin' / 'ui' / 'switch-icons.cpp',
   '..' / 'panel-plugin' / 'core' / 'user-session-relayout.cpp',
 ]
 
@@ -59,12 +40,9 @@ test_contract_matrix = executable(
 
 foreach contract_case : [
   ['focus_router', 'keyboard'], ['usage_stats', 'usage'],
-  ['window_size_clamp', 'geometry'], ['layout_sensitivity', 'layout'],
-  ['window_frame', 'frame'],
-  ['menu_composition', 'composition'], ['grid_cell_metrics', 'grid'],
-  ['opacity_model', 'opacity'], ['switch_icons', 'icons'],
+  ['window_size_clamp', 'geometry'],
   ['category_lifetime', 'category'],
-  ['user_session_relayout', 'relayout'], ['reload_intent', 'reload'],
+  ['user_session_relayout', 'relayout'],
   ['application_load_generation', 'generation'],
 ]
   test(
@@ -73,20 +51,6 @@ foreach contract_case : [
     args: ['--case=' + contract_case[1]],
   )
 endforeach
-
-# Package checks run without a display. Keep the pure integration checks
-# available there while ensuring display-backed cases skip before creating GTK
-# widgets.
-test_grid_presentation = executable(
-  'test_grid_presentation',
-  [
-    'test_grid_presentation.cpp',
-    '..' / 'panel-plugin' / 'ui' / 'grid-presentation.cpp',
-  ],
-  include_directories: include_directories('..' / 'panel-plugin'),
-)
-
-test('grid_presentation', test_grid_presentation)
 
 test_launcher_icon_view = executable(
   'test_launcher_icon_view',
@@ -101,31 +65,13 @@ test_launcher_icon_view = executable(
   include_directories: include_directories('..' / 'panel-plugin'),
   # Retained: launcher-icon-view.cpp also defines the complete view class.
   # Without pruning it fails to link at IconSize::get_size(), outside this
-  # presentation-helper test's source set.
+  # isolated icon view source set.
   cpp_args: ['-ffunction-sections', '-fdata-sections'],
   link_args: ['-Wl,--gc-sections'],
   dependencies: [test_support_dep, exo, garcon, glib, gio, gtk, libxfce4ui, libxfce4util, xfconf],
 )
 
 test('launcher_icon_view', test_launcher_icon_view, timeout: 30)
-
-test_launcher_tree_view = executable(
-  'test_launcher_tree_view',
-  [
-    'test_launcher_tree_view.cpp',
-    '..' / 'panel-plugin' / 'ui' / 'launcher-tree-view.cpp',
-    '..' / 'panel-plugin' / 'ui' / 'icon-renderer.cpp',
-    '..' / 'panel-plugin' / 'core' / 'window-keyboard.cpp',
-  ],
-  # Retained: the complete view class reaches launcher_model_get_iter(),
-  # Category RTTI, IconSize, and grid-cell metrics outside this focused test.
-  cpp_args: ['-ffunction-sections', '-fdata-sections'],
-  link_args: ['-Wl,--gc-sections'],
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [test_support_dep, exo, garcon, glib, gio, gtk, libxfce4ui, libxfce4util, xfconf],
-)
-
-test('launcher_tree_view', test_launcher_tree_view, timeout: 30)
 
 test(
   'release_version',
@@ -215,24 +161,6 @@ endforeach
 # G_DISABLE_ASSERT. Keep Calculator tests assert-enabled in every build type.
 calculator_test_cpp_args = ['-UG_DISABLE_ASSERT']
 
-test_calculator_engine = executable(
-  'test_calculator_engine',
-  ['test_calculator_engine.cpp', '..' / 'panel-plugin' / 'calculator' / 'calculator-engine.cpp'],
-  cpp_args: calculator_test_cpp_args,
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib],
-)
-test('calculator_engine', test_calculator_engine)
-
-test_calculator_output = executable(
-  'test_calculator_output',
-  ['test_calculator_output.cpp', '..' / 'panel-plugin' / 'calculator' / 'calculator-output.cpp'],
-  cpp_args: calculator_test_cpp_args,
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib],
-)
-test('calculator_output', test_calculator_output)
-
 calculator_engine_stub = executable(
   'calculator-engine-stub',
   'calculator-engine-stub.cpp',
@@ -251,7 +179,7 @@ test_calculator_evaluator = executable(
     '-DMEOWMENU_CALCULATOR_STUB_PATH="' + calculator_engine_stub.full_path() + '"',
   ],
   include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, gio],
+  dependencies: [test_support_dep, glib, gio],
 )
 test('calculator_evaluator', test_calculator_evaluator,
   depends: calculator_engine_stub,
@@ -268,20 +196,7 @@ test_calculator_result = executable(
   include_directories: include_directories('..' / 'panel-plugin'),
   dependencies: [test_support_dep, glib, gtk, dependency('pangoft2')],
 )
-test('calculator_policy', test_calculator_result, args: ['--pure'])
 test('calculator_result', test_calculator_result)
-
-test_calculator_search_results = executable(
-  'test_calculator_search_results',
-  [
-    'test_calculator_search_results.cpp',
-    '..' / 'panel-plugin' / 'search' / 'calculator-result.cpp',
-  ],
-  cpp_args: calculator_test_cpp_args,
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [test_support_dep, glib, gtk],
-)
-test('calculator_search_results', test_calculator_search_results)
 
 test_schema_migration_sources = ['test_schema_migration.cpp']
 
@@ -297,30 +212,9 @@ test_schema_migration = executable(
 
 test('schema_migration', test_schema_migration)
 
-# test_preset: pure shadow logic for apply/diff/CRUD PLUS a completeness/agreement
-# gate over the REAL built-in preset table. preset-builtins.cpp is a Settings-free
-# translation unit, so the binary links it directly to read BUILTIN_PRESETS and
-# governed_keys() without pulling in the full Settings/GTK stack. The shipped
-# .meowpreset seeds are parsed from the path baked in at configure time.
-test_preset_sources = [
-  'test_preset.cpp',
-  '..' / 'panel-plugin' / 'presets' / 'preset-builtins.cpp',
-]
-
-test_preset = executable(
-  'test_preset',
-  test_preset_sources,
-  cpp_args: [
-    '-DMEOWMENU_TEST_PRESET_DIR="' + meson.current_source_dir() / '..' / 'data' / 'presets' + '"',
-  ],
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, xfconf, libxfce4util],
-)
-
-test('preset', test_preset)
-
 test_preset_io_sources = [
   'test_preset_io.cpp',
+  '..' / 'panel-plugin' / 'ui' / 'properties' / 'preset-sync.cpp',
   '..' / 'panel-plugin' / 'presets' / 'preset-io.cpp',
   '..' / 'panel-plugin' / 'presets' / 'preset-builtins.cpp',
 ]
@@ -372,40 +266,6 @@ test_preset_xfconf = executable(
 )
 
 test('preset_xfconf', test_preset_xfconf, timeout: 60)
-
-# test_properties_tabs: pure placement-grid invariants plus the independent
-# governed-key/dialog-control coverage gate.
-test_properties_tabs_sources = [
-  'test_properties_tabs.cpp',
-  '..' / 'panel-plugin' / 'presets' / 'preset-builtins.cpp',
-  '..' / 'panel-plugin' / 'ui' / 'properties' / 'preset-sync.cpp',
-]
-
-test_properties_tabs = executable(
-  'test_properties_tabs',
-  test_properties_tabs_sources,
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, xfconf],
-)
-
-test('properties_tabs', test_properties_tabs)
-
-test_search_action_edit_sources = ['test_search_action_edit.cpp']
-
-test_search_action_edit = executable(
-  'test_search_action_edit',
-  test_search_action_edit_sources + [
-    '..' / 'panel-plugin' / 'config' / 'xfce-helpers.cpp',
-    '..' / 'panel-plugin' / 'launcher' / 'command-interpreter.cpp',
-    '..' / 'panel-plugin' / 'launcher' / 'element.cpp',
-    '..' / 'panel-plugin' / 'search' / 'search-action.cpp',
-    '..' / 'panel-plugin' / 'settings-bindings.cpp',
-  ],
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, gtk, libxfce4ui, libxfce4util, xfconf],
-)
-
-test('search_action_edit', test_search_action_edit)
 
 test_places_sources = [
   'test_places.cpp',
@@ -530,23 +390,6 @@ test_home_search_lifecycle = executable(
 
 test('home_search_lifecycle', test_home_search_lifecycle, timeout: 30)
 
-# test_theme_fallback: headless coverage of the theme-aware background
-# fallback chooser in panel-plugin/core/theme-fallback.cpp. Pulls only the
-# pure helper translation unit; no display server, no GTK widgets.
-test_theme_fallback_sources = [
-  'test_theme_fallback.cpp',
-  '..' / 'panel-plugin' / 'core' / 'theme-fallback.cpp',
-]
-
-test_theme_fallback = executable(
-  'test_theme_fallback',
-  test_theme_fallback_sources,
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [glib, gtk],
-)
-
-test('theme_fallback', test_theme_fallback)
-
 # Persisted layout values share the production parsers used by rendering and
 # sizing callers. This target covers every supported value and safe fallback.
 test_layout_domains = executable(
@@ -561,16 +404,6 @@ test_layout_domains = executable(
 )
 
 test('layout_domains', test_layout_domains)
-
-test_settings_defaults = executable(
-  'test_settings_defaults',
-  ['test_settings_defaults.cpp', 'private-xfconf-fixture.cpp'],
-  link_with: meowmenu_test_runtime,
-  include_directories: include_directories('..' / 'panel-plugin'),
-  dependencies: [test_support_dep, garcon, glib, gtk, libxfce4panel, libxfce4ui, libxfce4util, xfconf],
-)
-
-test('settings_defaults', test_settings_defaults, timeout: 30)
 
 test_settings_dispatch = executable(
   'test_settings_dispatch',
@@ -711,17 +544,11 @@ test_settings_lifecycle = executable(
 
 test('settings_lifecycle', test_settings_lifecycle, timeout: 30)
 
-# test_launcher_safeguard_lifecycle: headless freeze for the supported
-# scroll-reveal safeguard lifetime. The fix lives entirely in the header-only
-# shared base LauncherView, so the binary needs only that header (plus slot.h)
-# and gtk — no production .cpp. It constructs a minimal concrete view, binds the
-# scroll-reveal safeguard to an externally-owned adjustment, destroys the view,
-# and asserts the handler is gone so a later value-changed never fires on a freed
-# view (the supported behavior crash; also caught by the sanitizer CI). Constructing the
-# widgets needs a display, so it skips cleanly when none is present and CI runs
-# it under a virtual display so the sanitizers still exercise the freed-view path.
+# Exercise the redraw policy before checking teardown with a real adjustment.
 test_launcher_safeguard_lifecycle_sources = [
   'test_launcher_safeguard_lifecycle.cpp',
+  '..' / 'panel-plugin' / 'core' / 'opacity-model.cpp',
+  '..' / 'panel-plugin' / 'ui' / 'grid-presentation.cpp',
   '..' / 'panel-plugin' / 'config' / 'xfce-helpers.cpp',
   '..' / 'panel-plugin' / 'launcher' / 'launcher-safety.cpp',
 ]

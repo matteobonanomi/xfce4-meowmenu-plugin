@@ -88,9 +88,8 @@ GdkRGBA meow_choose_background_fallback(gboolean have_fg, const GdkRGBA* fg,
  * @base: theme content candidate; may be NULL when unavailable.
  * @fallback: established single-surface fallback for the active theme.
  *
- * Keeps a distinguishable GTK pair when possible and derives a bounded
- * counterpart when the theme exposes only one useful role. Complete lookup
- * failure returns two stable dark neutrals while Full Screen keeps @fallback.
+ * Derive a missing contrast partner. With neither role, use dark neutrals and
+ * preserve @fallback in Full Screen.
  *
  * Returns: an opaque, distinguishable palette by value.
  */

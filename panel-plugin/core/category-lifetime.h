@@ -21,9 +21,8 @@ namespace WhiskerMenu
  * @width_group: optional size group that may include the dynamic widgets.
  * @widgets: borrowed dynamic category widgets currently packed in the window.
  *
- * Removes every borrowed dynamic category widget from transient window-owned
- * GTK containers and clears @widgets. The function does not destroy widgets;
- * their CategoryButton owners keep the lifetime responsibility.
+ * Detach borrowed widgets and clear @widgets. CategoryButton retains
+ * ownership.
  */
 void detach_category_widgets(GtkSizeGroup* width_group,
 		std::vector<GtkWidget*>& widgets);
