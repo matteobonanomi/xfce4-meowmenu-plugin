@@ -201,8 +201,13 @@ class DependencyContractTests(unittest.TestCase):
             text = (ROOT / recipe).read_text()
             for item in ("MEOWMENU_REQUIRE_DISPLAY=1", "MEOWMENU_REQUIRE_XFCONF=1",
                          "xvfb-run -a", "intro-tests.json", "testlog.json",
-                         "test_suite_metrics.py --verify"):
+                         "test_suite_metrics.py", "--verify"):
                 self.assertIn(item, text, recipe)
+            if recipe == "dist/arch/PKGBUILD":
+                self.assertIn(
+                    '"${srcdir}/${pkgname}-${_upstream_version}/tests/test_suite_metrics.py"',
+                    text,
+                )
         helper = (ROOT / "build-aux/compat/assert-dependency-regime.sh").read_text()
         self.assertIn("intro-tests.json", helper)
         self.assertNotIn("configured=$((executed", helper)

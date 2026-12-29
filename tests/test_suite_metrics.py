@@ -168,6 +168,13 @@ def reconcile(selected, lines):
                 result = f"FAIL exit {code}"
             else:
                 result = f"ambiguous {status} exit {code}"
+            if name not in expected:
+                candidates = [
+                    selected_name for selected_name in expected
+                    if selected_name.rsplit(":", 1)[-1] == name
+                ]
+                if len(candidates) == 1:
+                    name = candidates[0]
             seen[name] += 1
             outcomes.append(f"{name}={result}")
             if result != "OK":
@@ -266,6 +273,7 @@ def self_check(root: Path) -> None:
 
     good = record("sample:alpha")
     assert not reconcile(["sample:alpha"] * 2, [good, good])["issues"]
+    assert not reconcile(["sample:alpha"], [record("alpha")])["issues"]
     assert reconcile(["sample:alpha"], [good])["wall_samples"] == [1]
     for lines, kind in (([], "missing"), ([good, good], "duplicate"),
                         ([record("another:alpha")], "extra"), (["{"], "malformed"),

@@ -513,6 +513,8 @@ void check_input(Plugin* plugin)
 	results();
 	press(window, GDK_KEY_BackSpace);
 	assert(text() == "Meo");
+	// Let the filtered result view finish allocating before directional input.
+	drain_ready_sources();
 	gtk_widget_grab_focus(GTK_WIDGET(entry));
 	gtk_editable_set_position(GTK_EDITABLE(entry), 2);
 	press(window, GDK_KEY_Left);

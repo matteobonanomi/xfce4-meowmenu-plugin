@@ -41,7 +41,8 @@ check() {
   MEOWMENU_REQUIRE_DISPLAY=1 \
   MEOWMENU_REQUIRE_XFCONF=1 \
     xvfb-run -a meson test -C build --print-errorlogs || status=$?
-  python3 tests/test_suite_metrics.py --verify build/meson-info/intro-tests.json build/meson-logs/testlog.json || return 1
+  python3 "${srcdir}/${pkgname}-${_upstream_version}/tests/test_suite_metrics.py" \
+    --verify build/meson-info/intro-tests.json build/meson-logs/testlog.json || return 1
   return "${status:-0}"
 }
 
