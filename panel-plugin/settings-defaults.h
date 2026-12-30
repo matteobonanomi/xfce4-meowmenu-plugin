@@ -68,9 +68,6 @@ extern const BooleanSettingDefault DEFAULT_SHOW_SESSION;
 extern const IntegerSettingDefault DEFAULT_CALCULATOR_RESULT_FONT_SIZE;
 extern const IntegerSettingDefault DEFAULT_CALCULATOR_MAX_DECIMAL_PLACES;
 
-constexpr int HISTORICAL_CATEGORIES_OPACITY_SEED = 100;
-constexpr int HISTORICAL_APPS_OPACITY_SEED = 100;
-constexpr int HISTORICAL_FULL_SCREEN_OPACITY_SEED = 100;
 constexpr int PRESET_MENU_OPACITY_SEED_FALLBACK = 100;
 constexpr bool PRESET_SWITCH_SHOW_ICONS_SEED_FALLBACK = false;
 constexpr const char* CALCULATOR_ENGINE_RUNTIME_DEFAULT = "none";

@@ -52,7 +52,12 @@ void check_startup(int id, const char* file)
 	if (id == 9101)
 		assert(xfconf_channel_set_string(root, base.c_str(), "meowmenu"));
 	if (id == 9102)
+	{
 		assert(xfconf_channel_set_string(channel, "/layout-mode", "centered"));
+		for (const char* key : { "/categories-opacity", "/apps-opacity",
+				"/full-screen-opacity" })
+			assert(xfconf_channel_set_int(channel, key, 73));
+	}
 	if (file)
 	{
 		assert(load_xfconf_fixture(root, file, base.c_str()));
@@ -140,6 +145,12 @@ void check_startup(int id, const char* file)
 		settle_private_xfconf();
 		assert(xfconf_channel_get_bool(channel, "/initialized", FALSE));
 		assert(xfconf_channel_get_int(channel, "/schema-version", 0) == SETTINGS_SCHEMA_VERSION);
+		if (!file)
+		{
+			for (const char* key : { "/categories-opacity", "/apps-opacity",
+					"/full-screen-opacity" })
+				assert(!xfconf_channel_has_property(channel, key));
+		}
 		if (file)
 			assert(durable_snapshot(channel) == durable);
 		if (pass)

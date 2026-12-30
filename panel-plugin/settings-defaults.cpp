@@ -173,16 +173,6 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 
 	if (schema_version < 1)
 	{
-		// NOTE: Seed missing category opacity from the legacy menu
-		// value. Schema 7 retires it and derives menu opacity from the
-		// preset.
-		if (xfconf_channel_has_property(channel, "/menu-opacity")
-				&& !xfconf_channel_has_property(channel, "/categories-opacity"))
-		{
-			const int legacy_opacity = xfconf_channel_get_int(channel, "/menu-opacity", 100);
-			xfconf_channel_set_int(channel, "/categories-opacity", legacy_opacity);
-		}
-
 		// NOTE: Skip orphaned grid dimensions. Schema 6 removes old
 		// values.
 		seed_if_missing(channel, DEFAULT_CORNER_RADIUS);
@@ -192,13 +182,6 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 		seed_if_missing(channel, DEFAULT_GRID_DENSITY);
 		seed_if_missing(channel, DEFAULT_LAYOUT_MODE);
 
-		if (!xfconf_channel_has_property(channel, "/categories-opacity"))
-			xfconf_channel_set_int(channel, "/categories-opacity",
-					HISTORICAL_CATEGORIES_OPACITY_SEED);
-		if (!xfconf_channel_has_property(channel, "/apps-opacity"))
-			xfconf_channel_set_int(channel, "/apps-opacity",
-					HISTORICAL_APPS_OPACITY_SEED);
-
 		// NOTE: Leave upgraded IDs unset until schema 5 can match the
 		// live layout.
 
@@ -207,12 +190,6 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 
 	if (schema_version < 2)
 	{
-		// NOTE: Files load later. Use the compiled preset opacity or
-		// 100.
-		if (!xfconf_channel_has_property(channel, "/full-screen-opacity"))
-			xfconf_channel_set_int(channel, "/full-screen-opacity",
-					HISTORICAL_FULL_SCREEN_OPACITY_SEED);
-
 		// Deprecate /position-categories-horizontal: subsumed by /sidebar-position ∈ {top, bottom}.
 		// If the user had it on AND sidebar-position is left|right (or unset), promote sidebar-position
 		// to "top". Then reset the dead key to false so future reads are inert.
@@ -387,9 +364,12 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 		xfconf_channel_set_int(channel, "/menu-opacity", derived);
 		menu_opacity = derived;
 
+		// Earlier migrations skip these unused seeds. Reset only stored
+		// values so Xfconf never has to cancel a pending seed write.
 		for (const char* k : { "/categories-opacity", "/apps-opacity",
 		                       "/full-screen-opacity" })
-			xfconf_channel_reset_property(channel, k, FALSE);
+			if (xfconf_channel_has_property(channel, k))
+				xfconf_channel_reset_property(channel, k, FALSE);
 
 		schema_version = 7;
 	}
