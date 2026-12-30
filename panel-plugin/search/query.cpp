@@ -118,19 +118,16 @@ Query::Query(const std::string& query)
 
 unsigned int Query::match(const std::string& haystack) const
 {
-	// Make sure haystack is longer than query
 	if (m_query.empty() || (m_query.length() > haystack.length()))
 	{
 		return UINT_MAX;
 	}
 
-	// Check if haystack begins with or is query
 	std::string::size_type pos = haystack.find(m_query);
 	if (pos == 0)
 	{
 		return (haystack.length() == m_query.length()) ? 0x4 : 0x8;
 	}
-	// Check if haystack contains query starting at a word boundary
 	else if ((pos != std::string::npos) && is_start_word(haystack, pos))
 	{
 		return 0x10;
@@ -138,7 +135,6 @@ unsigned int Query::match(const std::string& haystack) const
 
 	if (m_query_words.size() > 1)
 	{
-		// Check if haystack contains query as words
 		std::string::size_type search_pos = 0;
 		for (const auto& word : m_query_words)
 		{
@@ -154,7 +150,6 @@ unsigned int Query::match(const std::string& haystack) const
 			return 0x20;
 		}
 
-		// Check if haystack contains query as words in any order
 		decltype(m_query_words.size()) found_words = 0;
 		for (const auto& word : m_query_words)
 		{
@@ -174,7 +169,6 @@ unsigned int Query::match(const std::string& haystack) const
 		}
 	}
 
-	// Check if haystack contains query
 	if (pos != std::string::npos)
 	{
 		return 0x80;
@@ -215,7 +209,6 @@ unsigned int Query::match(const std::string& haystack) const
 
 unsigned int Query::match_as_characters(const std::string& haystack) const
 {
-	// Make sure haystack is longer than query
 	if (m_query.empty() || (m_query.length() > haystack.length()))
 	{
 		return UINT_MAX;
@@ -230,7 +223,6 @@ unsigned int Query::match_as_characters(const std::string& haystack) const
 
 		if (start_word)
 		{
-			// Check if individual letters of query start words in haystack
 			if (c == g_utf8_get_char(query_startwords_string))
 			{
 				query_startwords_string = g_utf8_next_char(query_startwords_string);
@@ -242,7 +234,6 @@ unsigned int Query::match_as_characters(const std::string& haystack) const
 			start_word = true;
 		}
 
-		// Check if individual letters of query are in haystack
 		if (c == g_utf8_get_char(query_string))
 		{
 			query_string = g_utf8_next_char(query_string);
@@ -324,7 +315,6 @@ unsigned int Query::match_fuzzy(const std::string& haystack, int max_errors) con
 		return UINT_MAX;
 	}
 
-	// Compare query against each whitespace-delimited word of haystack
 	std::string word;
 	std::stringstream ss(haystack);
 	while (ss >> word)

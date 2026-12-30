@@ -80,19 +80,22 @@ class RepositoryPresentationTest(unittest.TestCase):
             self.assertEqual(PRESENTATION.workflow_reference_violations(root), [])
 
     def test_gitless_source_tree_ignores_build_output(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            (root / "README.md").write_text("# Project\n", encoding="utf-8")
-            generated = root / "build"
-            generated.mkdir()
-            (generated / "generated.md").write_text(
-                "Spec" + "-Kit\n",
-                encoding="utf-8",
-            )
-            self.assertEqual(
-                [relative for relative, _path in PRESENTATION.repository_files(root)],
-                ["README.md"],
-            )
+        for parent in (None, ROOT / "build" if (ROOT / "build").exists() else ROOT):
+            with self.subTest(parent=parent), tempfile.TemporaryDirectory(dir=parent) as tmp:
+                root = Path(tmp)
+                for entry in ("README.md", "dev/docs/ci.md", "build/generated.md",
+                              "dev/docs/other.md"):
+                    path = root / entry
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("# Clean", encoding="utf-8")
+                files = sorted(path for path, _ in PRESENTATION.repository_files(root))
+                self.assertEqual(files, ["README.md", "dev/docs/ci.md"])
+                document = root / "README.md"
+                document.write_text("// Covered by test_missing.cpp.", encoding="utf-8")
+                errors = PRESENTATION.workflow_reference_violations(root)
+                self.assertTrue(any("README.md:1" in error for error in errors), errors)
+                document.write_text("# Clean", encoding="utf-8")
+                self.assertEqual(PRESENTATION.workflow_reference_violations(root), [])
 
     def test_selected_maintainer_note_is_in_presentation_scope(self):
         with tempfile.TemporaryDirectory() as temporary:

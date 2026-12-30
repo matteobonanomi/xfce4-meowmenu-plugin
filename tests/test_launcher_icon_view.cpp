@@ -162,6 +162,9 @@ void check_hidden_populated_layout()
 	CHECK(first_rect.width > 0 && first_rect.height > 0);
 	CHECK(gtk_icon_view_get_cell_rect(view, last, renderer, &last_rect));
 	CHECK(last_rect.width > 0 && last_rect.height > 0);
+	CHECK(last_rect.y > first_rect.y || last_rect.x != first_rect.x);
+	CHECK(first_rect.x >= 0 && first_rect.y >= 0);
+	CHECK(first_rect.x + first_rect.width <= gtk_widget_get_allocated_width(view_widget));
 
 	const int columns = gtk_icon_view_get_columns(view);
 	const int item_width = gtk_icon_view_get_item_width(view);
@@ -264,10 +267,8 @@ void check_applications_and_places_share_automatic_policy()
 
 int main()
 {
-	if (!meowmenu_test::ensure_display(
-			meowmenu_test::DisplayRequirement::DeveloperOptional,
-			"launcher icon view"))
-		return 77;
+	if (const int display = meowmenu_test::display_status("launcher_icon_view"))
+		return display;
 	check_hidden_populated_layout();
 	check_applications_and_places_share_automatic_policy();
 

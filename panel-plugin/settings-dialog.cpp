@@ -67,7 +67,6 @@ SettingsDialog::SettingsDialog(Settings* settings, Plugin* plugin) :
 	m_settings(settings),
 	m_plugin(plugin)
 {
-	// Create dialog window
 	m_window = xfce_titled_dialog_new_with_mixed_buttons(_("Meow Menu"),
 			nullptr,
 			GtkDialogFlags(0),
@@ -84,12 +83,11 @@ SettingsDialog::SettingsDialog(Settings* settings, Plugin* plugin) :
 			response(response_id);
 		});
 
-	// Create sidebar navigation
 	GtkStack* stack = GTK_STACK(gtk_stack_new());
 	gtk_stack_set_transition_type(stack, GTK_STACK_TRANSITION_TYPE_NONE);
 
 	// Load built-in presets from on-disk files before any tab builder calls
-	// refresh_preset_combo (runtime implementation / behavior table).
+	// refresh_preset_combo.
 	initialize_file_presets();
 
 	// Each tab builder returns content already wrapped for the stack.
@@ -117,10 +115,7 @@ SettingsDialog::SettingsDialog(Settings* settings, Plugin* plugin) :
 
 	GtkBox* contents = GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(m_window)));
 	gtk_box_pack_start(contents, GTK_WIDGET(hbox), true, true, 0);
-	// Clamp the 820x600 logical default to the active monitor's work area so
-	// the preferences window can never open off-screen or larger than the
-	// screen at very large effective scales. Shrink-only, so at a normal 1x
-	// work area the size passes through unchanged.
+	// Shrink to fit the work area at high scales.
 	//
 	// HACK: the window is not realized yet here, so its own GdkWindow is not
 	// available; we resolve the monitor under it when possible and otherwise
@@ -163,7 +158,6 @@ SettingsDialog::SettingsDialog(Settings* settings, Plugin* plugin) :
 	install_layout_mode_handler();
 	apply_layout_mode_sensitivity();
 
-	// Show GTK window
 	gtk_widget_show_all(m_window);
 }
 
@@ -295,11 +289,9 @@ SearchAction* SettingsDialog::get_selected_action(GtkTreeIter* iter) const
 
 void SettingsDialog::add_action()
 {
-	// Add to action list
 	SearchAction* action = new SearchAction(m_settings);
 	m_settings->search_actions.push_back(action);
 
-	// Add to model
 	GtkTreeIter iter;
 	gtk_list_store_insert_with_values(m_actions_model, &iter, G_MAXINT,
 			COLUMN_NAME, "",
@@ -310,11 +302,8 @@ void SettingsDialog::add_action()
 	gtk_tree_view_set_cursor(m_actions_view, path, nullptr, false);
 	gtk_tree_path_free(path);
 
-	// Make sure editing is allowed.
 	gtk_widget_set_sensitive(m_action_remove, true);
-	// Legacy inline-detail widgets only exist when init_search_actions_tab()
-	// is in use (will be removed in runtime implementation). When the new modal-based tab owns
-	// the list, these are nullptr and editing happens through the modal.
+	// Modal editing leaves inline widgets null.
 	if (m_action_name)    gtk_widget_set_sensitive(m_action_name, true);
 	if (m_action_pattern) gtk_widget_set_sensitive(m_action_pattern, true);
 	if (m_action_command) gtk_widget_set_sensitive(m_action_command, true);
@@ -329,7 +318,6 @@ void SettingsDialog::add_action()
 
 void SettingsDialog::remove_action()
 {
-	// Fetch action
 	GtkTreeIter iter;
 	SearchAction* action = get_selected_action(&iter);
 	if (!action)
@@ -337,7 +325,6 @@ void SettingsDialog::remove_action()
 		return;
 	}
 
-	// Confirm removal
 	if (!xfce_dialog_confirm(GTK_WINDOW(gtk_widget_get_toplevel(m_window)),
 			"edit-delete", _("_Delete"),
 			_("The action will be deleted permanently."),
@@ -347,7 +334,6 @@ void SettingsDialog::remove_action()
 		return;
 	}
 
-	// Fetch path of previous action
 	GtkTreePath* path = gtk_tree_model_get_path(GTK_TREE_MODEL(m_actions_model), &iter);
 	if (!gtk_tree_path_prev(path))
 	{
@@ -355,7 +341,6 @@ void SettingsDialog::remove_action()
 		path = nullptr;
 	}
 
-	// Remove from model
 	if (gtk_list_store_remove(m_actions_model, &iter))
 	{
 		if (path)
@@ -365,11 +350,9 @@ void SettingsDialog::remove_action()
 		path = gtk_tree_model_get_path(GTK_TREE_MODEL(m_actions_model), &iter);
 	}
 
-	// Remove from list
 	m_settings->search_actions.erase(action);
 	delete action;
 
-	// Select next action
 	if (path)
 	{
 		gtk_tree_view_set_cursor(m_actions_view, path, nullptr, false);
@@ -409,7 +392,7 @@ void SettingsDialog::remove_action()
  * @action: the SearchAction to edit; must not be NULL.
  *
  * Opens a transient-for modal dialog with fields Name / Pattern / Command /
- * Is-regex (coverage analysis, behavior table). OK persists the values into the
+ * Is-regex. OK persists the values into the
  * action and updates the list-store row; Cancel discards. The on-disk flush
  * continues to happen via the existing save path in plugin.cpp.
  */
@@ -477,7 +460,6 @@ void SettingsDialog::edit_search_action_modal(SearchAction* action)
 		action->set_command(new_cmd);
 		action->set_is_regex(new_regex);
 
-		// Reflect into the visible list row.
 		GtkTreeIter iter;
 		if (get_selected_action(&iter))
 		{
@@ -539,9 +521,7 @@ void SettingsDialog::response(int response_id)
 
 //-----------------------------------------------------------------------------
 
-// Reserved synthetic id for the transient "Unsaved custom" row. Never a real
-// preset: it is appended to the model only while the live settings diverge from
-// the applied preset and removed again the moment they re-match.
+// Reserve this ID only while settings diverge from the applied preset.
 static const char* const UNSAVED_PLACEHOLDER_ID = "__unsaved__";
 
 /* remove_unsaved_row:
@@ -573,12 +553,8 @@ static void remove_unsaved_row(GtkListStore* model)
 
 void SettingsDialog::refresh_customized_indicator()
 {
-	// Continuous, reversible divergence recompute (supported behavior). Every governed-widget
-	// change handler across all tabs calls this, so the active-preset field always
-	// reflects whether the live settings still match the applied preset: it reads
-	// "Unsaved custom" (italic) while diverged and snaps back to the applied
-	// preset's own row the instant the values match again. The field is never
-	// blank (supported behavior) — an unset or unknown applied id counts as diverged.
+	// Show “Unsaved custom” for unknown presets or differing settings.
+	// Restore the preset row as soon as every value matches again.
 	if (!m_preset_combo || !m_preset_model)
 		return;
 
@@ -649,18 +625,8 @@ void SettingsDialog::update_grid_controls_state()
 
 void SettingsDialog::sync_preset_widgets()
 {
-	// Drive every preset-governed widget across all tabs to match the current
-	// settings after a preset is applied, then recompute every dependent
-	// control's sensitivity. The whole body runs under m_programmatic_update so
-	// the cascade of set_active calls cannot write a divergent value back into
-	// Settings (supported behavior) — each widget handler early-returns while it is set.
-	//
-	// The dialog-owned descriptor is consumed directly here. Its independent
-	// agreement test ensures that a newly governed key cannot leave a control
-	// stale after a preset switch.
-	//
-	// NOTE: each widget is null-guarded because tabs are built independently;
-	// a widget owned by an as-yet-unbuilt tab is nullptr.
+	// Block writes during preset refresh, including sensitivity changes.
+	// NOTE: Independently built tabs may still have null controls.
 
 	m_programmatic_update = true;
 
@@ -828,10 +794,7 @@ void SettingsDialog::sync_preset_widgets()
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(m_button_single_row),
 			static_cast<bool>(m_settings->button_single_row));
 
-	// Recompute every dependent control's sensitivity across all tabs (supported behavior):
-	// grid controls, layout-mode-gated widgets, Places dependents, and the
-	// Sidebar sub-enable greying. The Places/Sidebar hooks are owned by their
-	// tab builders and may be empty until those tabs are built.
+	// Refresh dependent controls after sync. Skip hooks for unbuilt tabs.
 		update_grid_controls_state();
 		apply_layout_mode_sensitivity();
 		if (m_places_refresh_sensitivity)
@@ -849,7 +812,7 @@ void SettingsDialog::sync_preset_widgets()
  * @is_builtin: true → bold (built-in), false → standard weight (saved custom).
  *
  * Appends one concrete preset row with its data-driven typography. Built-ins
- * render bold so a future built-in inherits bold automatically (supported behavior);
+ * render bold so a future built-in inherits bold automatically;
  * saved customs render at normal weight. The italic "Unsaved custom" row is not
  * a preset and is added separately by the divergence recompute.
  */
@@ -868,11 +831,8 @@ static void append_preset_row(GtkListStore* model, const std::string& id,
 
 void SettingsDialog::refresh_preset_combo(const std::string& select_id)
 {
-	// (void) the legacy select_id parameter: row selection is no longer driven by
-	// the caller's hint but by the applied preset id (/current-preset-id) and the
-	// live divergence state, resolved in refresh_customized_indicator(). Callers
-	// set /current-preset-id (via apply/save) before invoking this, so the active
-	// row follows the applied preset automatically.
+	// Resolve selection from the applied ID and live divergence after save
+	// or apply.
 	(void) select_id;
 
 	if (!m_preset_combo || !m_preset_model)
@@ -929,7 +889,7 @@ void SettingsDialog::refresh_preset_combo(const std::string& select_id)
 /* install_layout_mode_handler:
  *
  * Subscribes to the Xfconf channel's "property-changed" signal and triggers
- * apply_layout_mode_sensitivity() whenever /layout-mode flips. Per supported behavior the
+ * apply_layout_mode_sensitivity() whenever /layout-mode flips. The
  * transition must be instantaneous (no dialog close/reopen).
  */
 void SettingsDialog::install_layout_mode_handler()
@@ -950,12 +910,8 @@ void SettingsDialog::install_layout_mode_handler()
 
 /* apply_layout_mode_sensitivity:
  *
- * Classifies the current /layout-mode once, then refreshes every layout-driven
- * control. The five supported behavior matrix controls registered in m_layout_controls are
- * driven by the pure control_enabled() table; the remaining out-of-matrix
- * per-region opacity controls keep their windowed-vs-full-screen rule (enabled
- * in Docked and Centered, greyed in Full-Screen). Idempotent and safe to call
- * repeatedly on every layout-mode change.
+ * Refresh registered controls and region opacity together. Only Full Screen
+ * disables both region opacity controls.
  */
 void SettingsDialog::apply_layout_mode_sensitivity()
 {

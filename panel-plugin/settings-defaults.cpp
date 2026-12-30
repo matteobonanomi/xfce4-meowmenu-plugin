@@ -145,23 +145,12 @@ const char* WhiskerMenu::migrate_layout_schema_v13(XfconfChannel* channel)
  * @marker:        value of the persisted /initialized key at load time.
  * @empty_channel: true when no plugin Xfconf properties were present at load.
  *
- * Decides fresh-vs-upgrade from the marker (authoritative), not the raw
- * property count, then walks the channel forward through every known schema
- * version applying additive migrations. Versions are cumulative: each block
- * runs once per upgrade. Ordinary construction and migration seeds consume
- * the typed descriptors above; preset-derived and historical seeds remain
- * explicit at the migration step that owns their distinct behavior.
+ * Use the marker to identify upgrades and apply pending versions once in
+ * order. Keep historical and preset-specific seeds with their migration.
  *
- * Decision (the documented interface):
- *   - marker absent AND empty channel  ⇒ FRESH: apply the Modern preset.
- *   - marker present                   ⇒ UPGRADE: preserve the user's layout.
- *   - marker absent with stored config ⇒ UPGRADE (existing user's first
- *                                        marker-aware run): preserve layout,
- *                                        derive identity, back-fill the marker.
- *   - present but unmigratable config  ⇒ degrades to a safe Modern-equivalent
- *                                        state (xfconf getters fall back to
- *                                        defaults); never crashes, never
- *                                        forces Classic.
+ * Apply Modern only to an empty channel without a marker. Preserve existing
+ * layouts, deriving identity and backfilling missing markers. Invalid values
+ * use safe Xfconf defaults.
  *
  * INVARIANT: a `true` marker NEVER causes a layout reset. The marker is
  * back-filled on every path so a still-running xfconfd serving stale state can
@@ -178,30 +167,14 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 
 	begin_property_update();
 
-	// Fresh installs land on Modern (applied once, up front, so it runs
-	// regardless of the stored schema version). Upgrades intentionally skip
-	// this and keep the user's stored layout untouched.
+	// Apply Modern before migration only on first run. Preserve upgrades.
 	if (is_fresh_install)
 		apply_preset(BUILTIN_PRESETS[PRESET_MODERN], *this);
 
 	if (schema_version < 1)
 	{
-		// Map legacy menu-opacity → categories-opacity if present and categories-opacity missing.
-		// NOTE: this historical v1 step is left intact; /categories-opacity is now
-		// a retired key with no Settings member, so only the channel value is
-		// seeded here — the v7 block below resets it and derives the single
-		// /menu-opacity from the active preset.
-		if (xfconf_channel_has_property(channel, "/menu-opacity")
-				&& !xfconf_channel_has_property(channel, "/categories-opacity"))
-		{
-			const int legacy_opacity = xfconf_channel_get_int(channel, "/menu-opacity", 100);
-			xfconf_channel_set_int(channel, "/categories-opacity", legacy_opacity);
-		}
-
-		// Write defaults for V1 properties not yet in the channel
-		// NOTE: /grid-columns and /grid-rows were orphaned config (no control, no
-		// consumer) and are removed; they are intentionally not seeded here, and
-		// the schema-v6 block deletes any pre-existing values.
+		// NOTE: Skip orphaned grid dimensions. Schema 6 removes old
+		// values.
 		seed_if_missing(channel, DEFAULT_CORNER_RADIUS);
 		seed_if_missing(channel, DEFAULT_PANEL_GAP);
 		seed_if_missing(channel, DEFAULT_SIDEBAR_POSITION);
@@ -209,33 +182,14 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 		seed_if_missing(channel, DEFAULT_GRID_DENSITY);
 		seed_if_missing(channel, DEFAULT_LAYOUT_MODE);
 
-		if (!xfconf_channel_has_property(channel, "/categories-opacity"))
-			xfconf_channel_set_int(channel, "/categories-opacity",
-					HISTORICAL_CATEGORIES_OPACITY_SEED);
-		if (!xfconf_channel_has_property(channel, "/apps-opacity"))
-			xfconf_channel_set_int(channel, "/apps-opacity",
-					HISTORICAL_APPS_OPACITY_SEED);
-
-		// NOTE: the fresh-install Modern preset is applied up front (see the
-		// top of this function), not here. Upgrades intentionally leave
-		// current_preset_id unset in this block — the v5 step derives the
-		// active-preset identity from the user's actual layout instead of
-		// hard-defaulting to "classic" (which would mislabel a non-classic
-		// layout). The user's stored layout values are never touched on upgrade.
+		// NOTE: Leave upgraded IDs unset until schema 5 can match the
+		// live layout.
 
 		schema_version = 1;
 	}
 
 	if (schema_version < 2)
 	{
-		// Seed /full-screen-opacity (new key). Default 100; honour active preset if it pins one.
-		// NOTE: at this point preset.cpp's file-seeded values are not yet read — the active
-		// preset's compiled default is used as the fallback. Users who want a custom value
-		// can edit it via the Properties dialog after upgrade.
-		if (!xfconf_channel_has_property(channel, "/full-screen-opacity"))
-			xfconf_channel_set_int(channel, "/full-screen-opacity",
-					HISTORICAL_FULL_SCREEN_OPACITY_SEED);
-
 		// Deprecate /position-categories-horizontal: subsumed by /sidebar-position ∈ {top, bottom}.
 		// If the user had it on AND sidebar-position is left|right (or unset), promote sidebar-position
 		// to "top". Then reset the dead key to false so future reads are inert.
@@ -270,8 +224,9 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 
 	if (schema_version < 3)
 	{
-		// Current behavior — Places mode keys. Seed defaults on first upgrade so
-		// existing installs see consistent values without re-applying a preset.
+		// Seed Places on upgrade without replaying presets. NOTE:
+		// schema v6 removes unused /places/show-metadata, so skip it
+		// here.
 		// NOTE: /places/show-metadata had no consumer and is removed; it is
 		// intentionally not seeded here, and the schema-v6 block deletes any
 		// pre-existing value.
@@ -288,9 +243,8 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 
 	if (schema_version < 4)
 	{
-		// Sidebar behavior — "Enable sidebar" switch replaces the legacy "hidden"
-		// sidebar position. Map a stored hidden sidebar to the switch being OFF
-		// and restore a valid Position so the dropdown never shows "hidden".
+		// Translate hidden into a disabled sidebar with a valid
+		// position.
 		gchar* current_sidebar = xfconf_channel_get_string(channel, "/sidebar-position", nullptr);
 		if (g_strcmp0(current_sidebar, "hidden") == 0)
 		{
@@ -324,10 +278,8 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 
 	if (schema_version < 5)
 	{
-		// Feature 021 — every preset carries a stored identity name surfaced as
-		// the active-preset label, and the upgrade path no longer hard-defaults
-		// to "classic". This step NEVER writes layout values; it only resolves
-		// the active-preset identity and seeds per-preset name metadata.
+		// Resolve the active preset and seed missing names without
+		// touching the user's layout or assuming Classic.
 
 		// 1. Seed /presets/<uuid>/name for any existing custom preset lacking
 		//    it, defaulting to the preset's display-name.
@@ -339,11 +291,7 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 				xfconf_channel_set_string(channel, name_key.c_str(), p.display_name.c_str());
 		}
 
-		// 2. Derive the active-preset identity when none is stored (the case
-		//    the old hard "classic" default used to clobber). Match the live
-		//    layout against the built-ins; on an exact match adopt that
-		//    built-in, otherwise record a distinct custom preset named "Custom"
-		//    capturing the running layout so the label reflects reality.
+		// Match unnamed layouts exactly or snapshot them as Custom.
 		const gchar* stored_id = static_cast<const gchar*>(current_preset_id);
 		if (!stored_id || !*stored_id)
 		{
@@ -363,10 +311,8 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 			}
 			else
 			{
-				// NOTE: save_current_as_user_preset writes the snapshot under
-				// /presets/<uuid>/ (not the live keys) and sets
-				// current_preset_id to the new uuid, giving a truthful label
-				// the user can later rename or save over.
+				// NOTE: Saving sets the active UUID while
+				// leaving live keys intact.
 				save_current_as_user_preset(_("Custom"), *this);
 			}
 		}
@@ -401,13 +347,8 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 
 	if (schema_version < 7)
 	{
-		// Collapse the three per-region opacities to one menu-wide value. Derive
-		// it from the active preset (supported behavior): the value the preset pins, else
-		// fully opaque (100) when no preset governs opacity. The retired keys no
-		// longer drive rendering, so reset them — the channel then carries only
-		// /menu-opacity. Resetting an absent key is a no-op, so this block is
-		// idempotent and runs once (guarded by < 7), never clobbering a later
-		// user customisation of /menu-opacity.
+		// Replace regional opacity with the active preset's value or
+		// 100. Clearing missing keys is safe on repeated migrations.
 		int derived = PRESET_MENU_OPACITY_SEED_FALLBACK;
 		const gchar* preset_id = static_cast<const gchar*>(current_preset_id);
 		if (preset_id && *preset_id)
@@ -423,9 +364,12 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 		xfconf_channel_set_int(channel, "/menu-opacity", derived);
 		menu_opacity = derived;
 
+		// Earlier migrations skip these unused seeds. Reset only stored
+		// values so Xfconf never has to cancel a pending seed write.
 		for (const char* k : { "/categories-opacity", "/apps-opacity",
 		                       "/full-screen-opacity" })
-			xfconf_channel_reset_property(channel, k, FALSE);
+			if (xfconf_channel_has_property(channel, k))
+				xfconf_channel_reset_property(channel, k, FALSE);
 
 		schema_version = 7;
 	}
@@ -499,9 +443,8 @@ void Settings::migrate_schema(bool marker, bool empty_channel)
 		schema_version = SETTINGS_SCHEMA_VERSION;
 	}
 
-	// Back-fill the marker on every path (fresh, upgrade, or already-current
-	// schema) so the next load is unambiguously an upgrade and the user's
-	// layout is never reset again. Written inside the active begin/end batch.
+	// Write the marker in the same batch on every path to prevent another
+	// first-run reset.
 	if (!marker)
 		initialized = true;
 

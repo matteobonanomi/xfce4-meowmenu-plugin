@@ -42,7 +42,6 @@ GtkWidget* SettingsDialog::init_user_session_tab()
 	GtkBox* page = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 18));
 	gtk_container_set_border_width(GTK_CONTAINER(page), 12);
 
-	// Session visibility and confirmation
 	GtkGrid* commands_table = GTK_GRID(gtk_grid_new());
 	gtk_grid_set_column_spacing(commands_table, 12);
 	gtk_grid_set_row_spacing(commands_table, 6);
@@ -84,9 +83,6 @@ GtkWidget* SettingsDialog::init_user_session_tab()
 			m_settings->confirm_session_command = gtk_toggle_button_get_active(button);
 		});
 
-	// =========================================================================
-	// 2. Session commands list (per-slot CommandEdit, reused from legacy)
-	// =========================================================================
 	GtkBox* commands_vbox = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 6));
 	GtkWidget* session_frame = make_aligned_frame(_("Session commands"), GTK_WIDGET(commands_vbox));
 	gtk_box_pack_start(page, session_frame, true, true, 0);

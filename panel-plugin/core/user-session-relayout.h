@@ -38,9 +38,7 @@ bool meow_container_contains_child(GtkContainer* container, GtkWidget* child);
  * @box: a GtkBox that may own @child.
  * @child: the widget whose membership is being tested.
  *
- * Checks actual child membership before callers attempt reorder operations.
- * Parent equality is usually enough, but enumerating the GtkBox child list
- * keeps the guard aligned with the GTK assertion that reorder relies on.
+ * Match GTK's reorder check against the actual box child list.
  *
  * Returns: true when @child is currently a child of @box.
  */
@@ -68,9 +66,8 @@ bool meow_box_repack_child(GtkBox* box, GtkWidget* child, bool pack_end,
  * @selector: Apps/Places selector owned by @box.
  * @separator: selector separator owned by @box.
  *
- * Reasserts the canonical selector/separator prefix after the final layout
- * composition pass. Missing or differently-parented children are a no-op so
- * horizontal and selector-hidden presentations remain unaffected.
+ * Restore the selector and separator prefix after layout only when both belong
+ * to the container.
  *
  * Returns: true when both children were reordered.
  */
@@ -125,11 +122,8 @@ bool meow_size_group_set_widget(GtkSizeGroup* group, GtkWidget* widget,
  * @active: whether the window currently uses a vertical sidebar.
  * @profile_visible: whether Profile participates in the current composition.
  *
- * Resolves one content-derived width before allocation, including the theme's
- * automatic vertical-scrollbar width, and pins the sidebar and visible Profile
- * to it. This avoids both late overflow growth and a GtkSizeGroup allocation
- * cycle in which surplus primary-row width feeds back into navigation. When
- * inactive, clears the windowed width requests.
+ * Include scrollbar width before allocation and pin Profile and sidebar
+ * together to prevent size feedback. Clear requests when inactive.
  *
  * Returns: the applied logical width, or -1 when inactive/invalid.
  */
@@ -140,10 +134,8 @@ int meow_configure_vertical_sidebar_width(GtkWidget* sidebar,
  * @categories: category box hosted by the vertical sidebar viewport.
  * @active: true for a vertical sidebar, false for Horizontal/disabled reuse.
  *
- * Makes the category box and its radio-button rows consume the complete
- * vertical viewport width. Icon-only button content can then centre on the
- * resolved sidebar axis instead of retaining a natural-width trailing void.
- * Horizontal reuse restores natural child expansion.
+ * Fill the vertical viewport so icon-only rows centre on the sidebar axis.
+ * Restore natural expansion for horizontal layouts.
  *
  * Returns: true for a valid category container.
  */
@@ -154,9 +146,8 @@ bool meow_configure_vertical_sidebar_content(GtkWidget* categories,
  * @right_sidebar: true when Session shares a row with a Right sidebar.
  * @left_to_right: true for a left-to-right interface direction.
  *
- * Returns the command-box spacer index that places Session actions on the
- * sidebar-opposite physical edge while preserving the existing logical edge
- * for all other compositions.
+ * Keep Session opposite a vertical sidebar and preserve the logical edge
+ * elsewhere.
  */
 int meow_session_spacer_position(bool right_sidebar, bool left_to_right);
 
@@ -169,10 +160,9 @@ int meow_session_spacer_position(bool right_sidebar, bool left_to_right);
  * @active: whether windowed vertical-sidebar alignment is active.
  * @category_names_visible: true for leading alignment; false for centring.
  *
- * Aligns labelled Profile content to the category icon column using the
- * button's theme border plus padding. Icon-only navigation centres the whole
- * avatar/name group with equal expanding spacers. Inactive calls restore
- * ordinary leading packing and clear both spacer requests.
+ * Include theme padding and border for labelled Profile. Centre icon-only
+ * groups between spacers. Restore leading packing and clear both spacers when
+ * inactive.
  *
  * Returns: the applied logical inset, 0 when inactive, or -1 for invalid
  * widgets.

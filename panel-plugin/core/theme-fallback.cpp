@@ -27,9 +27,7 @@ namespace WhiskerMenu
 namespace
 {
 
-// The two fixed neutral greys the chooser may return. Dark matches the
-// historical hard-coded seed exactly, so the dark-theme and undeterminable
-// paths are bit-for-bit unchanged; light is its counterpart for light themes.
+// Keep the historical dark fallback and its light counterpart.
 const GdkRGBA MEOW_FALLBACK_DARK  = { 0.12,  0.12,  0.12,  1.0 }; // rgb(31,31,31)
 const GdkRGBA MEOW_FALLBACK_LIGHT = { 0.961, 0.961, 0.961, 1.0 }; // rgb(245,245,245)
 const GdkRGBA MEOW_CONTENT_DARK = { 0.20, 0.20, 0.20, 1.0 };
@@ -83,9 +81,7 @@ GdkRGBA meow_choose_background_fallback(gboolean have_fg, const GdkRGBA* fg,
 {
 	if (have_fg)
 	{
-		// Light text implies a dark theme and vice versa. The Y >= 0.5 tie
-		// resolves to "light text" → dark background, so a mid-grey text
-		// colour keeps the safe dark surface.
+		// Prefer a dark surface for mid-grey or lighter text.
 		return meow_relative_luminance(fg) >= 0.5 ? MEOW_FALLBACK_DARK
 		                                           : MEOW_FALLBACK_LIGHT;
 	}

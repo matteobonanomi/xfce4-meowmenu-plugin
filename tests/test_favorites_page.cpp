@@ -20,6 +20,7 @@
 #include "ui/launcher-view.h"
 #include "private-xfconf-fixture.h"
 #include "support/gtk-fixture.h"
+#include "support/xfconf-xml.h"
 
 using namespace WhiskerMenu;
 
@@ -81,7 +82,8 @@ void activate_sort(FavoritesPage* page, bool descending)
 
 static int run_test(int argc, char** argv)
 {
-	gchar* scratch = g_dir_make_tmp("meow-favorites-page-XXXXXX", nullptr);
+	// The parent owns this directory. GLib has already cached its path.
+	const gchar* scratch = g_get_user_data_dir();
 	assert(scratch);
 	gchar* applications_dir = g_build_filename(scratch, "applications", nullptr);
 	assert(g_mkdir(applications_dir, 0700) == 0);
@@ -98,13 +100,10 @@ static int run_test(int argc, char** argv)
 			"<Menu><Name>Applications</Name><DefaultAppDirs/>"
 			"<Include><All/></Include></Menu>\n";
 	assert(g_file_set_contents(menu_path, menu_contents, -1, nullptr));
-	g_setenv("XDG_DATA_HOME", scratch, TRUE);
-	g_setenv("XDG_CONFIG_DIRS", scratch, TRUE);
+	assert(g_setenv("XDG_CONFIG_DIRS", scratch, TRUE));
 
-	if (!meowmenu_test::ensure_display(
-			meowmenu_test::DisplayRequirement::DeveloperOptional,
-			"favorites page"))
-		return 77;
+	if (const int display = meowmenu_test::display_status("favorites_page"))
+		return display;
 
 	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
 			XFCE_TYPE_PANEL_PLUGIN,
@@ -216,10 +215,37 @@ static int run_test(int argc, char** argv)
 		g_usleep(1000);
 	}
 
-	// Complete graph destruction is covered by the dedicated lifecycle test.
-	// Keeping this bounded fixture alive avoids mixing teardown defects into
-	// model-edit characterization before that lifecycle work begins.
-	for (const char* stem : { "beta.desktop", "alpha.desktop", "gamma.desktop" })
+	// Hide a middle ID, move the visible pair and restart the same slot.
+	settings->favorites.clear();
+	for (const char* id : {"beta.desktop", "offline.desktop", "alpha.desktop"})
+		settings->favorites.push_back(id);
+	page->set_menu_items();
+	page->move_up(alpha);
+	settings->favorites.save();
+	settle_private_xfconf();
+	const std::vector<std::string> complete{"alpha.desktop", "offline.desktop", "beta.desktop"};
+	assert(meowmenu_test::string_array(settings->channel, "/favorites") == complete);
+	for (int pass = 0; pass < 2; ++pass)
+	{
+		g_signal_emit_by_name(host, "free-data");
+		settle_private_xfconf();
+		if (pass)
+			write_desktop_file(applications_dir, "offline", "Offline");
+		host = XFCE_PANEL_PLUGIN(g_object_new(XFCE_TYPE_PANEL_PLUGIN,
+				"name", "meowmenu", "display-name", "MeowMenu",
+				"comment", "Reopened favorites", "unique-id", 9001, nullptr));
+		plugin = new Plugin(host);
+		window = plugin->get_window();
+		applications = window->get_applications();
+		assert(wait_for_launcher(applications, "alpha.desktop"));
+		page = window->get_favorites();
+		const std::vector<std::string> visible{"alpha.desktop", "beta.desktop"};
+		assert(model_ids(page->get_view()->get_model()) == (pass ? complete : visible));
+		assert(meowmenu_test::string_array(plugin->get_settings()->channel, "/favorites") == complete);
+	}
+	g_signal_emit_by_name(host, "free-data");
+	settle_private_xfconf();
+	for (const char* stem : { "offline.desktop", "beta.desktop", "alpha.desktop", "gamma.desktop" })
 	{
 		gchar* path = g_build_filename(applications_dir, stem, nullptr);
 		assert(g_remove(path) == 0);
@@ -228,11 +254,9 @@ static int run_test(int argc, char** argv)
 	assert(g_remove(menu_path) == 0);
 	assert(g_rmdir(applications_dir) == 0);
 	assert(g_rmdir(menus_dir) == 0);
-	assert(g_rmdir(scratch) == 0);
 	g_free(menu_path);
 	g_free(menus_dir);
 	g_free(applications_dir);
-	g_free(scratch);
 	settle_private_xfconf();
 	std::printf("test_favorites_page: ok\n");
 	return 0;
@@ -240,5 +264,5 @@ static int run_test(int argc, char** argv)
 
 int main(int argc, char** argv)
 {
-	return run_with_private_xfconf(argc, argv, &run_test);
+	return run_with_private_xfconf(argc, argv, &run_test, true);
 }

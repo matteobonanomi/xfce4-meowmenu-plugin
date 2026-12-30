@@ -58,7 +58,6 @@ void RunAction::run(GdkScreen* screen) const
  */
 unsigned int RunAction::search(const Query& query)
 {
-	// Check if in PATH
 	CommandInterpretation interpretation =
 			CommandInterpretation::parse(query.raw_query().c_str());
 	if (!interpretation.available())
@@ -69,7 +68,6 @@ unsigned int RunAction::search(const Query& query)
 	m_command_line = query.raw_query();
 	m_interpretation = std::move(interpretation);
 
-	// Set item text
 	const gchar* direction = (gtk_widget_get_default_direction() != GTK_TEXT_DIR_RTL) ? "\342\200\216" : "\342\200\217";
 	gchar* display_name = g_strdup_printf(_("Run %s"), m_command_line.c_str());
 	if (m_settings->launcher_show_description && (m_settings->view_mode != Settings::ViewAsIcons))

@@ -67,7 +67,7 @@ jobs:
               libxfconf-0-dev \
               libaccountsservice-dev libgtk-layer-shell-dev \
               gettext \
-              xvfb xauth \
+              xvfb xauth dbus-daemon xfconf \
               git ca-certificates
 
       - name: Install build dependencies (Debian 13)
@@ -84,7 +84,7 @@ jobs:
               libxfconf-0-dev \
               libaccountsservice-dev libgtk-layer-shell-dev \
               gettext \
-              xvfb xauth \
+              xvfb xauth dbus-daemon xfconf \
               git ca-certificates
 
       - name: Install build dependencies (Fedora 45)
@@ -99,7 +99,7 @@ jobs:
               xfconf-devel \
               accountsservice-devel gtk-layer-shell-devel \
               gettext \
-              xorg-x11-server-Xvfb \
+              xorg-x11-server-Xvfb xorg-x11-xauth \
               dbus-daemon xfconf \
               git ca-certificates
 
@@ -110,7 +110,14 @@ jobs:
         run: meson compile -C build
 
       - name: Meson test
-        run: xvfb-run -a meson test -C build --print-errorlogs
+        env:
+          MEOWMENU_REQUIRE_DISPLAY: '1'
+          MEOWMENU_REQUIRE_XFCONF: '1'
+        run: |
+          status=0
+          xvfb-run -a meson test -C build --print-errorlogs || status=$?
+          python3 tests/test_suite_metrics.py --verify build/meson-info/intro-tests.json build/meson-logs/testlog.json || { if [ "$status" = 0 ]; then status=1; fi; }
+          exit "$status"
 
   # HACK: `b_lundef=false` is required because the plugin is built as a
   # `shared_module`. Without it, the sanitizer link step fails on unresolved
@@ -139,7 +146,7 @@ jobs:
               libxfconf-0-dev \
               libaccountsservice-dev libgtk-layer-shell-dev \
               gettext \
-              xvfb xauth \
+              xvfb xauth dbus-daemon xfconf \
               git ca-certificates
 
       - name: Meson setup (ASan + UBSan, b_lundef=false for shared_module)
@@ -153,6 +160,9 @@ jobs:
         run: meson compile -C build
 
       - name: Meson test
+        env:
+          MEOWMENU_REQUIRE_DISPLAY: '1'
+          MEOWMENU_REQUIRE_XFCONF: '1'
         run: |
           # NOTE: suppressions paths must be absolute — ASan/UBSan resolve
           # relative paths against the test binary's cwd, not the repo root.
@@ -165,7 +175,10 @@ jobs:
           # xvfb-run provides a virtual display so the GTK widget-construction
           # tests run here instead of aborting; the sanitizers then exercise the
           # freed-view safeguard path under a real display.
-          xvfb-run -a meson test -C build --print-errorlogs
+          status=0
+          xvfb-run -a meson test -C build --print-errorlogs || status=$?
+          python3 tests/test_suite_metrics.py --verify build/meson-info/intro-tests.json build/meson-logs/testlog.json || { if [ "$status" = 0 ]; then status=1; fi; }
+          exit "$status"
 
   static-checks:
     name: static-checks
@@ -253,7 +266,7 @@ jobs:
               libexo-2-dev \
               libxfconf-0-dev \
               gettext \
-              xvfb xauth \
+              xvfb xauth dbus-daemon xfconf \
               git ca-certificates
 
       - name: Meson setup (optional deps disabled)
@@ -276,6 +289,13 @@ jobs:
           done
 
       - name: Meson test
-        run: xvfb-run -a meson test -C build --print-errorlogs
+        env:
+          MEOWMENU_REQUIRE_DISPLAY: '1'
+          MEOWMENU_REQUIRE_XFCONF: '1'
+        run: |
+          status=0
+          xvfb-run -a meson test -C build --print-errorlogs || status=$?
+          python3 tests/test_suite_metrics.py --verify build/meson-info/intro-tests.json build/meson-logs/testlog.json || { if [ "$status" = 0 ]; then status=1; fi; }
+          exit "$status"
 
 # Actions use stable major-version references; no branch references are used.

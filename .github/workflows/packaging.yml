@@ -310,6 +310,8 @@ jobs:
           package="$HOME/rpmbuild/RPMS/x86_64/xfce4-meowmenu-plugin-${RPM_VERSION}-1.fc45.x86_64.rpm"
           test -f "$package"
           test -s "$testlog"
+          test -s "$testlog.selection"
+          test -s "$testlog.json"
           test "$(rpm -qp --qf '%{VERSION}-%{RELEASE}\n' "$package")" = "${RPM_VERSION}-1.fc45"
           if [[ "$RPM_VERSION" == *"~rc"* ]]; then
             stable_rpm="${RPM_VERSION%%~rc*}"

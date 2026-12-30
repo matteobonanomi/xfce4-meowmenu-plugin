@@ -124,9 +124,8 @@ StripGeometry meow_compute_strip_geometry(SidebarPosition position, bool ltr)
 	out.order = (position == SidebarPosition::Bottom)
 			? StripOrder::StripBelowResults
 			: StripOrder::StripAboveResults;
-	// The selector has its own derived home; only category navigation belongs to
-	// this strip. Symmetric expansion in the GTK box centers the group without
-	// changing its physical result in RTL.
+	// Symmetric spacers centre categories in both directions. The switch
+	// is positioned separately.
 	out.toggle_anchor = StripAnchor::Leading;
 	out.categories_anchor = StripAnchor::Center;
 	out.width_from_main_column = true;
@@ -184,9 +183,7 @@ int meow_default_category_order_base(bool strip_spacer_visible,
 
 EmbeddedSwitchSlot meow_embedded_switch_slot(bool commands_in_row)
 {
-	// When commands share the row the switch is anchored before them so the
-	// commands stay trailing-most; alone, the switch itself is the trailing
-	// element. There is deliberately no slot that follows a present command box.
+	// Place the switch last unless commands occupy that edge.
 	return commands_in_row ? EmbeddedSwitchSlot::BeforeCommands
 	                       : EmbeddedSwitchSlot::Trailing;
 }

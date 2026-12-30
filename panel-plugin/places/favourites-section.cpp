@@ -192,11 +192,8 @@ void FavouritesSection::remove_favourite(const char* uri)
 
 /* FavouritesSection::get_items:
  *
- * Reads the active sync source (Xfconf StringList or ~/.config/gtk-3.0/bookmarks),
- * hides missing URIs before row construction, caps at @max, and builds a
- * PlacesItem per visible URI. MeowMenu-owned stale URIs are removed from
- * Xfconf; Thunar bookmarks remain read-only and are only omitted from the
- * visible model.
+ * Show up to @max existing bookmarks. Prune stale URIs only from plugin-owned
+ * Xfconf data. GTK bookmarks are read-only.
  */
 std::vector<PlacesItem*> FavouritesSection::get_items(int max)
 {

@@ -69,9 +69,7 @@ namespace
 /* selection_data_to_string:
  * @data: GTK selection data from an in-process favourite drop.
  *
- * Copies the payload bytes into a std::string without assuming GTK supplied a
- * trailing NUL. The custom drag targets send either a desktop ID or a URI, both
- * treated as opaque UTF-8 identifiers by the drop handler.
+ * Copy the desktop ID or URI by length. GTK need not terminate it.
  *
  * Returns: copied payload text, or an empty string when no payload is present.
  */
@@ -96,12 +94,8 @@ static std::string selection_data_to_string(GtkSelectionData* data)
  * @scroller: a GtkScrolledWindow that wraps non-scrollable content in a viewport.
  * @child: the widget to (re-)insert.
  *
- * GTK3's gtk_scrolled_window_add() asserts the scrolled window is empty
- * (g_return_if_fail child == NULL). After a child has been removed, the
- * implicitly-created GtkViewport stays behind as the scrolled window's child,
- * so a second gtk_container_add() silently no-ops — and any caller-held ref
- * dropped afterwards would then destroy @child. Reinsert into the surviving
- * viewport when one is present; otherwise let the scrolled window build one.
+ * Reuse the viewport left after removal. GTK rejects a second child, so
+ * releasing the caller’s reference could otherwise destroy @child.
  */
 static void scroller_add_child(GtkScrolledWindow* scroller, GtkWidget* child)
 {
@@ -115,11 +109,8 @@ static void scroller_add_child(GtkScrolledWindow* scroller, GtkWidget* child)
 /* focusable_category_siblings:
  * @parent: the GtkBox holding a category GtkRadioButton group.
  *
- * Collects the visible, sensitive radio-button children in physical box
- * order. Non-radio children (the mode selector box, separators, the leading
- * spacer) are skipped, and the mode toggle keeps along-axis navigation inside
- * the category group. In each mode only the active group's buttons are visible,
- * so the result already excludes the hidden sibling group (Apps vs Places).
+ * Only visible, sensitive category radios participate in arrow navigation.
+ * Physical box order excludes separators and the inactive mode.
  *
  * Returns: heap-allocated GList* of GtkWidget*; the caller frees it with
  * g_list_free (the nodes point at borrowed widgets — do not free those).
@@ -234,7 +225,6 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	m_resize_monitor_notify_slot(0),
 	m_resize_monitor_removed_slot(0)
 {
-	// Create the window
 	m_window = GTK_WINDOW(gtk_window_new(GTK_WINDOW_TOPLEVEL));
 	m_frame = nullptr;
 	gtk_widget_set_name(GTK_WIDGET(m_window), "meowmenu-window");
@@ -258,17 +248,14 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	{
 		gtk_layer_init_for_window(m_window);
 
-		// Position from top left, and excludes other windows
 		gtk_layer_set_exclusive_zone(m_window, -1);
 		gtk_layer_set_anchor(m_window, GTK_LAYER_SHELL_EDGE_TOP, true);
 		gtk_layer_set_anchor(m_window, GTK_LAYER_SHELL_EDGE_BOTTOM, false);
 		gtk_layer_set_anchor(m_window, GTK_LAYER_SHELL_EDGE_LEFT, true);
 		gtk_layer_set_anchor(m_window, GTK_LAYER_SHELL_EDGE_RIGHT, false);
 
-		// Grab keyboard focus when shown
 		gtk_layer_set_keyboard_mode(m_window, GTK_LAYER_SHELL_KEYBOARD_MODE_ON_DEMAND);
 
-		// Position menu above other windows
 		gtk_layer_set_layer(m_window, GTK_LAYER_SHELL_LAYER_OVERLAY);
 	}
 #endif
@@ -352,24 +339,20 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	g_signal_connect(G_OBJECT(m_window), "delete-event", G_CALLBACK(&gtk_widget_hide_on_delete), nullptr);
 
 	// Structural container only — the frame no longer carries a visible border.
-	// The single intentional window border is stroked along the rounded clip path
-	// in on_draw_event; a frame shadow here would draw a second, square outline
-	// that ignores the corner radius (the doubled/ghost line defect).
+	// The rounded draw path owns the border. A frame shadow adds a square
+	// outline.
 	m_frame = GTK_FRAME(gtk_frame_new(nullptr));
 	gtk_frame_set_shadow_type(m_frame, GTK_SHADOW_NONE);
 	gtk_container_add(GTK_CONTAINER(m_window), GTK_WIDGET(m_frame));
 
-	// Create window contents stack
 	m_window_stack = GTK_STACK(gtk_stack_new());
 	gtk_container_add(GTK_CONTAINER(m_frame), GTK_WIDGET(m_window_stack));
 
-	// Create loading message
 	m_window_load_spinner = GTK_SPINNER(gtk_spinner_new());
 	gtk_widget_set_halign(GTK_WIDGET(m_window_load_spinner), GTK_ALIGN_CENTER);
 	gtk_widget_set_valign(GTK_WIDGET(m_window_load_spinner), GTK_ALIGN_CENTER);
 	gtk_stack_add_named(m_window_stack, GTK_WIDGET(m_window_load_spinner), "load");
 
-	// Create resizers
 	m_resize[Resizer::TopLeft] = new Resizer(Resizer::TopLeft, this);
 	m_resize[Resizer::Top] = new Resizer(Resizer::Top, this);
 	m_resize[Resizer::TopRight] = new Resizer(Resizer::TopRight, this);
@@ -379,20 +362,15 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	m_resize[Resizer::Bottom] = new Resizer(Resizer::Bottom, this);
 	m_resize[Resizer::BottomRight] = new Resizer(Resizer::BottomRight, this);
 
-	// Create the profile picture and username label
 	m_profile = new Profile(m_settings, this);
 
-	// Create action buttons. supported behavior / supported behavior: a 250 ms monotonic-clock
-	// debounce absorbs held-Enter key-repeat bursts so a single press
-	// (or burst) launches exactly once. The state is process-global
-	// across the nine session buttons because the user can only target
-	// one button per keypress, and a stuck key must not fan out across
-	// adjacent buttons.
+	// Share the monotonic 250 ms debounce across session buttons so held
+	// Enter cannot trigger adjacent commands.
 	static Keyboard::ActivationDebounce s_command_debounce;
 	for (int i = 0; i < 9; ++i)
 	{
 		m_commands_button[i] = m_settings->command[i]->get_button();
-		// supported behavior: session buttons participate in the keyboard focus chain.
+		// Include session buttons in keyboard traversal.
 		gtk_widget_set_can_focus(m_commands_button[i], TRUE);
 		gtk_style_context_add_class(gtk_widget_get_style_context(m_commands_button[i]),
 				"meow-focus-ring");
@@ -407,16 +385,14 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			});
 	}
 
-	// The avatar event-box and username label are decorative only; keep
-	// them out of the focus chain so Tab into the Profile bar lands on
-	// the first visible session button.
+	// Skip decorative Profile widgets so Tab reaches the first visible
+	// command.
 	if (m_profile)
 	{
 		gtk_widget_set_can_focus(m_profile->get_picture(), FALSE);
 		gtk_widget_set_can_focus(m_profile->get_username(), FALSE);
 	}
 
-	// Create search entry
 	m_search_entry = GTK_ENTRY(gtk_search_entry_new());
 	gtk_window_set_focus(m_window, GTK_WIDGET(m_search_entry));
 
@@ -434,10 +410,8 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			return GDK_EVENT_PROPAGATE;
 		});
 
-	// supported behavior: Enter on the search entry activates the first match (or
-	// is a silent no-op when the current query has zero results — see
-	// clarification Q4). The debounce inside Page::launcher_activated
-	// covers held-Enter key-repeat (supported behavior).
+	// Enter activates the first match once per burst. Empty results do
+	// nothing.
 	connect(m_search_entry, "activate",
 		[this](GtkEntry*)
 		{
@@ -455,7 +429,6 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			set_child_has_focus();
 		});
 
-	// Create favorites
 	m_favorites = new FavoritesPage(m_settings, this);
 	m_favorites->set_item_inserted_callback(
 		[this]()
@@ -486,7 +459,6 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			on_application_favourites_drag_data_received(context, data, info, time);
 		});
 
-	// Create recent
 	m_recent = new RecentPage(m_settings, this);
 
 	CategoryButton* recent_button = m_recent->get_button();
@@ -497,7 +469,6 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			recent_toggled(button);
 		});
 
-	// Create applications
 	m_applications = new ApplicationsPage(m_settings, this);
 	CategoryActivation* category_activation =
 			m_applications->get_category_activation();
@@ -512,7 +483,7 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			category_toggled(button);
 		});
 
-	// Places mode (current behavior) — built unconditionally; visibility is gated
+	// Places mode — built unconditionally; visibility is gated
 	// on m_settings->places_enabled in update_layout().
 	m_places = new PlacesPage(m_settings, this);
 
@@ -538,10 +509,8 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 		m_places_fav_btn->join_group(m_places_history_btn);
 	}
 
-	// The three Places section toggles mirror the Applications handlers: pointer
-	// selection hands focus to the search entry so the user can type, but a
-	// keyboard-driven activation (m_keyboard_category_nav set) keeps focus on the
-	// active section button so arrow navigation can continue (supported behavior; C1/C2).
+	// Pointer activation focuses Search. Keep keyboard focus in Places for
+	// arrow navigation.
 	connect(m_places_home_btn->get_widget(), "toggled",
 		[this](GtkToggleButton* b)
 		{
@@ -601,13 +570,11 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	m_mode_btn_places = GTK_TOGGLE_BUTTON(gtk_toggle_button_new_with_label(_("Places")));
 	gtk_button_set_relief(GTK_BUTTON(m_mode_btn_apps), GTK_RELIEF_NONE);
 	gtk_button_set_relief(GTK_BUTTON(m_mode_btn_places), GTK_RELIEF_NONE);
-	// supported behavior: no Alt-mnemonic activation on the mode toggles — the labels
+	// No Alt-mnemonic activation on the mode toggles — the labels
 	// "Apps"/"Places" must render verbatim, not as "_Apps"/"_Places".
 	gtk_button_set_use_underline(GTK_BUTTON(m_mode_btn_apps),   FALSE);
 	gtk_button_set_use_underline(GTK_BUTTON(m_mode_btn_places), FALSE);
-	// supported behavior / supported behavior: shared focus-indicator class. The rule lives in
-	// the CSS provider built by update_background_css() so themes can
-	// override the ring colour/thickness by re-styling .meow-focus-ring.
+	// Expose the keyboard ring to theme overrides.
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_mode_btn_apps)),
 			"meow-focus-ring");
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_mode_btn_places)),
@@ -615,10 +582,7 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	gtk_toggle_button_set_active(m_mode_btn_apps, true);
 	gtk_box_pack_start(m_mode_selector_box, GTK_WIDGET(m_mode_btn_apps), true, true, 0);
 	gtk_box_pack_start(m_mode_selector_box, GTK_WIDGET(m_mode_btn_places), true, true, 0);
-	// Equal-width Apps/Places buttons in every layout/preset (supported behavior). A size
-	// group forces both to the larger natural width regardless of label length
-	// or the icon↔text child swap — more robust than box homogeneity, which the
-	// strip relocation can defeat.
+	// Keep equal widths through icon swaps and strip moves.
 	m_mode_button_size_group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
 	gtk_size_group_add_widget(m_mode_button_size_group, GTK_WIDGET(m_mode_btn_apps));
 	gtk_size_group_add_widget(m_mode_button_size_group, GTK_WIDGET(m_mode_btn_places));
@@ -642,15 +606,11 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 				gtk_toggle_button_set_active(b, true);
 		});
 
-	// The Apps/Places mode is now operated solely by Tab/Shift+Tab and is
-	// never a keyboard-focus stop (supported behavior). Make both toggle buttons
-	// non-focusable so GTK's own Tab traversal can never land on them and
-	// so no arrow-key mode flip is possible from them; mouse activation
-	// via the "toggled" handlers above is unaffected.
+	// Tab and Shift+Tab switch modes directly. Keep pointer toggles
+	// outside GTK focus traversal to avoid accidental arrow activation.
 	gtk_widget_set_can_focus(GTK_WIDGET(m_mode_btn_apps),   FALSE);
 	gtk_widget_set_can_focus(GTK_WIDGET(m_mode_btn_places), FALSE);
 
-	// Create search results
 	m_search_results = new SearchPage(m_settings, this);
 
 	GtkBox* search_results = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 0));
@@ -659,7 +619,6 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	gtk_box_pack_start(search_results, m_search_results->get_widget(), true, true, 0);
 	gtk_container_set_border_width(GTK_CONTAINER(search_results), 0);
 
-	// Create grid for packing resizers
 	GtkGrid* grid = GTK_GRID(gtk_grid_new());
 	gtk_grid_attach(grid, m_resize[Resizer::TopLeft]->get_widget(), 0, 0, 1, 1);
 	gtk_grid_attach(grid, m_resize[Resizer::Top]->get_widget(), 1, 0, 1, 1);
@@ -671,12 +630,10 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	gtk_grid_attach(grid, m_resize[Resizer::BottomRight]->get_widget(), 2, 2, 1, 1);
 	gtk_stack_add_named(m_window_stack, GTK_WIDGET(grid), "contents");
 
-	// Create box for packing children
 	m_vbox = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 6));
 	gtk_container_set_border_width(GTK_CONTAINER(m_vbox), 0);
 	gtk_grid_attach(grid, GTK_WIDGET(m_vbox), 1, 1, 1, 1);
 
-	// Create box for packing commands
 	m_commands_box = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0));
 	m_commands_spacer = gtk_label_new(nullptr);
 	gtk_box_pack_start(m_commands_box, m_commands_spacer, true, true, 0);
@@ -685,7 +642,6 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 		gtk_box_pack_start(m_commands_box, command, false, false, 0);
 	}
 
-	// Create box for packing username and commands
 	m_title_box = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6));
 	m_primary_row = m_title_box;
 	m_primary_middle = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6));
@@ -698,13 +654,11 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			false, false, 0);
 	gtk_box_pack_start(m_title_box, GTK_WIDGET(m_commands_box), false, false, 0);
 
-	// Add search to layout
 	m_search_box = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6));
 	m_secondary_row = m_search_box;
 	gtk_box_pack_start(m_vbox, GTK_WIDGET(m_search_box), false, true, 0);
 	gtk_box_pack_start(m_search_box, GTK_WIDGET(m_search_entry), true, true, 0);
 
-	// Create box for packing launcher pages and sidebar
 	m_contents_stack = GTK_STACK(gtk_stack_new());
 	m_contents_box = GTK_GRID(gtk_grid_new());
 	gtk_grid_set_column_spacing(m_contents_box, 6);
@@ -712,11 +666,9 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	gtk_stack_add_named(m_contents_stack, GTK_WIDGET(m_contents_box), "contents");
 	gtk_box_pack_start(m_vbox, GTK_WIDGET(m_contents_stack), true, true, 0);
 
-	// Create box for packing categories horizontally
 	m_categories_box = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0));
 	gtk_grid_attach(m_contents_box, GTK_WIDGET(m_categories_box), 0, 0, 2, 1);
 
-	// Create box for packing launcher pages
 	m_panels_stack = GTK_STACK(gtk_stack_new());
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_panels_stack)),
 		"applications-area");
@@ -729,8 +681,7 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 			m_recent->get_widget(), _("RECENTLY USED"), &m_recent_heading);
 	gtk_stack_add_named(m_panels_stack, favorites_outer, "favorites");
 	gtk_stack_add_named(m_panels_stack, recent_outer, "recent");
-	// Use the outer wrapper so the default-category heading (sidebar-disabled
-	// case, supported behavior) sits above the applications launcher view.
+	// Include the default heading above results when navigation is hidden.
 	gtk_stack_add_named(m_panels_stack, m_applications->get_outer_widget(), "applications");
 	// Search results live inside the applications area so the sidebar remains visible
 	// while the user types. This applies to all layout modes, not just fullscreen.
@@ -742,7 +693,6 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	gtk_box_pack_start(places_box, m_places->get_widget(), true, true, 0);
 	gtk_stack_add_named(m_panels_stack, GTK_WIDGET(places_box), "places");
 
-	// Create box for packing sidebar
 	m_category_buttons = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 0));
 	gtk_box_pack_start(m_category_buttons, GTK_WIDGET(m_mode_selector_box), false, false, 0);
 	m_mode_selector_separator = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
@@ -757,12 +707,9 @@ WhiskerMenu::Window::Window(Settings* settings, Plugin* plugin) :
 	gtk_box_pack_start(m_category_buttons, m_category_group_separator,
 			false, false, 4);
 
-	// Equalise the width of all category buttons within a mode so the icons and
-	// labels line up. NOTE: this size group does NOT by itself keep the sidebar
-	// width stable across an Apps<->Places switch — its hidden-widget
-	// contribution is unreliable across re-layouts. The cross-mode width floor
-	// is held instead by sync_category_label_width(), which pins every button's
-	// minimum label width to the widest label in either mode.
+	// Align visible buttons within a mode. NOTE: hidden members size
+	// unreliably, so sync_category_label_width() sets the cross-mode
+	// floor.
 	// HACK: gtk_size_group_set_ignore_hidden() is deprecated since GTK 3.22
 	// (the behaviour it controls became the default in GTK 4), but GTK 3 still
 	// requires the explicit call.  Suppress the deprecation warning locally.
@@ -770,10 +717,7 @@ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	m_category_width_group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
 	gtk_size_group_set_ignore_hidden(m_category_width_group, FALSE);
 G_GNUC_END_IGNORE_DEPRECATIONS
-	// Both the Apps-mode buttons and the Places-section buttons join the width
-	// group, so switching Apps↔Places (which only toggles visibility) never
-	// resizes the sidebar (supported behavior) — the group already sizes to the widest
-	// member, hidden or not.
+	// Include hidden sections to stabilize width across mode changes.
 	gtk_size_group_add_widget(m_category_width_group, favorites_button->get_widget());
 	gtk_size_group_add_widget(m_category_width_group, recent_button->get_widget());
 	gtk_size_group_add_widget(m_category_width_group, applications_button->get_widget());
@@ -781,14 +725,11 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 	gtk_size_group_add_widget(m_category_width_group, m_places_history_btn->get_widget());
 	gtk_size_group_add_widget(m_category_width_group, m_places_fav_btn->get_widget());
 
-	// Establish the shared minimum label width from the built-in buttons; it is
-	// recomputed once the application categories load (see set_categories).
+	// Measure built-ins now and repeat when categories arrive.
 	sync_category_label_width();
 
-	// Re-measure the floor when the font or theme changes. NOTE: the box's own
-	// style-updated fires on theme/scale changes only — not on child-button
-	// hover — so this stays off the hot path. Pinning the label size requests
-	// queues a resize, never another style-updated, so there is no feedback loop.
+	// NOTE: Box style changes track theme and scale without child hover.
+	// Size requests cannot retrigger style updates.
 	connect(GTK_WIDGET(m_category_buttons), "style-updated",
 		[this](GtkWidget*)
 		{
@@ -804,9 +745,8 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 	gtk_scrolled_window_set_overlay_scrolling(m_sidebar, TRUE);
 	gtk_container_add(GTK_CONTAINER(m_sidebar), GTK_WIDGET(m_category_buttons));
 
-	// Construct the alternate Horizontal host up front. Layout reconciliation
-	// only reparents existing widgets, so opening a new layout never rebuilds the
-	// selector or category widget tree after the opening snapshot is captured.
+	// Create both hosts before taking the opening snapshot so layout moves
+	// existing widgets.
 	m_strip_scroll = GTK_SCROLLED_WINDOW(
 			gtk_scrolled_window_new(nullptr, nullptr));
 	gtk_scrolled_window_set_shadow_type(m_strip_scroll, GTK_SHADOW_NONE);
@@ -832,10 +772,8 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 			reveal_active_category();
 		});
 
-	// Handle default page
 	reset_default_button();
 
-	// Add CSS classes
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_window)), "meowmenu");
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_search_box)), "search-area");
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_title_box)), "title-area");
@@ -857,12 +795,9 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 	gtk_style_context_add_class(context, "categories");
 	gtk_style_context_add_class(context, "right");
 
-	// Show widgets
 	gtk_widget_show_all(GTK_WIDGET(m_frame));
 
-	// NOTE: gtk_widget_show_all above unconditionally reveals the Apps/Places
-	// selector. Keep this temporary visibility aligned with Places until the
-	// authoritative layout pass at the start of the first opening.
+	// NOTE: Undo show_all() on the selector until the first layout pass.
 	if (m_mode_selector_box)
 	{
 		gtk_widget_set_visible(GTK_WIDGET(m_mode_selector_box),
@@ -875,7 +810,6 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 	}
 	m_default_button->set_active(true);
 
-	// Handle transparency
 	gtk_widget_set_app_paintable(GTK_WIDGET(m_window), true);
 
 	connect(m_window, "draw",
@@ -915,7 +849,6 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 			}), this);
 	}
 
-	// Load applications
 	m_applications->load();
 	update_favourite_drop_targets();
 
@@ -926,9 +859,8 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 
 /* update_favourite_drop_targets:
  *
- * Reconciles the transient GTK drag destinations with the currently visible
- * sidebar state. Hidden or read-only favourite buttons expose no destination,
- * so wrong-mode and disabled-item drags never discover an invisible target.
+ * Unregister hidden or read-only favourites so drags cannot reach stale
+ * targets.
  */
 void WhiskerMenu::Window::update_favourite_drop_targets()
 {
@@ -1039,9 +971,8 @@ void WhiskerMenu::Window::on_favourite_drag_leave(GtkWidget* widget)
  * @info: target info emitted by the source.
  * @time: GTK event timestamp for gtk_drag_finish().
  *
- * Resolves the dropped desktop ID through the current application model and
- * appends it via FavoritesPage so duplicate prevention and Xfconf sync stay on
- * the existing favourite path.
+ * Resolve the desktop ID against live apps. FavoritesPage handles duplicates
+ * and persistence.
  */
 void WhiskerMenu::Window::on_application_favourites_drag_data_received(
 		GdkDragContext* context, GtkSelectionData* data, guint info, guint time)
@@ -1075,9 +1006,8 @@ void WhiskerMenu::Window::on_application_favourites_drag_data_received(
  * @info: target info emitted by the source.
  * @time: GTK event timestamp for gtk_drag_finish().
  *
- * Revalidates the dropped URI before appending it to MeowMenu-owned Places
- * favourites. Thunar-synced bookmarks never reach this path as writable
- * destinations because target registration is disabled for that mode.
+ * Recheck URIs before saving plugin favourites. Thunar bookmarks remain read-
+ * only.
  */
 void WhiskerMenu::Window::on_places_favourites_drag_data_received(
 		GdkDragContext* context, GtkSelectionData* data, guint info, guint time)
@@ -1374,7 +1304,6 @@ void WhiskerMenu::Window::dismiss(DismissReason reason)
 		m_settings->places_last_mode = mode;
 	}
 
-	// Save settings
 	m_settings->favorites.save();
 	m_settings->places_favourites.save();
 	m_settings->recent.save();
@@ -1382,7 +1311,6 @@ void WhiskerMenu::Window::dismiss(DismissReason reason)
 	gtk_drag_unhighlight(m_favorites->get_button()->get_widget());
 	gtk_drag_unhighlight(m_places_fav_btn->get_widget());
 
-	// Scroll categories to top
 	GtkAdjustment* adjustment = gtk_scrolled_window_get_vadjustment(m_sidebar);
 	gtk_adjustment_set_value(adjustment, gtk_adjustment_get_lower(adjustment));
 
@@ -1392,13 +1320,10 @@ void WhiskerMenu::Window::dismiss(DismissReason reason)
 		gtk_widget_set_visible(command, false);
 	}
 
-	// Hide window
 	gtk_widget_hide(GTK_WIDGET(m_window));
 
-	// Switch back to default page
 	show_default_page();
 
-	// Inform plugin that window is hidden
 	if (reason != DismissReason::FocusLoss)
 	{
 		m_plugin->menu_hidden();
@@ -1446,13 +1371,10 @@ void WhiskerMenu::Window::show(const Position position)
 {
 	m_position = position;
 
-	// Reset tracked size so set_size always applies the correct dimensions.
-	// Without this, stale geometry from a previous mode (e.g. fullscreen) could
-	// prevent set_size from triggering when switching back to a normal preset.
+	// Discard Full Screen geometry before restoring docked dimensions.
 	m_geometry.width = 0;
 	m_geometry.height = 0;
 
-	// Handle switching view types
 	m_search_results->update_view();
 	m_favorites->update_view();
 	m_recent->update_view();
@@ -1460,7 +1382,6 @@ void WhiskerMenu::Window::show(const Position position)
 	m_places->reload_view();
 	update_view_redraw_safeguards();
 
-	// Handle showing tooltips
 	if (m_settings->launcher_show_tooltip)
 	{
 		m_search_results->get_view()->show_tooltips();
@@ -1479,7 +1400,6 @@ void WhiskerMenu::Window::show(const Position position)
 	}
 	m_profile->reset_tooltip();
 
-	// Make sure recent item count is within max
 	m_recent->enforce_item_count();
 
 	// Make sure applications list is current; does nothing unless list has changed
@@ -1501,25 +1421,19 @@ void WhiskerMenu::Window::show(const Position position)
 		gtk_stack_set_visible_child_name(m_window_stack, "contents");
 	}
 
-	// Update default page
 	reset_default_button();
-	// Commit the opening mode only after view recreation, category preparation,
-	// and default-button ordering. No later opening step may select content from
-	// the other top-level mode.
+	// Resolve mode after view recreation, category setup and ordering to
+	// prevent mixed content.
 	apply_menu_mode(resolve_opening_mode(m_settings->places_enabled,
 			m_settings->places_remember_last_mode,
 			m_settings->places_last_mode),
 			MenuModeTransition::Enter);
 
-	// Clear any previous selection
 	m_favorites->reset_selection();
 	m_recent->reset_selection();
 	m_applications->reset_selection();
 
-	// Make sure icon sizes are correct. The Places section buttons are reloaded
-	// on the SAME trigger as the Apps category buttons so sidebar label
-	// visibility (names vs icon-only) is identical in both modes — both consult
-	// the one shared decision in CategoryButton::reload_icon_size (supported behavior).
+	// Refresh both modes together to keep category labels consistent.
 	m_favorites->get_button()->reload_icon_size();
 	m_recent->get_button()->reload_icon_size();
 	m_applications->get_button()->reload_icon_size();
@@ -1539,9 +1453,7 @@ void WhiskerMenu::Window::show(const Position position)
 	m_places->get_view()->reload_icon_size();
 
 	GdkMonitor* monitor_gdk = nullptr;
-	// Centered always references the panel button's monitor (supported behavior), so it takes
-	// the button-detection branch even when launched by a keyboard shortcut
-	// (which would otherwise pick the cursor's monitor).
+	// Use the panel monitor for Centred even on keyboard invocation.
 	if (position == PositionAtButton || centered_layout())
 	{
 		// Wait up to half a second for auto-hidden panels to be shown
@@ -1559,13 +1471,11 @@ void WhiskerMenu::Window::show(const Position position)
 			gtk_window_get_position(parent_window, &parent_x, &parent_y);
 		}
 
-		// Fetch position
 		m_plugin->get_menu_position(&m_geometry.x, &m_geometry.y);
 		monitor_gdk = gdk_display_get_monitor_at_window(gtk_widget_get_display(parent), gtk_widget_get_window(parent));
 	}
 	else
 	{
-		// Fetch cursor position
 		GdkDisplay* display = gdk_display_get_default();
 		GdkSeat* seat = gdk_display_get_default_seat(display);
 		GdkDevice* device = gdk_seat_get_pointer(seat);
@@ -1595,13 +1505,11 @@ void WhiskerMenu::Window::show(const Position position)
 	gdk_monitor_get_workarea(monitor_gdk, &m_workarea);
 	bool resized = false;  // set below after fullscreen check
 
-	// Center window if requested
 	if (position == PositionAtCenter)
 	{
 		center_window();
 	}
 
-	// Move window
 	move_window();
 
 	const bool is_fullscreen = (g_strcmp0(m_settings->layout_mode, "fullscreen") == 0);
@@ -1613,62 +1521,42 @@ void WhiskerMenu::Window::show(const Position position)
 		m_profile_shape = m_settings->profile_shape;
 	}
 	update_layout();
-	// Reset after mode visibility and fixed-button ordering settle. Resetting
-	// only while closing can be invalidated by the next opening's reparent and
-	// size negotiation, leaving Favourites/Recent/All Applications above the
-	// first visible viewport.
+	// Reset after ordering and reparenting so fixed buttons remain visible
+	// on reopening.
 	if (!is_fullscreen && m_layout_vertical_sidebar)
 		meow_reset_vertical_sidebar_scroll(m_sidebar);
 
-	// Sidebar visibility now follows the Enable-sidebar switch (supported behavior);
-	// update_layout() owns the in-strip/relocated cases, this is the docked
-	// vertical-sidebar show/hide. (Legacy "hidden" position migrated away.)
+	// Layout handles strip and relocated navigation separately.
 	gtk_widget_set_visible(GTK_WIDGET(m_sidebar),
 			m_layout_vertical_sidebar);
 
-	// Apply mode-dependent child size requests *before* resizing the toplevel.
-	// This prevents stale fullscreen requests from forcing docked presets wider
-	// than their configured menu-width when switching back from FullScreen.
+	// Clear Full Screen child requests before shrinking the window.
 	if (is_fullscreen)
 	{
-		// Centre the search bar in the shared Full Screen column. FILL plus
-		// symmetric side margins pin the column to that exact width regardless
-		// of the search entry's natural width or whether the Apps/Places switch
-		// shares the row, so entry + switch together never grow past the width the
-		// entry alone occupies with Places off. A bare halign CENTER would instead
-		// grow to the children's natural width and let the switch widen the row.
+		// Use symmetric margins with FILL. CENTER would let the mode
+		// switch widen the Full Screen search row past the main
+		// column.
 		const FullscreenMainColumn column =
 				meow_fullscreen_main_column(m_workarea.width);
 		gtk_widget_set_halign(GTK_WIDGET(m_primary_middle), GTK_ALIGN_FILL);
 		gtk_widget_set_size_request(GTK_WIDGET(m_primary_middle), column.width, -1);
 		gtk_widget_set_margin_start(GTK_WIDGET(m_primary_middle), 0);
 		gtk_widget_set_margin_end(GTK_WIDGET(m_primary_middle), 0);
-		// Full-screen strip parity: the Horizontal category strip shares the
-		// results/application column. Identical FILL + margins put the category
-		// icons on the same edges as the results box. Set on every relayout so
-		// docked/full-screen and orientation flips reflow with no stale margins.
+		// Reset margins on layout changes to align the strip with Full
+		// Screen results.
 		gtk_widget_set_halign(GTK_WIDGET(m_categories_box), GTK_ALIGN_FILL);
 		gtk_widget_set_margin_start(GTK_WIDGET(m_categories_box), column.margin);
 		gtk_widget_set_margin_end(GTK_WIDGET(m_categories_box), column.margin);
-		// Keep sidebar width meaningful, and compensate on the opposite side so
-		// the applications grid stays centered.
-		// NOTE (supported behavior): the symmetry margin is a fixed fraction of the work
-		// area and is deliberately independent of the icon/category-name toggles
-		// and the relocated switch. With no sidebar, the switch belongs to the
-		// fixed primary row rather than the results grid, so it cannot perturb
-		// this space. Keep both invariants when editing.
+		// NOTE: Reserve equal space opposite the sidebar regardless of
+		// icons, labels or switch placement. Without a sidebar the
+		// switch uses the primary row.
 		const int sidebar_width = m_workarea.width / 6;
 		const bool sidebar_at_logical_start = m_layout_ltr
 				== (m_layout_sidebar_position == CompositionSidebar::Left);
 		gtk_widget_set_size_request(GTK_WIDGET(m_sidebar), sidebar_width, -1);
-		// The one-sided compensating margin is correct *only* when a vertical
-		// sidebar actually occupies one side. The sidebar is shown only when it is
-		// enabled and not laid out as a Horizontal strip; in every other case
-		// (sidebar disabled, or a horizontal strip) no widget fills that side, so a
-		// one-sided margin would shove the results box off-centre — exactly the
-		// "no void on the left" symptom. Mirror the margin on both sides there to
-		// keep the grid centred with symmetric voids, aligned with the centred
-		// search bar (supported behavior).
+		// Only a vertical sidebar supplies its own margin. With a
+		// strip or no sidebar, mirror both margins to centre results
+		// under Search.
 		const bool vertical_sidebar_visible = m_layout_vertical_sidebar;
 		if (vertical_sidebar_visible)
 		{
@@ -1702,7 +1590,6 @@ void WhiskerMenu::Window::show(const Position position)
 	refresh_theme_metrics();
 	update_background_css();
 
-	// Resize window according to current layout mode
 	if (is_fullscreen)
 	{
 #ifdef HAVE_GTK_LAYER_SHELL
@@ -1729,7 +1616,6 @@ void WhiskerMenu::Window::show(const Position position)
 #ifdef HAVE_GTK_LAYER_SHELL
 		if (gtk_layer_is_supported())
 		{
-			// Restore to default anchors
 			gtk_layer_set_anchor(m_window, GTK_LAYER_SHELL_EDGE_TOP,    true);
 			gtk_layer_set_anchor(m_window, GTK_LAYER_SHELL_EDGE_BOTTOM, false);
 			gtk_layer_set_anchor(m_window, GTK_LAYER_SHELL_EDGE_LEFT,   true);
@@ -1739,11 +1625,9 @@ void WhiskerMenu::Window::show(const Position position)
 		resized = set_size(m_settings->menu_width, m_settings->menu_height);
 	}
 
-	// Show window
 	gtk_window_present(m_window);
-	// Presenting can map a model that was populated while the window was hidden.
-	// One complete frame makes the first visible result independent of hover or
-	// category damage; GTK coalesces this with the normal map invalidation.
+	// Repaint on mapping so results loaded while hidden appear before
+	// hover.
 	meow::meowmenu_queue_complete_window_frame(GTK_WIDGET(m_window));
 
 	if (resized)
@@ -1751,10 +1635,8 @@ void WhiskerMenu::Window::show(const Position position)
 		check_scrollbar_needed();
 	}
 
-	// Fetch position again to make sure window does not overlap panel.
-	// Centered overrides the launch trigger: it always re-centres on the target
-	// monitor using the now-final size (full monitor geometry, gap suppressed in
-	// move_window()).
+	// Recheck panel overlap at final size. Centred uses the entire monitor
+	// regardless of launch trigger.
 	if (centered_layout())
 	{
 		center_window();
@@ -1768,7 +1650,6 @@ void WhiskerMenu::Window::show(const Position position)
 		center_window();
 	}
 
-	// Move window
 	move_window();
 }
 
@@ -1783,10 +1664,8 @@ void WhiskerMenu::Window::set_child_has_focus()
 
 /* Window::detach_categories:
  *
- * Ends the dynamic application-category borrow epoch before ApplicationsPage
- * deletes or replaces the owning Category objects. The window only borrows
- * these widgets/buttons, so it removes them from GTK containers and size groups
- * but never destroys them; CategoryButton remains responsible for destruction.
+ * Detach borrowed buttons from containers and size groups before
+ * ApplicationsPage replaces categories. CategoryButton owns destruction.
  */
 void WhiskerMenu::Window::detach_categories()
 {
@@ -1800,9 +1679,8 @@ void WhiskerMenu::Window::detach_categories()
 
 /* Window::refresh_layout:
  *
- * Applies current layout and presentation settings to the existing menu window
- * without changing the application/category content epoch. A visible menu
- * reconciles its existing hierarchy directly; a hidden menu waits until show.
+ * Keep loaded categories. Reconcile visible menus now and hidden ones on
+ * their next show.
  */
 void WhiskerMenu::Window::refresh_layout()
 {
@@ -1864,11 +1742,9 @@ void WhiskerMenu::Window::set_categories(const std::vector<CategoryButton*>& cat
 	// minimum label width so the sidebar floor accounts for them too.
 	sync_category_label_width();
 
-	// During the first asynchronous publication, detach_categories() places the
-	// stack on the temporary Applications page while dynamic categories are
-	// replaced. Re-enter the configured mode after that publication so the
-	// initial Favorites/Recent/All page is not lost. Later reloads retain the
-	// current page as before.
+	// The temporary Apps page replaces the opening target during
+	// discovery. Restore it after first publication and preserve later
+	// choices on reload.
 	const bool publishing_initial_load =
 			g_strcmp0(gtk_stack_get_visible_child_name(m_window_stack), "load") == 0;
 	if (!publishing_initial_load && !m_places_active)
@@ -1943,9 +1819,7 @@ void WhiskerMenu::Window::reveal_active_category()
 
 void WhiskerMenu::Window::sync_category_label_width()
 {
-	// Every sidebar button, in both modes. The Places sections and the three
-	// built-in Apps buttons always exist; the application categories are added
-	// once garcon has loaded them.
+	// Include both modes and any categories already loaded by Garcon.
 	std::vector<CategoryButton*> buttons = {
 		m_favorites->get_button(),
 		m_recent->get_button(),
@@ -1991,22 +1865,17 @@ void WhiskerMenu::Window::set_items()
 
 void WhiskerMenu::Window::set_loaded()
 {
-	// Hide loading spinner
 	gtk_spinner_stop(m_window_load_spinner);
 	gtk_stack_set_visible_child_name(m_window_stack, "contents");
 
-	// Focus search entry
 	gtk_widget_grab_focus(GTK_WIDGET(m_search_entry));
 
-	// Show panel button
 	m_plugin->set_loaded(true);
 
-	// Check in case of plugin reload
 	check_scrollbar_needed();
 
-	// All application-backed models are attached before this point. Invalidate
-	// the concrete active result and its composed owner after the stack switch so
-	// asynchronous loading cannot publish an empty first frame.
+	// Redraw view and parent after switching stacks to avoid a blank first
+	// frame.
 	if (ResultSurface* surface = get_active_result_surface())
 		surface->present();
 }
@@ -2034,20 +1903,14 @@ Keyboard::MenuState WhiskerMenu::Window::current_menu_state() const
 
 void WhiskerMenu::Window::keyboard_navigate_category(GtkWidget* target)
 {
-	// Keyboard origin: raise the guard so the category `toggled` handlers keep
-	// focus on the sidebar button instead of handing off to the search entry,
-	// and suppress pointer-hover auto-activation until the next real motion so a
-	// stationary pointer resting over the sidebar cannot steal focus back.
+	// Keep focus in navigation and block hover until real pointer motion.
 	m_keyboard_category_nav = true;
 	CategoryActivation* activation = m_applications->get_category_activation();
 	activation->note_keyboard_navigation();
 
 	gtk_widget_grab_focus(target);
 
-	// Activation model derived solely from the existing hover-activation setting
-	// (no new preference): hover ON → activate now so results follow the
-	// highlight live; hover OFF → move highlight only and leave the committed
-	// category untouched until the user presses Enter/Space.
+	// Hover mode commits on movement. Otherwise wait for Enter or Space.
 	if (activation->keyboard_should_activate(
 			m_settings->category_hover_activate))
 	{
@@ -2061,10 +1924,8 @@ void WhiskerMenu::Window::keyboard_navigate_category(GtkWidget* target)
 /* dispatch_directional_navigation:
  * @direction: one normalized, unmodified physical arrow.
  *
- * Gives the focused region its internal move first, then scores the current
- * live rectangles of every other eligible region. The bindings are event
- * local so scrolling, layout changes, and asynchronous content cannot leave
- * a stale navigation graph behind.
+ * Try the focused region first. Score other regions from live bounds on
+ * each keypress so scrolls and asynchronous updates take effect.
  *
  * Returns: false when a modal/unknown child should retain normal GTK input;
  * true when the arrow was consumed, including an explicit no-op.
@@ -2524,20 +2385,19 @@ bool WhiskerMenu::Window::dispatch_directional_navigation(
 
 //-----------------------------------------------------------------------------
 
-gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey* key_event)
+/* Window::on_key_press_event:
+ * @widget: event recipient.
+ * @key_event: input before GTK dispatches default widget bindings.
+ *
+ * Give child menus priority. Route printable input to Search once before
+ * a result can activate on Space. Backspace needs its own branch because
+ * it is a control key and an empty query must leave the menu open.
+ *
+ * Returns: GDK_EVENT_STOP for a handled key, otherwise propagate it.
+ */
+gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget,
+		GdkEventKey* key_event)
 {
-	// Type-to-search catch-all (supported behavior, supported behavior, supported behavior, supported behavior). This
-	// runs BEFORE GTK's default key chain so that:
-	//   - Printable keys typed while focus is on the results view do
-	//     not reach the view's default Space-activates-row handler.
-	//   - Each character is delivered to the entry exactly once (the
-	//     post-default signal must not also re-route, otherwise every
-	//     keystroke would be inserted twice once Window::search()
-	//     moves focus to the view).
-	// Backspace gets a dedicated branch (supported behavior): it must remove a
-	// character from the query regardless of which zone holds focus,
-	// but it is not classified Printable (control codepoint) and
-	// therefore cannot ride the generic printable redirect.
 	GtkWidget* entry = GTK_WIDGET(m_search_entry);
 	GtkWidget* focused = gtk_window_get_focus(m_window);
 	bool child_has_input_priority = false;
@@ -2597,13 +2457,8 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 		}
 	}
 
-	// Tab family is intercepted before GTK's default focus-chain and split
-	// on the Control modifier:
-	//   - bare Tab / Shift+Tab        → Applications⇄Places mode toggle
-	//                                    (supported behavior, supported behavior, supported behavior);
-	//   - Ctrl+Tab / Ctrl+Shift+Tab   → consumed no-op
-	// The two are mutually exclusive on GDK_CONTROL_MASK and both always
-	// consume the event so GTK's own Tab traversal never also fires.
+	// Child menus take priority. Otherwise consume Tab before GTK
+	// traversal, including Ctrl variants that leave the mode alone.
 	if (key_event->keyval == GDK_KEY_Tab
 			|| key_event->keyval == GDK_KEY_ISO_Left_Tab
 			|| key_event->keyval == GDK_KEY_KP_Tab)
@@ -2617,9 +2472,7 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 			return GDK_EVENT_STOP;
 		}
 
-		// Bare Tab/Shift+Tab toggles the mode (or is inert when Places is
-		// unavailable). Tab never falls through to toolkit traversal, so the
-		// Inert arm consumes the event and changes nothing.
+		// Consume Tab even when Places is unavailable.
 		switch (Keyboard::tab_action(m_settings->places_enabled))
 		{
 		case Keyboard::TabAction::ToggleMode:
@@ -2649,11 +2502,7 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 
 	if (key_event->keyval == GDK_KEY_Escape)
 	{
-		// Esc ladder (supported behavior, supported behavior). Strict priority:
-		//   ContextMenuOpen > ResizeInProgress > QueryNonEmpty > MenuOpen.
-		// Each press peels one layer; Backspace/Delete MUST NOT close the
-		// menu (the explicit BackSpace branch above only redirects to the
-		// entry; the Esc ladder is the sole keyboard close path).
+		// Escape closes one layer per press, starting with the child menu.
 		GtkWidget* esc_focused = gtk_window_get_focus(m_window);
 		bool context_menu_open = false;
 		for (GtkWidget* w = esc_focused; w; w = gtk_widget_get_parent(w))
@@ -2672,9 +2521,8 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 		switch (Keyboard::esc_action(st))
 		{
 		case Keyboard::EscAction::CloseContextMenu:
-			// Forward the Esc into the active menu shell so it closes
-			// just that layer and returns focus to the originating
-			// launcher (supported behavior).
+			// Let the active menu close first and restore launcher
+			// focus.
 			if (esc_focused)
 			{
 				for (GtkWidget* w = esc_focused; w; w = gtk_widget_get_parent(w))
@@ -2694,11 +2542,8 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 
 		case Keyboard::EscAction::ClearQuery:
 			gtk_entry_set_text(m_search_entry, "");
-			// supported behavior follow-up: focus returns to the entry so the user is
-			// back in Browsing. Window::search() also grabs focus to the
-			// entry when the text becomes empty, but make it explicit
-			// here so the ladder behaves the same regardless of where
-			// focus sat at Esc time.
+			// Escape always restores Search focus, even if
+			// clearing text already did.
 			gtk_widget_grab_focus(GTK_WIDGET(m_search_entry));
 			break;
 
@@ -2727,10 +2572,8 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 
 	switch (key_event->keyval)
 	{
-	// Pass PageUp and PageDown keys to current view. supported behavior: when focus
-	// was on the search entry and no row was selected yet, also select
-	// the first row so the user sees a visual anchor for the subsequent
-	// Page motion.
+	// Page keys need a starting row when Search has focus and results have
+	// no selection yet.
 	case GDK_KEY_Page_Up:
 	case GDK_KEY_KP_Page_Up:
 	case GDK_KEY_Page_Down:
@@ -2762,13 +2605,7 @@ gboolean WhiskerMenu::Window::on_key_press_event(GtkWidget* widget, GdkEventKey*
 
 gboolean WhiskerMenu::Window::on_key_press_event_after(GtkWidget* /*widget*/, GdkEventKey* /*key_event*/)
 {
-	// NOTE: type-to-search routing moved to the pre-default handler
-	// above so it can pre-empt GtkTreeView/GtkIconView's "Space
-	// activates the selected row" default binding (supported behavior). Keeping
-	// a duplicate redirect here would cause every keystroke to be
-	// inserted twice once Window::search() moves focus to the view
-	// per supported behavior. The post-default slot remains attached as a hook
-	// point for future expansion; today it is a no-op.
+	// Replaying input here would double-insert after Search moves focus.
 	return GDK_EVENT_PROPAGATE;
 }
 
@@ -2776,9 +2613,8 @@ gboolean WhiskerMenu::Window::on_key_press_event_after(GtkWidget* /*widget*/, Gd
 
 /* Window::on_map_event:
  *
- * Reasserts the complete mode visibility matrix after final GTK mapping and
- * invalidates the composed toplevel once. This keeps the fixed Applications
- * controls independent of pre-map damage and later pointer hover.
+ * Restore mode visibility and redraw after mapping so Applications controls
+ * appear without pointer motion.
  *
  * Returns: GDK_EVENT_PROPAGATE so normal map processing continues.
  */
@@ -2810,9 +2646,8 @@ void WhiskerMenu::Window::on_state_flags_changed(GtkWidget* widget)
 
 /* update_view_redraw_safeguards:
  *
- * Pushes the current transparent-surface decision into every Applications and
- * Places result view. Call after view recreation and after live opacity or
- * Transparent grid changes.
+ * Refresh transparent drawing in Apps and Places after view replacement or
+ * changes to opacity or grid transparency.
  */
 void WhiskerMenu::Window::update_view_redraw_safeguards()
 {
@@ -2840,9 +2675,8 @@ void WhiskerMenu::Window::update_view_redraw_safeguards()
  * @current_width: launcher width before the resize step.
  * @requested_width: launcher width requested by the resize step.
  *
- * Supplies only the visible result page with the horizontal delta before GTK
- * allocates the new window. Hidden GtkIconViews synchronize from their owning
- * scroller when shown and must not perform redundant relayouts during a drag.
+ * Only the visible page needs the delta before allocation. Hidden grids
+ * read their scroller width when shown.
  */
 void WhiskerMenu::Window::prepare_results_width_resize(int current_width,
 		int requested_width)
@@ -2858,9 +2692,8 @@ void WhiskerMenu::Window::prepare_results_width_resize(int current_width,
 
 /* Window::schedule_style_refresh:
  *
- * Coalesces GTK style invalidations into one idle transaction. Reloading the
- * application CSS provider can itself emit style-updated, so callbacks raised
- * while the transaction is active are deliberately ignored.
+ * Batch style changes at idle. Ignore recursive updates from reloading the
+ * application CSS provider.
  */
 void WhiskerMenu::Window::schedule_style_refresh()
 {
@@ -2886,9 +2719,8 @@ void WhiskerMenu::Window::schedule_style_refresh()
 
 /* Window::refresh_theme_metrics:
  *
- * Samples normal-state padding from the long-lived Search entry and first
- * Session button. The pure resolver discards unusable values and supplies one
- * bounded rhythm for every major-region boundary.
+ * Resolve shared region spacing from normal Search and Session padding,
+ * falling back when either measurement is unusable.
  */
 void WhiskerMenu::Window::refresh_theme_metrics()
 {
@@ -2923,11 +2755,7 @@ void WhiskerMenu::Window::update_background_css()
 	}
 
 	GtkStyleContext* context = gtk_widget_get_style_context(GTK_WIDGET(m_window));
-	// NOTE: the fallback below is recomputed from scratch on every call and
-	// never cached, so a live light<->dark theme switch is tracked by the
-	// existing callers of this method (on_screen_changed,
-	// on_state_flags_changed, the xfconf property-changed handler, and the
-	// initial setup) without introducing any new refresh signal.
+	// NOTE: Recompute on each call to follow live theme changes.
 	GdkRGBA bg = { 0.12, 0.12, 0.12, 1.0 };
 	gboolean bg_found = gtk_style_context_lookup_color(context, "theme_bg_color", &bg);
 	if (!bg_found)
@@ -2937,11 +2765,8 @@ void WhiskerMenu::Window::update_background_css()
 
 	if (!bg_found)
 	{
-		// Both background lookups failed. The old code kept the unconditional
-		// dark seed here, so a light theme that omits the key painted a dark
-		// menu — the reported defect. Instead infer the theme's lightness from
-		// its foreground/text colour, and failing that the prefer-dark setting,
-		// then substitute a matching neutral grey for the seed.
+		// Infer the fallback grey from text or the dark preference so
+		// a missing theme key cannot force a dark menu.
 		GdkRGBA fg;
 		gboolean have_fg = gtk_style_context_lookup_color(context, "theme_fg_color", &fg);
 		if (!have_fg)
@@ -2967,9 +2792,7 @@ void WhiskerMenu::Window::update_background_css()
 	const int red = CLAMP(static_cast<int>(css_background.red * 255.0 + 0.5), 0, 255);
 	const int green = CLAMP(static_cast<int>(css_background.green * 255.0 + 0.5), 0, 255);
 	const int blue = CLAMP(static_cast<int>(css_background.blue * 255.0 + 0.5), 0, 255);
-	// Separator colour for the single menu border and the secondary-row divider.
-	// Seed it from the theme background and nudge it toward or away from black so
-	// both lines read on dark and light themes without a literal fixed colour.
+	// Contrast both separators against the theme background.
 	const double sep_luma = 0.299 * red + 0.587 * green + 0.114 * blue;
 	const int sep_step = 45;
 	const int sep_r = (sep_luma < 128.0) ? CLAMP(red   + sep_step, 0, 255) : CLAMP(red   - sep_step, 0, 255);
@@ -2981,63 +2804,38 @@ void WhiskerMenu::Window::update_background_css()
 	m_separator_rgba.green = sep_g / 255.0;
 	m_separator_rgba.blue  = sep_b / 255.0;
 	m_separator_rgba.alpha = 1.0;
-	// The whole menu reads at exactly one alpha: the single /menu-opacity value
-	// maps to a CSS alpha that paints the .meowmenu window shell, and every region
-	// inside it stays transparent. There is no per-region model and nothing
-	// compounds, so the background fades uniformly in docked, centered, and
-	// full-screen modes while all foreground content stays fully opaque.
+	// Apply opacity once at the shell so overlapping children cannot
+	// darken it.
 	const double menu_alpha = meowmenu_effective_background_alpha(
 			m_settings->menu_opacity,
 			gdk_screen_is_composited(
 					gtk_widget_get_screen(GTK_WIDGET(m_window)))
 					&& m_supports_alpha);
 
-	// NOTE: the results area no longer emits its own 1 px outline. The single
-	// intentional menu border is drawn once in on_draw_event along the rounded
-	// clip path (docked only); a per-region CSS border here would double that
-	// line and ignore the corner radius. Full-screen continues to show no
-	// outline at all (one seamless surface).
+	// NOTE: Draw only the rounded docked border. A CSS outline would
+	// double it and show in Full Screen.
 
-	// NOTE: the alpha MUST be serialised locale-independently. A plain "%.3f"
-	// honours the process LC_NUMERIC, so under a comma-decimal locale (it_IT,
-	// de_DE, …) it would emit "0,600", producing the invalid declaration
-	// rgba(31, 31, 31, 0,600) that GTK's CSS parser rejects — the menu's opacity
-	// control would then silently do nothing. Format the single alpha with
-	// meowmenu_format_css_alpha (always a '.' separator, no global state) and
-	// substitute a %s token so the generated CSS is byte-for-byte identical in
-	// every language.
+	// NOTE: GTK CSS requires a decimal point. Format alpha independently
+	// of LC_NUMERIC so comma locales keep valid rgba() values.
 	char alpha_shell[MEOWMENU_CSS_ALPHA_BUFSZ];
 	meowmenu_format_css_alpha(menu_alpha, alpha_shell);
 
 	gchar* css = g_strdup_printf(
 		".meowmenu { background-image: none; background-color: rgba(%d, %d, %d, %s); }"
-		// NOTE: GTK wraps an undecorated, client-side-decorated toplevel in a
-		// `decoration` subnode that the active theme styles with a drop shadow
-		// (and often its own border-radius/border/margin). That node is painted
-		// outside everything on_draw_event controls, so it surfaces as a faint
-		// translucent halo sitting just beyond the single custom border — the
-		// ghost outline supported behavior forbids. Neutralise it so the only thing framing
-		// the menu is the one border stroked along the rounded clip path.
+		// NOTE: GTK paints decorations outside our clip. Suppress the
+		// theme shadow and border to avoid a second outline.
 		"window.meowmenu decoration,"
 		".meowmenu decoration"
 		"{ box-shadow: none; border: none; background: transparent;"
 		"  margin: 0; padding: 0; border-radius: 0; }"
-		// NOTE: the GtkFrame is a structural container only, but GTK3 still
-		// renders its themed `border` subnode and reserves that border/padding
-		// as an inset. That inset used to hide under the opaque pre-026 shell;
-		// the docked shell is now transparent, so the reserved ring shows the
-		// desktop through it as a band between the content and the single drawn
-		// border. Collapse the frame border/padding so the regions sit flush to
-		// the window edge where the border is stroked.
+		// NOTE: Remove the frame inset to prevent desktop bleed around
+		// transparent content.
 		".meowmenu frame,"
 		".meowmenu frame > border"
 		"{ border: none; padding: 0; margin: 0;"
 		"  min-width: 0; min-height: 0; }"
-		// NOTE: every region and descendant stays transparent on purpose. Only the
-		// .meowmenu window shell paints a background (at the single menu alpha
-		// above); the categories sidebar, the search/title/commands chrome strips,
-		// and the applications area never paint their own background, so the whole
-		// menu reads at exactly one alpha and nothing compounds over the shell.
+		// NOTE: Only the shell paints the background so opacity never
+		// compounds.
 		".meowmenu > *,"
 		".meowmenu frame,"
 		".meowmenu frame > *,"
@@ -3061,24 +2859,15 @@ void WhiskerMenu::Window::update_background_css()
 		".meowmenu list,"
 		".meowmenu row"
 		"{ background-color: transparent; background-image: none; }"
-		// HACK: enforce the single-highlight invariant. The result lists carry
-		// two independent visual highlights — the plugin's GTK single selection
-		// AND GTK's own pointer-driven row prelight (:hover /
-		// GTK_CELL_RENDERER_PRELIT). A theme that paints both leaves a trail of
-		// highlighted rows under keyboard and mouse navigation. Neutralise
-		// prelight on the .launchers tree/icon views so the GTK selection stays
-		// the ONLY painted highlight. :selected styling is preserved via
-		// :not(:selected), and the .meow-focus-ring focus outline below is
-		// untouched. These rules are plugin-scoped (class .launchers), not
-		// theme-scoped, so the invariant holds identically across every preset
-		// and theme (supported behavior).
+		// HACK: Themes can highlight both hover and selection.
+		// Suppress prelight only for unselected launcher rows,
+		// preserving selection and keyboard focus.
 		".meowmenu .launchers:hover:not(:selected),"
 		".meowmenu .launchers cell:hover:not(:selected),"
 		".meowmenu .launchers row:hover:not(:selected)"
 		"{ background-color: transparent; background-image: none; }"
-		// Transparent grid is opt-in and view-scoped. It removes only the
-		// resting icon-grid cell box; selected, hover, active, and focus states
-		// stay theme-visible so navigation and drag feedback remain legible.
+		// Remove idle tile boxes only. Preserve theme interaction
+		// states.
 		".meowmenu iconview.launchers.transparent-grid.view.cell:not(:selected):not(:hover):not(:active),"
 		".meowmenu .launchers.transparent-grid.cell:not(:selected):not(:hover):not(:active),"
 		".meowmenu iconview.launchers.transparent-grid cell:not(:selected):not(:hover):not(:active),"
@@ -3086,31 +2875,22 @@ void WhiskerMenu::Window::update_background_css()
 		"{ background: none; background-color: transparent;"
 		"  background-image: none; border: none; border-color: transparent;"
 		"  box-shadow: none; }"
-		// Launcher content has no persistent internal frame. The scoped rule also
-		// clears theme chrome on the scrollbar container; its slider and every GTK
-		// interaction state remain outside the selector.
+		// Clear container chrome while retaining the scrollbar thumb.
 		"%s"
-		// GtkTreeView themes vary widely in how strongly they paint an inactive
-		// selection. Pin only selected list rows to the theme's selected tokens so
-		// list and grid results have equivalent keyboard/pointer emphasis.
+		// Use theme selection colours even when lists lose focus.
 		"%s"
 		".meowmenu .category-button,"
 		".meowmenu .category-button *,"
 		".meowmenu .category-button image,"
 		".meowmenu .category-button label"
 		"{ opacity: 1; }"
-		// Default-category heading shown when the sidebar is disabled
-		// (supported behavior). Uppercase text comes from the catalog strings; the
-		// letter-spacing/weight here are theme-overridable.
+		// Translators control heading case. Themes control spacing and
+		// weight.
 		".meowmenu .meow-default-heading"
 		"{ font-weight: bold; letter-spacing: 1px; opacity: 0.65;"
 		"  margin: 6px 6px 2px 6px; }"
-		// supported behavior / supported behavior: keyboard focus indicator. The 1 px inset
-		// outline sits inside the widget border (outline-offset: -1px)
-		// so the widget does not change size on focus and the
-		// surrounding layout does not shift. :focus-visible restricts
-		// the ring to keyboard focus, never mouse click. Themes can
-		// override .meow-focus-ring to recolour or thicken the ring.
+		// Inset the keyboard ring to avoid shifting layout. Themes can
+		// override .meow-focus-ring.
 		".meowmenu .meow-focus-ring:focus-visible,"
 		".meowmenu .category-button:focus-visible,"
 		".meowmenu entry:focus-visible,"
@@ -3127,12 +2907,8 @@ void WhiskerMenu::Window::update_background_css()
 		meow::meowmenu_frameless_launcher_css(),
 		meow::meowmenu_list_selection_css());
 
-	// Capture the parse error from our own generated stylesheet. Passing nullptr
-	// here discards all diagnostics, which is why a malformed declaration (such
-	// as the comma-decimal alpha bug) previously failed silently. The warning is
-	// emitted unconditionally — not gated behind any debug flag — so a future
-	// "opacity looks broken, no error" report becomes a one-line diagnosis. The
-	// success path stays silent, so normal operation adds no log noise.
+	// Report generated CSS errors so invalid opacity rules are
+	// diagnosable.
 	GError* error = nullptr;
 	gtk_css_provider_load_from_data(m_css_provider, css, -1, &error);
 	if (error != nullptr)
@@ -3187,18 +2963,15 @@ void WhiskerMenu::Window::apply_window_shape(int width, int height, int radius, 
 		return;
 
 	// Square window: clear any prior mask so the toplevel is its full rectangle.
-	// Covers both corner radius 0 (supported behavior) and the non-composited fallback
-	// (supported behavior), which both render clean square corners.
+	// HACK: Clear the mask for square and non-composited windows.
 	if (radius <= 0 || !composited || width <= 0 || height <= 0)
 	{
 		gtk_widget_shape_combine_region(widget, nullptr);
 		return;
 	}
 
-	// Build a 1-bit (no anti-alias) rounded-rect mask matching the cairo clip in
-	// on_draw_event, then apply it as the window's bounding shape. The crisp mask
-	// edge sits one pixel outside the inset AA border stroke, so the border still
-	// reads smoothly while the hard mask removes the square native-window corner.
+	// Keep the hard mask outside the antialiased stroke to preserve a
+	// smooth edge.
 	cairo_surface_t* mask = cairo_image_surface_create(CAIRO_FORMAT_A1, width, height);
 	cairo_t* mc = cairo_create(mask);
 	cairo_set_antialias(mc, CAIRO_ANTIALIAS_NONE);
@@ -3238,14 +3011,11 @@ gboolean WhiskerMenu::Window::on_draw_event(GtkWidget* widget, cairo_t* cr)
 	GdkScreen* screen = gtk_widget_get_screen(widget);
 	const bool enabled = gdk_screen_is_composited(screen);
 
-	// Single shared corner-radius clamp [0,24] — the live property-changed
-	// handler queues a redraw that re-enters here, so the visible rounding can
-	// never diverge from the control's range.
+	// Share the control's radius clamp on live redraws.
 	const double r = meow::meowmenu_clamp_corner_radius(m_settings->corner_radius);
 
-	// Mask the toplevel window itself to the rounded silhouette. The cairo clip
-	// below only bounds windowless children; native-windowed regions ignore it
-	// and would paint a square corner outside the outline without this shape.
+	// HACK: Native child windows bypass Cairo clipping. Shape the parent
+	// to contain them.
 	apply_window_shape(static_cast<int>(width), static_cast<int>(height),
 		static_cast<int>(r), enabled && m_supports_alpha);
 
@@ -3266,9 +3036,7 @@ gboolean WhiskerMenu::Window::on_draw_event(GtkWidget* widget, cairo_t* cr)
 		}
 	};
 
-	// Path for the single border: the same silhouette as the clip, inset by half
-	// the 1 px line width so the whole stroke stays inside the surface (and inside
-	// the rounded clip at the corners) instead of being half-clipped at the edge.
+	// Inset by half the stroke to keep rounded edges inside the clip.
 	const double border_width = 1.0;
 	auto border_path = [&](cairo_t* c)
 	{
@@ -3393,18 +3161,13 @@ gboolean WhiskerMenu::Window::on_draw_event(GtkWidget* widget, cairo_t* cr)
 		cairo_paint(cr);
 		cairo_restore(cr);
 
-		// Clip the ENTIRE window draw — shell background AND the propagated child
-		// regions — to the rounded silhouette, then paint the one shell background
-		// at the single menu alpha across the whole clipped area. The clip must
-		// bound the children too so the radius rounds what the user actually sees.
-		// At r==0 this is a plain rectangular clip, so corners reduce to clean
-		// squares.
+		// Clip children with the shell so they cannot paint over
+		// rounded corners. A zero radius keeps a rectangular clip.
 		cairo_save(cr);
 		clip_rounded(cr);
 		cairo_clip(cr);
-		// Paint one baseline, then source-replace only disjoint Chrome regions.
-		// SOURCE keeps every pixel at the single menu alpha even where semantic
-		// rectangles meet the baseline.
+		// SOURCE replaces the baseline so adjacent regions retain one
+		// alpha.
 		paint_surfaces(menu_alpha);
 		if (child)
 			gtk_container_propagate_draw(GTK_CONTAINER(widget), child, cr);
@@ -3422,17 +3185,12 @@ gboolean WhiskerMenu::Window::on_draw_event(GtkWidget* widget, cairo_t* cr)
 			cairo_restore(cr);
 		}
 
-		// We have drawn the background, the clipped children, and the border, so
-		// stop emission: the default handler must not re-draw the children
-		// unclipped (which would leave their square fill outside the rounded edge).
+		// Stop GTK from drawing children again outside the clip.
 		return GDK_EVENT_STOP;
 	}
 
-	// Non-composited fallback (no RGBA visual): solid, square, no rounding
-	// (supported behavior). Draw the shell background and propagate the children unclipped,
-	// then a single SQUARE border — gated on docked only (not the composited
-	// predicate, which requires supports_alpha), so a non-composited full-screen
-	// menu stays one seamless square surface with no outline.
+	// HACK: Without RGBA use an opaque square surface. Only docked menus
+	// draw a border.
 	paint_surfaces(1.0);
 	if (child)
 		gtk_container_propagate_draw(GTK_CONTAINER(widget), child, cr);
@@ -3466,9 +3224,8 @@ bool WhiskerMenu::Window::centered_layout() const
 
 void WhiskerMenu::Window::center_window()
 {
-	// Add the monitor origin so the window centres on the *target* monitor, not
-	// only on a monitor whose origin happens to be (0,0). Uses full monitor
-	// geometry (m_monitor), which is the Centered-mode reference rectangle.
+	// Centre within full monitor coordinates, including secondary display
+	// offsets.
 	m_geometry.x = m_monitor.x + (m_monitor.width - m_geometry.width) / 2;
 	m_geometry.y = m_monitor.y + (m_monitor.height - m_geometry.height) / 2;
 }
@@ -3498,9 +3255,7 @@ void WhiskerMenu::Window::move_window()
 			panel_edge = InteractiveResize::PanelEdge::Right;
 	}
 
-	// Derive the gap and monitor clamp from one unadjusted placement. During a
-	// resize this base is freshly resolved from the panel before settling, so
-	// repeated motion never compounds the configured gap.
+	// Recompute from the panel on resize to avoid accumulating gaps.
 	const InteractiveResize::Rectangle placed =
 			InteractiveResize::place_docked(
 					{m_geometry.x, m_geometry.y,
@@ -3512,7 +3267,6 @@ void WhiskerMenu::Window::move_window()
 	m_geometry.x = placed.x;
 	m_geometry.y = placed.y;
 
-	// Move window
 #ifdef HAVE_GTK_LAYER_SHELL
 	if (gtk_layer_is_supported())
 	{
@@ -3534,9 +3288,7 @@ void WhiskerMenu::Window::set_mode_button_content(GtkToggleButton* button,
 {
 	GtkWidget* child = gtk_bin_get_child(GTK_BIN(button));
 
-	// The pure helper picks the label placement (supported behavior): the long
-	// descriptive name is the accessible name in both modes and the tooltip in
-	// icon-only mode; the short label is the visible text in text mode.
+	// Use short text and retain the long accessible name and icon tooltip.
 	const ModeButtonLabels labels =
 			meow_mode_button_labels(show_icons, short_label, long_label);
 	atk_object_set_name(gtk_widget_get_accessible(GTK_WIDGET(button)), labels.accessible_name);
@@ -3546,9 +3298,7 @@ void WhiskerMenu::Window::set_mode_button_content(GtkToggleButton* button,
 	{
 		GtkIconTheme* theme = gtk_icon_theme_get_default();
 		const char* name = meow_resolve_icon_name(theme, icon_chain);
-		// Reuse an existing image child so a relayout that only changes the
-		// derived size (e.g. category-icon-size edited) refreshes the pixel size
-		// in place rather than no-op'ing on the early child check (supported behavior).
+		// Refresh existing images on live icon size changes.
 		GtkImage* image;
 		if (GTK_IS_IMAGE(child))
 		{
@@ -3563,9 +3313,8 @@ void WhiskerMenu::Window::set_mode_button_content(GtkToggleButton* button,
 			gtk_container_add(GTK_CONTAINER(button), GTK_WIDGET(image));
 			gtk_widget_show(GTK_WIDGET(image));
 		}
-		// Raw pixel requests preserve category/Search references and allow the
-		// Session-row visual compensation to follow its live GTK source metric. A
-		// negative value clears the override when that metric is unavailable.
+		// Use the live reference size or clear the override when
+		// unavailable.
 		gtk_image_set_pixel_size(image, icon_px);
 	}
 	else
@@ -3590,10 +3339,8 @@ void WhiskerMenu::Window::set_mode_button_content(GtkToggleButton* button,
 /* Window::apply_switch_presentation:
  * @presentation: final-home selector presentation for this pass.
  *
- * Applies icon/text content and region-derived sizing to the Apps/Places
- * selector. Shared secondary rows start from the Session command allocation
- * and compensate for their fuller icon artwork; sidebar and search-row homes
- * retain their own natural sources.
+ * Size the selector for its final location. Shared rows compensate for
+ * fuller icons relative to Session buttons.
  */
 void WhiskerMenu::Window::apply_switch_presentation(
 		const SelectorPresentation& presentation)
@@ -3607,9 +3354,8 @@ void WhiskerMenu::Window::apply_switch_presentation(
 			? meow_selector_session_icon_px(presentation.icon_px)
 			: presentation.icon_px;
 
-	// Text↔icon child swap (supported behavior): the visible text label is the short
-	// "Apps"/"Places"; the long "Applications"/"Places" stays as tooltip and
-	// accessible name in both modes.
+	// Keep the long accessible name and tooltip across label and icon
+	// swaps.
 	set_mode_button_content(m_mode_btn_apps, icons, MEOW_SWITCH_APPS_ICONS,
 			_("Apps"), _("Applications"), icon_size, icon_px);
 	set_mode_button_content(m_mode_btn_places, icons, MEOW_SWITCH_PLACES_ICONS,
@@ -3621,7 +3367,7 @@ void WhiskerMenu::Window::apply_switch_presentation(
 	gtk_widget_set_size_request(GTK_WIDGET(m_mode_btn_apps), -1, -1);
 	gtk_widget_set_size_request(GTK_WIDGET(m_mode_btn_places), -1, -1);
 
-	// Switch-box orientation (supported behavior): vertical only on a vertical
+	// Switch-box orientation: vertical only on a vertical
 	// sidebar with category names hidden; horizontal everywhere else.
 	gtk_orientable_set_orientation(GTK_ORIENTABLE(m_mode_selector_box),
 			presentation.orientation == SwitchOrientation::Vertical
@@ -3634,10 +3380,8 @@ void WhiskerMenu::Window::apply_switch_presentation(
 /* Window::apply_menu_composition:
  * @composition: resolved rows, control homes, columns, and physical slot order.
  *
- * Applies the composition through stable primary and secondary containers.
- * Profile moves as one block, Search keeps its live entry, and Session keeps
- * its existing command widgets and signals. Hidden controls lose focusability
- * in the same pass that removes their row allocation.
+ * Move Profile as a unit and reuse Search and Session widgets to keep
+ * signals intact. Hidden rows give up focus and space together.
  */
 void WhiskerMenu::Window::apply_menu_composition(
 		const MenuComposition& composition)
@@ -3662,10 +3406,8 @@ void WhiskerMenu::Window::apply_menu_composition(
 			gtk_box_set_center_widget(m_primary_row,
 					GTK_WIDGET(m_primary_middle));
 		}
-		// The middle box is created before the first show_all() pass and is
-		// parentless until Full Screen composition selects it as the center
-		// widget. GTK does not reveal a child merely because it is adopted by
-		// GtkBox, so make the Search container visible on every transition.
+		// The initial show_all() misses this unparented box. Packing
+		// alone cannot reveal it on entry to Full Screen.
 		gtk_widget_show(GTK_WIDGET(m_primary_middle));
 		if (profile)
 			meow_box_repack_child(m_primary_row, profile,
@@ -3759,10 +3501,7 @@ void WhiskerMenu::Window::apply_menu_composition(
 	meow_widget_set_halign_if_valid(GTK_WIDGET(m_commands_box),
 			composition.session_alignment == MenuAlignment::Fill
 					? GTK_ALIGN_FILL : GTK_ALIGN_END);
-	// A right vertical sidebar owns the trailing selector slot, so its Session
-	// buttons must use the opposite edge of the expanded command allocation.
-	// Full Screen and layouts without a vertical sidebar retain the established
-	// logical-trailing Session placement.
+	// Keep Session opposite a right sidebar and trailing elsewhere.
 	const bool right_sidebar_session = composition.secondary_visible
 			&& composition.sidebar == CompositionSidebar::Right
 			&& composition.session_location
@@ -3826,9 +3565,8 @@ void WhiskerMenu::Window::apply_menu_composition(
 			&& m_layout_vertical_sidebar;
 	if (vertical_sidebar)
 	{
-		// Profile and navigation share one content-derived width, but not a
-		// GtkSizeGroup: a group spanning the primary row and Results grid can feed
-		// surplus to the sidebar when the window grows.
+		// Avoid a cross-row size group that feeds surplus width into
+		// navigation.
 		meow_configure_profile_sidebar_alignment(profile, profile_content,
 				profile_leading, profile_trailing,
 				m_applications->get_button()->get_widget(), true,
@@ -3846,9 +3584,8 @@ void WhiskerMenu::Window::apply_menu_composition(
 	}
 	else
 	{
-		// The inner alignment belongs only to the windowed vertical-sidebar role.
-		// Restore ordinary leading content before another composition reuses
-		// Profile in its primary row.
+		// Restore leading alignment before reusing Profile in a
+		// primary row.
 		meow_configure_profile_sidebar_alignment(profile, profile_content,
 				profile_leading, profile_trailing,
 				m_applications->get_button()->get_widget(), false, true);
@@ -3870,12 +3607,17 @@ void WhiskerMenu::Window::apply_menu_composition(
 
 /* Window::update_layout:
  *
- * Reconciles the current settings, transient Session availability, and derived
- * composition into one stable GTK hierarchy. Repeated calls are safe while
- * Properties or command availability changes are being processed.
+ * Reconcile settings and available commands in place, even during repeated
+ * preference changes.
  */
 void WhiskerMenu::Window::update_layout()
 {
+	// Reparenting a focused row can clear the window's focus child.
+	GtkWidget* focused = gtk_widget_get_mapped(GTK_WIDGET(m_window))
+			? gtk_window_get_focus(m_window) : nullptr;
+	if (focused)
+		g_object_ref(focused);
+
 	m_layout_ltr = gtk_widget_get_default_direction() != GTK_TEXT_DIR_RTL;
 	m_layout_sidebar_enabled = m_settings->sidebar_enabled;
 
@@ -3888,9 +3630,7 @@ void WhiskerMenu::Window::update_layout()
 	const SidebarPresentation sidebar_presentation =
 			meow_compute_sidebar_presentation(layout_state);
 
-	// Session availability is transient, so refresh it before resolving the
-	// selector presentation. This keeps the selector's sizing source aligned
-	// with its actual secondary-row home during live command changes.
+	// Refresh Session before deriving switch size from its current row.
 	unsigned int available_session_actions = 0;
 	if (m_settings->show_session)
 	{
@@ -3980,12 +3720,8 @@ void WhiskerMenu::Window::update_layout()
 	gtk_widget_set_visible(m_recent_heading, show_default_heading);
 	m_applications->set_default_heading(show_default_heading);
 
-	// Arrange the category list and the Apps/Places switch structurally
-	// (sidebar behavior). Three category-list placements — vertical sidebar,
-	// Horizontal strip, or hidden (sidebar disabled) — and three switch homes —
-	// vertical sidebar list, shared secondary row, or unified Search row — are
-	// reconciled here. A steady-state pass observes the current parent and
-	// performs no reparenting.
+	// Reparent categories and the switch only when their destinations
+	// change.
 	const bool want_vertical = m_layout_vertical_sidebar;
 	const bool want_strip = sidebar_presentation.sidebar_visible
 			&& sidebar_presentation.categories_horizontal;
@@ -3993,11 +3729,8 @@ void WhiskerMenu::Window::update_layout()
 
 	if (want_struct != m_sidebar_struct)
 	{
-		// The switch may ride inside m_category_buttons here; it is not detached
-		// first because the re-homing block below runs in the same pass (before
-		// anything is drawn) and moves it from whatever container it lands in to
-		// its computed target. The box keeps a ref across the reparent, so the
-		// switch is never orphaned or destroyed in between.
+		// Hold the box through reparenting to keep the switch alive
+		// until it moves to its final position below.
 		g_object_ref(m_category_buttons);
 		GtkWidget* cb_parent = gtk_widget_get_parent(GTK_WIDGET(m_category_buttons));
 		if (cb_parent)
@@ -4007,26 +3740,20 @@ void WhiskerMenu::Window::update_layout()
 		{
 			gtk_orientable_set_orientation(GTK_ORIENTABLE(m_category_buttons),
 					GTK_ORIENTATION_HORIZONTAL);
-			// GtkViewport stretches its child to the view width and ignores child
-			// halign, so the prebuilt expanding spacers provide centering without
-			// changing the strip's width authority or overflow behavior.
+			// GtkViewport ignores child alignment. Use spacers to
+			// centre without changing overflow.
 			scroller_add_child(m_strip_scroll, GTK_WIDGET(m_category_buttons));
-			// Single row: the category group is centered by the symmetric spacers.
-			// The categories box fills the available width. The fullscreen pass
-			// applies the shared main-column margins so the strip
-			// tracks the results box.
+			// Centre categories between spacers inside the Full
+			// Screen results margins.
 			gtk_box_reorder_child(m_category_buttons, m_strip_lead_spacer,
 				meow_strip_spacer_order(true));
 			gtk_box_reorder_child(m_category_buttons, m_strip_trail_spacer, -1);
 			gtk_widget_show(m_strip_lead_spacer);
 			gtk_widget_show(m_strip_trail_spacer);
 			gtk_widget_set_halign(GTK_WIDGET(m_categories_box), GTK_ALIGN_FILL);
-			// The strip's column width and its edge alignment with the results box
-			// in full-screen are owned by the FILL + symmetric-margin geometry
-			// applied in show() (docked = menu width, full-screen = main column),
-			// so no size group is needed to track the search box.
-			// Reveal the scroller/viewport without gtk_widget_show_all, which
-			// would override the per-button visibility set above.
+			// show() aligns the strip with results. Avoid
+			// show_all() here because it would reveal buttons
+			// hidden by the current mode.
 			gtk_widget_show(GTK_WIDGET(m_strip_scroll));
 			if (GtkWidget* vp = gtk_bin_get_child(GTK_BIN(m_strip_scroll)))
 				gtk_widget_show(vp);
@@ -4066,9 +3793,8 @@ void WhiskerMenu::Window::update_layout()
 					meow_strip_spacer_order(true));
 			gtk_box_reorder_child(m_category_buttons, m_strip_trail_spacer, -1);
 		}
-		// Apply visibility even when the structural parent is unchanged. Initial
-		// show-all reveals both spacers, so transition-only updates would leave a
-		// sparse vertical Places group centred between them.
+		// Undo show_all() on every pass so vertical Places stays top-
+		// aligned.
 		gtk_widget_set_visible(m_strip_lead_spacer, spacers_visible);
 		gtk_widget_set_visible(m_strip_trail_spacer, spacers_visible);
 	}
@@ -4109,13 +3835,9 @@ void WhiskerMenu::Window::update_layout()
 			if (selector_presentation.home == SelectorHome::WindowedPrimary
 					|| selector_presentation.home == SelectorHome::FullScreenSearch)
 			{
-				// Search-row staging: the embedded switch is anchored before the
-				// command buttons (the leading side), not at the very
-				// trailing edge, so the commands stay rightmost and the search entry
-				// shrinks to make room (supported behavior). When no commands share the row the
-				// switch becomes the trailing element. The leading placement is the
-				// single source of truth in meow_embedded_switch_slot() and is pinned
-				// by a regression test; do not inline the ordering decision here.
+				// Keep commands at the trailing edge. The
+				// entry yields space to the switch, which ends
+				// the row when there are no commands.
 				gtk_box_pack_start(GTK_BOX(target), sw, false, false, 0);
 				GtkWidget* cmd = GTK_WIDGET(m_commands_box);
 				const bool commands_box_is_in_search_box =
@@ -4191,7 +3913,6 @@ void WhiskerMenu::Window::update_layout()
 				m_commands_button[i], m_layout_ltr ? i : 8 - i);
 	}
 
-	// Arrange horizontal order of applications and sidebar
 	g_object_ref(m_categories_box);
 	g_object_ref(m_panels_stack);
 	g_object_ref(m_sidebar);
@@ -4241,9 +3962,8 @@ void WhiskerMenu::Window::update_layout()
 	const MenuContentMargins contents_margins =
 			meow_resolve_contents_frame_margins(composition,
 					Resizer::HandleSize);
-	// Resize handles occupy the outer edge but paint no surface. Keep the
-	// adjacent Results allocation inside the optically centred separator so
-	// native GtkScrolledWindow clipping and the visible boundary are identical.
+	// Keep Results inside the separator so native scrolling clips at the
+	// painted edge.
 	gtk_widget_set_margin_top(GTK_WIDGET(m_contents_stack),
 			contents_margins.top);
 	gtk_widget_set_margin_bottom(GTK_WIDGET(m_contents_stack),
@@ -4293,7 +4013,6 @@ void WhiskerMenu::Window::update_layout()
 	}
 	else
 	{
-		// Strip below the results row (Bottom strip).
 		gtk_grid_attach(m_contents_box, GTK_WIDGET(m_categories_box), 0, 1, 2, 1);
 	}
 
@@ -4306,6 +4025,21 @@ void WhiskerMenu::Window::update_layout()
 	bind_category_focus_adjustments();
 	reveal_active_category();
 	update_favourite_drop_targets();
+
+	if (focused)
+	{
+		// Respect a new focus choice made during the layout change.
+		if (!gtk_window_get_focus(m_window))
+		{
+			if (gtk_widget_get_mapped(focused) && gtk_widget_is_sensitive(focused)
+					&& gtk_widget_get_can_focus(focused)
+					&& gtk_widget_get_toplevel(focused) == GTK_WIDGET(m_window))
+				gtk_widget_grab_focus(focused);
+			else
+				gtk_entry_grab_focus_without_selecting(m_search_entry);
+		}
+		g_object_unref(focused);
+	}
 }
 
 //-----------------------------------------------------------------------------

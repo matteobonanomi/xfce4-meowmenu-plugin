@@ -32,10 +32,8 @@ using namespace WhiskerMenu;
 namespace
 {
 
-// NOTE: column indices for the search-actions list-store. Must stay in sync
-// with the matching anonymous-namespace enum in settings-dialog.cpp, which
-// owns add_action()/remove_action()/edit_search_action_modal() and shares
-// the same GtkListStore layout.
+// NOTE: Keep this model in sync with the action editor's column enum in
+// settings-dialog.cpp.
 enum
 {
 	COLUMN_NAME,
@@ -51,10 +49,7 @@ enum
 /* build_search_bar_actions_section:
  * @page: the Search Bar tab's vertical container; must not be NULL.
  *
- * Appends the "Search actions" frame to @page. The frame shows the user's
- * search actions (name + pattern) in a tree-view alongside an Add / Remove /
- * Edit button column; Edit and row-activate open the per-action modal in
- * place of the legacy inline detail panel.
+ * Edit and row activation open the same modal action editor.
  *
  * Initializes the SettingsDialog members m_actions_model, m_actions_view,
  * m_action_add and m_action_remove, and explicitly nulls the legacy
@@ -105,7 +100,6 @@ void SettingsDialog::build_search_bar_actions_section(GtkBox* page)
 	gtk_widget_set_size_request(sw, -1, 160);
 	gtk_grid_attach(actions_grid, sw, 0, 0, 1, 1);
 
-	// Add / Remove / Edit buttons
 	m_action_add = gtk_button_new();
 	gtk_widget_set_tooltip_text(m_action_add, _("Add action"));
 	gtk_container_add(GTK_CONTAINER(m_action_add),
@@ -120,9 +114,7 @@ void SettingsDialog::build_search_bar_actions_section(GtkBox* page)
 	connect(m_action_remove, "clicked",
 		[this](GtkButton*) { remove_action(); });
 
-	// Edit button — the "hamburger" of the actions row; opens the per-
-	// action modal. open-menu-symbolic matches the GTK convention for the
-	// hamburger glyph.
+	// Use the menu glyph for the modal action editor.
 	GtkWidget* edit_btn = gtk_button_new();
 	gtk_widget_set_tooltip_text(edit_btn, _("Edit selected action…"));
 	gtk_container_add(GTK_CONTAINER(edit_btn),
@@ -136,7 +128,6 @@ void SettingsDialog::build_search_bar_actions_section(GtkBox* page)
 			edit_search_action_modal(action);
 		});
 
-	// Double-clicking a row should also open the modal (UX shortcut).
 	connect(m_actions_view, "row-activated",
 		[this](GtkTreeView*, GtkTreePath*, GtkTreeViewColumn*)
 		{
@@ -152,9 +143,8 @@ void SettingsDialog::build_search_bar_actions_section(GtkBox* page)
 	gtk_box_pack_start(actions_box, edit_btn, false, false, 0);
 	gtk_grid_attach(actions_grid, GTK_WIDGET(actions_box), 1, 0, 1, 1);
 
-	// The legacy inline-detail panel is replaced by the modal; keep the
-	// detail entry widgets nullptr so callers that null-guard them stay
-	// safe and the destructor's unused-widget paths remain valid.
+	// Leave inline detail widgets null so cleanup remains safe with modal
+	// editing.
 	m_action_name = nullptr;
 	m_action_pattern = nullptr;
 	m_action_command = nullptr;

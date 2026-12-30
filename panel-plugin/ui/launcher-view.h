@@ -166,10 +166,8 @@ public:
 
 	/* request_content_redraw:
 	 *
-	 * Invalidates the concrete result after model replacement or first
-	 * presentation. Unlike the interaction safeguard, this operation is
-	 * unconditional because opaque and hidden-then-mapped pages require the same
-	 * first-frame guarantee.
+	 * Always redraw after model changes or first presentation, even on
+	 * opaque pages mapped after loading.
 	 */
 	void request_content_redraw()
 	{
@@ -195,11 +193,9 @@ protected:
 		connect(view, "leave-notify-event",
 			[this](GtkWidget*, GdkEvent*) -> gboolean
 			{
-				// NOTE: clears the hover-owned highlight so no row stays
-				// highlighted once the pointer leaves the list (the documented behavior). The
-				// selection is the only painted highlight (pointer prelight is
-				// neutralised in the plugin CSS), so unselecting here leaves
-				// zero highlights from hover.
+				// NOTE: CSS suppresses prelight, so clearing
+				// selection removes the only hover highlight
+				// when the pointer leaves.
 				clear_selection();
 				queue_full_redraw_safeguard();
 				return GDK_EVENT_PROPAGATE;
@@ -221,27 +217,9 @@ protected:
 				return GDK_EVENT_PROPAGATE;
 			});
 
-		// Scroll-reveal safeguard. The discrete scroll-event above only fires for
-		// the mouse wheel; a keyboard Page Up/Down, a scrollbar drag, or kinetic
-		// scrolling moves the viewport without it. The view is a GtkScrollable, so
-		// when it is placed in its scrolled window the scrolled window installs its
-		// own vertical adjustment (notify::vadjustment fires once). Connect that
-		// adjustment's value-changed to the guarded redraw so a pure scroll
-		// that reveals rows — with no selection change — still recomposites the
-		// whole surface, including newly revealed rows.
-		// Opaque list/tree surfaces leave the guard disabled.
-		//
-		// LIFECYCLE: this is the ONE safeguard connection made on an object the
-		// view does not own. The vertical adjustment belongs to the scrolled
-		// window, which is part of the results panel and is reused across menu
-		// rebuilds, so it outlives this LauncherView. Every other safeguard
-		// connection is on the view widget and is torn down with it; this one must
-		// be unbound explicitly, or a later value-changed would invoke
-		// queue_full_redraw_safeguard() → get_widget() on a freed view
-		// (use-after-free, the documented behavior). We therefore track the current adjustment and
-		// our handler id, drop a stale handler whenever GTK swaps the adjustment
-		// (so at most one is ever live), and disconnect on the view widget's own
-		// "destroy" (below) so the handler can never fire after the view is gone.
+		// Translucent rows need repainting even on non-wheel scrolls.
+		// LIFECYCLE: The adjustment can outlive the view. Disconnect
+		// on replacement and view teardown to prevent stale callbacks.
 		connect(view, "notify::vadjustment",
 			[this](GtkWidget* w, GParamSpec*)
 			{
@@ -258,11 +236,8 @@ protected:
 				}
 			});
 
-		// Bind the external-adjustment connection above to the view widget's
-		// lifetime. "destroy" is emitted on the view (during its concrete
-		// destructor's gtk_widget_destroy, while this LauncherView is still alive),
-		// so its Slot is torn down normally and the disconnect runs at exactly the
-		// right moment — before the view is freed, covering the the documented behavior teardown.
+		// Disconnect on widget destruction while the view is still
+		// valid.
 		connect(view, "destroy",
 			[this](GtkWidget*)
 			{
@@ -287,11 +262,8 @@ protected:
 private:
 	/* disconnect_scroll_safeguard:
 	 *
-	 * Disconnects the value-changed handler tracked on the scrolled window's
-	 * vertical adjustment (if any) and clears the tracking members. Idempotent:
-	 * safe to call when nothing is tracked. Invoked when GTK swaps the adjustment
-	 * (so only one handler is ever live) and from the view widget's "destroy" (so
-	 * the handler never outlives the view it would refresh — the documented behavior).
+	 * Release the borrowed adjustment's handler on replacement and view
+	 * destruction. Repeated disconnects are safe.
 	 */
 	void disconnect_scroll_safeguard()
 	{
@@ -307,10 +279,8 @@ private:
 	// so ordinary opaque list/tree views pay nothing.
 	bool m_full_redraw_safeguard = false;
 
-	// The scrolled window's vertical adjustment we hold a value-changed handler
-	// on, plus that handler's id. The adjustment is not owned by this view and
-	// outlives it, so the pair lets us disconnect the handler on adjustment swap
-	// and on view destroy (the documented behavior). Both stay null/0 while nothing is tracked.
+	// The scroller owns this adjustment. Disconnect on replacement or view
+	// destruction. Both fields are clear while unbound.
 	GtkAdjustment* m_scroll_adjustment = nullptr;
 	gulong m_scroll_handler_id = 0;
 
@@ -318,14 +288,9 @@ private:
 	 * @x: pointer x in widget coordinates.
 	 * @y: pointer y in widget coordinates.
 	 *
-	 * Makes the row under a *moving* pointer the single selection (the sole
-	 * painted highlight). When the pointer is over no row the selection is
-	 * cleared. When it is already over the selected row this early-returns,
-	 * which is safe because the hover path always calls set_cursor() AND
-	 * select_path() together: cursor and selection therefore stay coincident,
-	 * so a subsequent arrow press moves relative to the hovered row rather than
-	 * jumping back to a stale keyboard position (the documented behavior, the documented behavior). Called only
-	 * from motion/scroll, so a motionless pointer never re-selects (the documented behavior).
+	 * Move cursor and selection together so arrows continue from the
+	 * hovered row. Clear selection over empty space and ignore stationary
+	 * pointers and already selected rows.
 	 */
 	void select_path_at_pos(int x, int y)
 	{
@@ -336,16 +301,13 @@ private:
 		}
 		else if (!is_path_selected(path))
 		{
-			// Keep cursor == selection: set_cursor moves the GTK cursor
-			// without selecting, select_path then makes that same row the
-			// single selection.
+			// Select explicitly after moving the GTK cursor.
 			set_cursor(path);
 			select_path(path);
 		}
 		gtk_tree_path_free(path);
-		// Recomposite the whole surface on every pointer move/wheel while
-		// guarded, so a sweep or wheel that changes (or clears) the hovered row
-		// leaves no trailing highlight; a no-op on ordinary opaque surfaces.
+		// Redraw translucent views after hover changes to erase
+		// trails.
 		queue_full_redraw_safeguard();
 	}
 };

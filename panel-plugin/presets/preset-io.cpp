@@ -204,7 +204,6 @@ ImportResult WhiskerMenu::import_user_preset(const std::string& file_path,
 {
 	ImportResult result;
 
-	// Step 1: parse file
 	GKeyFile* kf = g_key_file_new();
 	GError* err = nullptr;
 	if (!g_key_file_load_from_file(kf, file_path.c_str(), G_KEY_FILE_NONE, &err))
@@ -216,7 +215,6 @@ ImportResult WhiskerMenu::import_user_preset(const std::string& file_path,
 		return result;
 	}
 
-	// Step 2: required sections
 	if (!g_key_file_has_group(kf, "Preset") || !g_key_file_has_group(kf, "Settings"))
 	{
 		result.status = ImportStatus::MissingSection;
@@ -233,10 +231,8 @@ ImportResult WhiskerMenu::import_user_preset(const std::string& file_path,
 		return result;
 	}
 
-	// Step 3: required keys. supported behavior: only the preset identity (Name) is required.
-	// SchemaVersion is advisory — a missing version is assumed current and a newer
-	// version is accepted best-effort; neither is grounds for rejection. Per-key
-	// validation in Step 5 still drops any value that does not fit the schema.
+	// Only Name is required. Treat missing versions as current and
+	// validate newer presets key by key.
 	if (!g_key_file_has_key(kf, "Preset", "Name", nullptr))
 	{
 		result.status = ImportStatus::MissingKey;
@@ -252,7 +248,6 @@ ImportResult WhiskerMenu::import_user_preset(const std::string& file_path,
 	g_free(name_raw);
 	result.display_name = display_name;
 
-	// Step 4: conflict check (skip when overwriting explicitly)
 	if (overwrite_uuid.empty())
 	{
 		for (int i = 0; i < PRESET_BUILTIN_COUNT; ++i)
@@ -278,7 +273,6 @@ ImportResult WhiskerMenu::import_user_preset(const std::string& file_path,
 		}
 	}
 
-	// Step 5: parse [Settings] with per-key validation
 	PresetValueMap values;
 	gsize nkeys = 0;
 	gchar** keys = g_key_file_get_keys(kf, "Settings", &nkeys, nullptr);
@@ -346,7 +340,6 @@ ImportResult WhiskerMenu::import_user_preset(const std::string& file_path,
 
 	g_key_file_free(kf);
 
-	// Step 6: write to Xfconf
 	XfconfChannel* ch = settings.channel;
 
 	std::string uuid;
@@ -358,7 +351,6 @@ ImportResult WhiskerMenu::import_user_preset(const std::string& file_path,
 	}
 	else
 	{
-		// Generate new uuid
 		gchar buf[17];
 		g_snprintf(buf, sizeof(buf), "%08x%08x", g_random_int(), g_random_int());
 		uuid = buf;
@@ -441,12 +433,8 @@ static bool parse_preset_file_internal(const std::string& path, LayoutPreset& ou
 		return false;
 	}
 
-	// supported behavior: SchemaVersion is advisory for seeded files. A missing version is
-	// assumed current and a newer version is accepted best-effort, so a future
-	// package shipping a newer built-in preset file is not silently dropped. The
-	// per-key validation below still discards any value that does not fit the
-	// known schema, so leniency tolerates shape differences without admitting
-	// corrupt values.
+	// Accept future seeds and assume the current schema for unversioned
+	// ones. Validate individual values below.
 	if (g_key_file_has_key(kf, "Preset", "SchemaVersion", nullptr))
 	{
 		GError* verr = nullptr;
@@ -587,8 +575,8 @@ static bool parse_preset_file_internal(const std::string& path, LayoutPreset& ou
  * @user_dir:   path to the user-writable preset directory.
  *
  * Walks system_dir then user_dir, parsing every .meowpreset file. Entries
- * with the same id are deduplicated: user_dir wins (supported behavior). Files that
- * fail validation are silently skipped — no error dialog, no crash (supported behavior).
+ * with the same id are deduplicated: user_dir wins. Files that
+ * fail validation are silently skipped — no error dialog, no crash.
  *
  * Returns: list of successfully parsed LayoutPreset objects; may be empty.
  */

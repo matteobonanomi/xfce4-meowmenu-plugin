@@ -192,7 +192,6 @@ void ApplicationsPage::set_default_heading(bool visible)
 GtkTreeModel* ApplicationsPage::create_launcher_model(
 		const StringList& desktop_ids) const
 {
-	// Create new model for treeview
 	GtkListStore* store = gtk_list_store_new(
 			LauncherView::N_COLUMNS,
 			G_TYPE_ICON,
@@ -258,7 +257,6 @@ void ApplicationsPage::show_category(GtkToggleButton* togglebutton, std::vector<
 		return;
 	}
 
-	// Apply filter
 	Category* category = m_categories[index];
 	get_view()->unset_model();
 	get_view()->set_fixed_height_mode(!category->has_separators());
@@ -287,12 +285,10 @@ void ApplicationsPage::invalidate()
 
 bool ApplicationsPage::load()
 {
-	// Check if already loaded
 	if (m_status == LoadStatus::Done)
 	{
 		return true;
 	}
-	// Check if currently loading
 	else if (m_status != LoadStatus::Invalid)
 	{
 		return false;
@@ -411,14 +407,12 @@ void ApplicationsPage::clear()
 	// through layout, mode-switch, focus, or width-measurement code.
 	get_window()->detach_categories();
 
-	// Free categories
 	for (auto category : m_categories)
 	{
 		delete category;
 	}
 	m_categories.clear();
 
-	// Free menu items
 	get_window()->unset_items();
 	get_view()->unset_model();
 
@@ -428,14 +422,12 @@ void ApplicationsPage::clear()
 	}
 	m_items.clear();
 
-	// Free menu
 	if (G_LIKELY(m_garcon_menu))
 	{
 		g_object_unref(m_garcon_menu);
 		m_garcon_menu = nullptr;
 	}
 
-	// Free settings menu
 	if (G_LIKELY(m_garcon_settings_menu))
 	{
 		g_object_unref(m_garcon_settings_menu);
@@ -454,7 +446,6 @@ void ApplicationsPage::clear()
  */
 void ApplicationsPage::load_garcon_menus(ApplicationCandidate& candidate)
 {
-	// Create menu
 	if (m_settings->custom_menu_file.empty())
 	{
 		candidate.menu = garcon_menu_new_applications();
@@ -464,7 +455,6 @@ void ApplicationsPage::load_garcon_menus(ApplicationCandidate& candidate)
 		candidate.menu = garcon_menu_new_for_path(m_settings->custom_menu_file);
 	}
 
-	// Load menu
 	if (candidate.menu && !garcon_menu_load(candidate.menu, nullptr, nullptr))
 	{
 		g_object_unref(candidate.menu);
@@ -477,13 +467,11 @@ void ApplicationsPage::load_garcon_menus(ApplicationCandidate& candidate)
 	}
 	candidate.source_loaded = true;
 
-	// Create settings menu
 	gchar* path = xfce_resource_lookup(XFCE_RESOURCE_CONFIG, "menus/xfce-settings-manager.menu");
 	candidate.settings_menu = garcon_menu_new_for_path(
 			path ? path : SETTINGS_MENUFILE);
 	g_free(path);
 
-	// Load settings menu
 	if (candidate.settings_menu
 			&& !garcon_menu_load(candidate.settings_menu, nullptr, nullptr))
 	{
@@ -529,7 +517,6 @@ void ApplicationsPage::populate_candidate(ApplicationCandidate& candidate)
 		}
 	}
 
-	// Sort items and categories
 	if (m_settings->view_mode != Settings::ViewAsTree)
 	{
 		for (auto category : candidate.categories)
@@ -589,11 +576,9 @@ void ApplicationsPage::publish_candidate(ApplicationCandidate& candidate)
 
 	m_categories.front()->set_button(get_button());
 
-	// Set all applications category
 	get_view()->set_fixed_height_mode(true);
 	get_view()->set_model(m_categories.front()->get_model());
 
-	// Add buttons for categories
 	std::vector<CategoryButton*> category_buttons;
 	const auto size = m_categories.size();
 	for (decltype(m_categories.size()) i = 1; i < size; ++i)
@@ -629,29 +614,24 @@ bool ApplicationsPage::load_menu(ApplicationCandidate& candidate,
 {
 	bool has_children = false;
 
-	// Add menu elements
 	GList* elements = garcon_menu_get_elements(menu);
 	for (GList* li = elements; li; li = li->next)
 	{
-		// Add menu item
 		if (GARCON_IS_MENU_ITEM(li->data))
 		{
 			GarconMenuItem* menuitem = GARCON_MENU_ITEM(li->data);
 
-			// Listen for changes
 			connect(menuitem, "changed",
 				[this](GarconMenuItem*)
 				{
 					invalidate();
 				});
 
-			// Skip hidden items
 			if (!garcon_menu_element_get_visible(GARCON_MENU_ELEMENT(menuitem)))
 			{
 				continue;
 			}
 
-			// Create launcher
 			std::string desktop_id(garcon_menu_item_get_desktop_id(menuitem));
 			auto iter = candidate.items.find(desktop_id);
 			if (iter == candidate.items.end())
@@ -660,7 +640,6 @@ bool ApplicationsPage::load_menu(ApplicationCandidate& candidate,
 						new Launcher(m_settings, menuitem)).first;
 			}
 
-			// Add launcher to current category
 			if (parent_category)
 			{
 				parent_category->append_item(iter->second);
@@ -668,24 +647,20 @@ bool ApplicationsPage::load_menu(ApplicationCandidate& candidate,
 
 			has_children = true;
 		}
-		// Add separator
 		else if (GARCON_IS_MENU_SEPARATOR(li->data) && load_hierarchy && parent_category)
 		{
 			parent_category->append_separator();
 		}
-		// Add submenu
 		else if (GARCON_IS_MENU(li->data))
 		{
 			GarconMenu* submenu = GARCON_MENU(li->data);
 
-			// Skip hidden categories
 			GarconMenuDirectory* directory = garcon_menu_get_directory(submenu);
 			if (directory && !garcon_menu_directory_get_visible(directory))
 			{
 				continue;
 			}
 
-			// Create category
 			Category* category = nullptr;
 			if (!load_hierarchy && parent_category)
 			{
@@ -696,7 +671,6 @@ bool ApplicationsPage::load_menu(ApplicationCandidate& candidate,
 				category = new Category(m_settings, &m_category_activation, submenu);
 			}
 
-			// Populate category
 			if (load_menu(candidate, submenu, category, load_hierarchy))
 			{
 				if (!parent_category)
@@ -710,7 +684,6 @@ bool ApplicationsPage::load_menu(ApplicationCandidate& candidate,
 
 				has_children = true;
 			}
-			// Remove empty categories
 			else if (category != parent_category)
 			{
 				delete category;

@@ -20,7 +20,7 @@
  *       SchemaVersion must be accepted best-effort rather than skipped.
  *
  * If xfconfd or dbus-daemon is unavailable the test prints a TAP SKIP and
- * returns 0. The project CI containers ship xfconfd, so the assertions run.
+ * returns 77. The project CI containers ship xfconfd, so the assertions run.
  */
 
 #include "presets/preset.h"
@@ -28,6 +28,9 @@
 #include "launcher/favorite-projection.h"
 #include "settings-defaults.h"
 #include "private-xfconf-fixture.h"
+#include "support/xfconf-xml.h"
+
+using namespace meowmenu_test;
 
 #include <gio/gio.h>
 #include <glib.h>
@@ -63,7 +66,7 @@ bool fixture_up()
 	GError* err = nullptr;
 	if (!xfconf_init(&err))
 	{
-		std::printf("# SKIP: xfconf_init failed: %s\n", err ? err->message : "(no error)");
+		std::printf("xfconf_init failed: %s\n", err ? err->message : "(no error)");
 		g_clear_error(&err);
 		return false;
 	}
@@ -109,234 +112,6 @@ const WhiskerMenu::LayoutPreset* find_in(const std::vector<WhiskerMenu::LayoutPr
 		if (p.id == id)
 			return &p;
 	return nullptr;
-}
-
-struct FixtureNode
-{
-	std::string path;
-	std::string type;
-	GPtrArray* values = nullptr;
-};
-
-struct FixtureLoader
-{
-	XfconfChannel* channel;
-	std::vector<FixtureNode> nodes;
-};
-
-const char* attribute_value(const gchar** names, const gchar** values,
-	const char* wanted)
-{
-	if (!names || !values)
-		return nullptr;
-	for (int i = 0; names[i] && values[i]; ++i)
-		if (std::strcmp(names[i], wanted) == 0)
-			return values[i];
-	return nullptr;
-}
-
-GValue* fixture_value(const char* type, const char* value)
-{
-	GValue* result = g_new0(GValue, 1);
-	if (g_strcmp0(type, "string") == 0)
-	{
-		g_value_init(result, G_TYPE_STRING);
-		g_value_set_string(result, value ? value : "");
-	}
-	else if (g_strcmp0(type, "int") == 0)
-	{
-		g_value_init(result, G_TYPE_INT);
-		g_value_set_int(result, static_cast<int>(g_ascii_strtoll(value, nullptr, 10)));
-	}
-	else if (g_strcmp0(type, "bool") == 0)
-	{
-		g_value_init(result, G_TYPE_BOOLEAN);
-		g_value_set_boolean(result, g_strcmp0(value, "true") == 0);
-	}
-	else
-	{
-		g_free(result);
-		return nullptr;
-	}
-	return result;
-}
-
-void fixture_start_element(GMarkupParseContext*, const gchar* element,
-	const gchar** names, const gchar** values, gpointer user_data, GError** error)
-{
-	FixtureLoader* loader = static_cast<FixtureLoader*>(user_data);
-	if (std::strcmp(element, "property") == 0)
-	{
-		const char* name = attribute_value(names, values, "name");
-		const char* type = attribute_value(names, values, "type");
-		if (!name || !type)
-		{
-			g_set_error(error, G_MARKUP_ERROR, G_MARKUP_ERROR_INVALID_CONTENT,
-				"property requires name and type");
-			return;
-		}
-
-		FixtureNode node;
-		node.path = loader->nodes.empty()
-			? "/" + std::string(name)
-			: loader->nodes.back().path + "/" + name;
-		node.type = type;
-		if (node.type == "array")
-			node.values = g_ptr_array_new();
-		loader->nodes.push_back(node);
-
-		const char* value = attribute_value(names, values, "value");
-		GValue* scalar = fixture_value(type, value);
-		if (scalar)
-		{
-			xfconf_channel_set_property(loader->channel,
-				loader->nodes.back().path.c_str(), scalar);
-			g_value_unset(scalar);
-			g_free(scalar);
-		}
-	}
-	else if (std::strcmp(element, "value") == 0)
-	{
-		if (loader->nodes.empty() || !loader->nodes.back().values)
-		{
-			g_set_error(error, G_MARKUP_ERROR, G_MARKUP_ERROR_INVALID_CONTENT,
-				"value outside array property");
-			return;
-		}
-		GValue* value = fixture_value(attribute_value(names, values, "type"),
-			attribute_value(names, values, "value"));
-		if (!value)
-		{
-			g_set_error(error, G_MARKUP_ERROR, G_MARKUP_ERROR_UNKNOWN_ATTRIBUTE,
-				"unsupported fixture value type");
-			return;
-		}
-		g_ptr_array_add(loader->nodes.back().values, value);
-	}
-}
-
-void fixture_end_element(GMarkupParseContext*, const gchar* element,
-	gpointer user_data, GError**)
-{
-	FixtureLoader* loader = static_cast<FixtureLoader*>(user_data);
-	if (std::strcmp(element, "property") != 0 || loader->nodes.empty())
-		return;
-	FixtureNode& node = loader->nodes.back();
-	if (node.values)
-	{
-		xfconf_channel_set_arrayv(loader->channel, node.path.c_str(), node.values);
-		xfconf_array_free(node.values);
-	}
-	loader->nodes.pop_back();
-}
-
-/* load_xfconf_fixture:
- * @channel: base-less private Xfconf channel receiving the fixture.
- * @path: absolute path to an xfconf-query-compatible XML snapshot.
- *
- * Loads scalar and array properties through the real Xfconf API. Parent
- * properties only provide paths; the private daemon owns the resulting typed
- * values exactly as it would after an xfconf-query import.
- */
-void load_xfconf_fixture(XfconfChannel* channel, const char* path)
-{
-	gchar* xml = nullptr;
-	gsize length = 0;
-	GError* error = nullptr;
-	assert(g_file_get_contents(path, &xml, &length, &error));
-	assert(error == nullptr);
-
-	FixtureLoader loader = { channel, {} };
-	const GMarkupParser parser = {
-		fixture_start_element,
-		fixture_end_element,
-		nullptr,
-		nullptr,
-		nullptr,
-	};
-	GMarkupParseContext* context = g_markup_parse_context_new(&parser,
-		G_MARKUP_TREAT_CDATA_AS_TEXT, &loader, nullptr);
-	assert(g_markup_parse_context_parse(context, xml, length, &error));
-	assert(g_markup_parse_context_end_parse(context, &error));
-	assert(error == nullptr);
-	assert(loader.nodes.empty());
-	g_markup_parse_context_free(context);
-	g_free(xml);
-}
-
-std::string value_text(const GValue* value)
-{
-	if (G_VALUE_HOLDS_STRING(value))
-		return "s:" + std::string(g_value_get_string(value));
-	if (G_VALUE_HOLDS_INT(value))
-		return "i:" + std::to_string(g_value_get_int(value));
-	if (G_VALUE_HOLDS_BOOLEAN(value))
-		return g_value_get_boolean(value) ? "b:true" : "b:false";
-	if (G_VALUE_HOLDS(value, G_TYPE_PTR_ARRAY))
-	{
-		std::string result = "a:[";
-		const GPtrArray* values = static_cast<const GPtrArray*>(g_value_get_boxed(value));
-		for (guint i = 0; values && i < values->len; ++i)
-		{
-			if (i)
-				result += ",";
-			result += value_text(static_cast<const GValue*>(g_ptr_array_index(values, i)));
-		}
-		return result + "]";
-	}
-	gchar* rendered = g_strdup_value_contents(value);
-	const std::string result = rendered ? rendered : "";
-	g_free(rendered);
-	return result;
-}
-
-std::vector<std::string> property_snapshot(XfconfChannel* channel,
-	const std::vector<std::string>& prefixes = {})
-{
-	std::vector<std::string> result;
-	GHashTable* properties = xfconf_channel_get_properties(channel, nullptr);
-	if (!properties)
-		return result;
-	GHashTableIter iter;
-	gpointer key = nullptr;
-	gpointer value = nullptr;
-	g_hash_table_iter_init(&iter, properties);
-	while (g_hash_table_iter_next(&iter, &key, &value))
-	{
-		const std::string path(static_cast<const gchar*>(key));
-		bool selected = prefixes.empty();
-		for (const std::string& prefix : prefixes)
-			selected = selected || path.find(prefix) != std::string::npos;
-		if (selected)
-			result.push_back(path + "=" + value_text(static_cast<const GValue*>(value)));
-	}
-	g_hash_table_unref(properties);
-	std::sort(result.begin(), result.end());
-	return result;
-}
-
-std::vector<std::string> durable_snapshot(XfconfChannel* channel)
-{
-	return property_snapshot(channel, {
-		"/favorites", "/recent", "/search/", "/search-actions",
-		"/usage/", "/command-", "/show-command-", "/presets/",
-		"/migration/composition-reset-",
-	});
-}
-
-std::vector<std::string> string_array(XfconfChannel* channel, const char* key)
-{
-	std::vector<std::string> result;
-	GPtrArray* values = xfconf_channel_get_arrayv(channel, key);
-	for (guint i = 0; values && i < values->len; ++i)
-	{
-		const GValue* value = static_cast<const GValue*>(g_ptr_array_index(values, i));
-		if (G_VALUE_HOLDS_STRING(value))
-			result.emplace_back(g_value_get_string(value));
-	}
-	if (values)
-		xfconf_array_free(values);
-	return result;
 }
 
 void set_string_array(XfconfChannel* channel, const char* key,
@@ -452,6 +227,13 @@ void test_enumerate_surfaces_saved_uuid()
 	const WhiskerMenu::LayoutPreset* byid = WhiskerMenu::find_preset_by_id(uuid);
 	assert(byid != nullptr);
 	assert(byid->id == uuid);
+
+	// Re-reading the cache must preserve the layout and its identity.
+	const auto& refreshed = WhiskerMenu::enumerate_user_presets(ch);
+	const auto* saved = find_in(refreshed, uuid);
+	assert(saved && saved->display_name == "My Layout");
+	assert(saved->values.at("corner-radius").i == 7);
+	assert(saved->values.at("sidebar-position").s == "right");
 
 	g_object_unref(ch);
 }
@@ -597,36 +379,9 @@ void test_seeded_file_localization_provenance()
 	g_free(user_template);
 }
 
-/* test_upgrade_baseline_enumeration_is_idempotent:
- *
- * A saved custom preset representing the 0.8.0 upgrade baseline must retain
- * its identity and values across repeated reads, matching the second-pass
- * migration check in the release walkthrough.
- */
-void test_upgrade_baseline_enumeration_is_idempotent()
-{
-	XfconfChannel* ch = fresh_channel();
-	const std::string uuid = "rc-upgrade-baseline";
-	seed_saved_preset(ch, uuid, "RC Upgrade Baseline");
-
-	for (int pass = 0; pass < 2; ++pass)
-	{
-		const auto& presets = WhiskerMenu::enumerate_user_presets(ch);
-		const WhiskerMenu::LayoutPreset* preset = find_in(presets, uuid);
-		assert(preset != nullptr);
-		assert(preset->display_name == "RC Upgrade Baseline");
-		assert(preset->values.at("corner-radius").i == 7);
-		assert(preset->values.at("sidebar-position").s == "right");
-	}
-
-	g_object_unref(ch);
-}
-
 // ---------------------------------------------------------------------------
-// runtime implementation: reset-to-defaults scope (supported behavior).
-// The "Reset to defaults" control must clear every non-preset property while
-// preserving saved user presets under /presets/<uuid>/. The live plugin's
-// channel is property-base-anchored, and get_properties() returns FULL paths
+// Reset preserves saved presets. On a property-base channel the property
+// enumeration returns absolute paths
 // that embed that base; reset_property() on a based channel expects a
 // base-relative path, so a full path double-prefixes and silently no-ops. This
 // locks the full-path/base-relative regression the same way the enumerate test
@@ -767,7 +522,7 @@ void test_rc1_upgrade_preserves_durable_families()
 	g_free(name_raw);
 
 	XfconfChannel* root = xfconf_channel_new(name.c_str());
-	load_xfconf_fixture(root, MEOWMENU_RC_UPGRADE_FIXTURE);
+	assert(load_xfconf_fixture(root, MEOWMENU_RC_UPGRADE_FIXTURE));
 	XfconfChannel* channel = xfconf_channel_new_with_property_base(name.c_str(),
 		base.c_str());
 	const std::vector<std::string> durable_before = durable_snapshot(channel);
@@ -804,7 +559,7 @@ void test_affected_upgrade_preserves_survivors_and_inert_markers()
 	g_free(name_raw);
 
 	XfconfChannel* root = xfconf_channel_new(name.c_str());
-	load_xfconf_fixture(root, MEOWMENU_AFFECTED_UPGRADE_FIXTURE);
+	assert(load_xfconf_fixture(root, MEOWMENU_AFFECTED_UPGRADE_FIXTURE));
 	XfconfChannel* channel = xfconf_channel_new_with_property_base(name.c_str(),
 		base.c_str());
 	const std::vector<std::string> before = property_snapshot(channel);
@@ -945,7 +700,7 @@ static int run_preset_tests(int, char**)
 	if (!fixture_up())
 	{
 		fixture_down();
-		return 77;
+		return 1;
 	}
 
 	test_enumerate_surfaces_saved_uuid();
@@ -953,7 +708,6 @@ static int run_preset_tests(int, char**)
 	test_panel_registration_is_not_fresh_profile_state();
 	test_enumerate_drops_missing_display_name();
 	test_enumerate_name_falls_back_to_display_name();
-	test_upgrade_baseline_enumeration_is_idempotent();
 	test_reset_preserves_presets_clears_rest();
 	test_fresh_channel_has_no_legacy_reset_markers();
 	test_complete_profile_state_matrix();

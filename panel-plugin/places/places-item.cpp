@@ -92,7 +92,7 @@ PlacesItem::PlacesItem(GFile* file, bool is_favourite) :
 	gchar* escaped = g_markup_escape_text(label, -1);
 	if (m_exists)
 	{
-		// The shared tree-view renders COLUMN_TEXT as Pango markup.
+		// Escape visible strings because the tree renders markup.
 		m_display_markup = escaped ? escaped : "";
 		set_tooltip(path ? path : m_uri.c_str());
 	}
@@ -332,10 +332,9 @@ void PlacesItem::execute(GdkScreen* screen, GtkWidget* parent,
  * @parent: a widget in the Places page used to parent the failure dialog; may
  *          be nullptr (the dialog is then unparented).
  *
- * Executes local executable files according to fresh permissions and content
- * metadata, requiring a choice for scripts. Other files and folders use the
- * system-default handler via GIO; folders retain the Xfce FileManager fallback.
- * On failure exactly one error dialog names the item and underlying reason.
+ * Recheck permissions and type before execution. Prompt for scripts. Use GIO
+ * otherwise, with Xfce fallback for folders. Report failures once with item
+ * and reason.
  *
  * NOTE: the caller dispatches this before closing the menu so the item is not
  * freed mid-open; see PlacesPage::on_row_activated().
@@ -417,7 +416,7 @@ void PlacesItem::open(GdkScreen* screen, GtkWidget* parent)
 		g_free(path);
 	}
 
-	// the documented behavior: exactly one dialog, naming the item with a legible reason.
+	// exactly one dialog, naming the item with a legible reason.
 	gchar* message = build_open_error_message(error, get_text());
 	GtkWindow* window = parent
 			? GTK_WINDOW(gtk_widget_get_toplevel(parent)) : nullptr;
@@ -433,9 +432,7 @@ void PlacesItem::open(GdkScreen* screen, GtkWidget* parent)
  * @parent: accepted so the Places open paths share a uniform (screen, parent)
  *          signature; this path shows no dialog of its own, so it is unused.
  *
- * Opens the item's parent folder with the default handler. the documented behavior: when the
- * item has no parent (e.g. a filesystem root) this is a defined silent no-op,
- * and a failed launch is intentionally not reported — never a blank dialog.
+ * Open the parent silently. Ignore missing parents and launch failures.
  */
 void PlacesItem::open_containing(GdkScreen* screen, GtkWidget* /*parent*/)
 {
@@ -446,7 +443,7 @@ void PlacesItem::open_containing(GdkScreen* screen, GtkWidget* /*parent*/)
 	GFile* parent_dir = g_file_get_parent(m_file);
 	if (!parent_dir)
 	{
-		// Defined no-op: no parent to open (the documented behavior). Never a blank dialog.
+		// Defined no-op: no parent to open. Never a blank dialog.
 		return;
 	}
 	gchar* uri = g_file_get_uri(parent_dir);
@@ -454,7 +451,7 @@ void PlacesItem::open_containing(GdkScreen* screen, GtkWidget* /*parent*/)
 	{
 		GdkAppLaunchContext* ctx = gdk_display_get_app_launch_context(
 				gdk_screen_get_display(screen ? screen : gdk_screen_get_default()));
-		// NOTE: launch result is intentionally ignored — the documented behavior defines this as
+		// NOTE: launch result is intentionally ignored — this is
 		// a silent no-op on failure rather than an error dialog.
 		g_app_info_launch_default_for_uri(uri, G_APP_LAUNCH_CONTEXT(ctx), nullptr);
 		if (ctx) g_object_unref(ctx);
@@ -545,7 +542,7 @@ void PlacesItem::open_with(GtkWidget* parent)
 
 	if (launch_failed)
 	{
-		// the documented behavior: a failed launch is explained, not silently swallowed.
+		// a failed launch is explained, not silently swallowed.
 		gchar* message = build_open_error_message(error, get_text());
 		xfce_dialog_show_error(
 				parent ? GTK_WINDOW(gtk_widget_get_toplevel(parent)) : nullptr,

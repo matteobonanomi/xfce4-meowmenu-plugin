@@ -28,10 +28,8 @@ namespace
  * @workarea: the monitor's usable size on this axis; <= 0 means "no
  *            constraint" (the monitor could not be resolved).
  *
- * Returns the largest size <= @desired that still leaves a small edge margin
- * inside @workarea. Shrink-only: when @desired already fits, it is returned
- * unchanged, so the standard-DPI layout never moves. The result is floored at
- * 1 so a tiny or garbage work area can never collapse the window to zero.
+ * Keep an edge margin without enlarging @desired. Even tiny work areas retain
+ * one pixel.
  */
 int clamp_axis(int desired, int workarea)
 {
@@ -62,10 +60,7 @@ void clamp_default_size(int desired_w, int desired_h,
 }
 
 /* centered_origin:
- * See window-size-clamp.h for the full contract. The position is recomputed
- * from the (clamped) size and the monitor every call — it is never derived
- * from a prior position or a drag delta — which is what guarantees the centre
- * stays fixed during an interactive resize (the documented behavior).
+ * Recompute from monitor geometry on each resize to prevent drift.
  */
 void centered_origin(const GdkRectangle& monitor, int win_w, int win_h,
                      int* out_x, int* out_y)

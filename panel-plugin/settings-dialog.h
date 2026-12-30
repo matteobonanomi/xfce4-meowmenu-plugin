@@ -97,15 +97,9 @@ private:
 	void build_search_bar_aliases_section(GtkBox* page);
 	void build_search_bar_actions_section(GtkBox* page);
 
-	// Layout-mode-driven live sensitivity (supported behavior / behavior table).
-	// The five matrix controls (width/height/gap/corner-radius/full-screen
-	// opacity) register a (widget, LayoutControl) pair in m_layout_controls;
-	// apply_layout_mode_sensitivity() drives them through the pure
-	// control_enabled() matrix. The two legacy vectors carry the remaining
-	// out-of-matrix per-region opacity controls (sidebar / results-view tabs),
-	// which are enabled in both windowed modes and greyed in full-screen. The
-	// shared handler in install_layout_mode_handler() refreshes all of them on
-	// every layout-mode change.
+	// Refresh registered controls through control_enabled() on every mode
+	// change. Sidebar and results opacity follow separate rules in
+	// windowed modes.
 	void install_layout_mode_handler();
 	void apply_layout_mode_sensitivity();
 	void mirror_menu_size_property(const gchar* property, const GValue* value);
@@ -137,12 +131,8 @@ private:
 	GtkWidget* m_item_icon_size = nullptr;
 
 public:
-	// Preset hub. The selector is a model-driven GtkComboBox (not the convenience
-	// GtkComboBoxText) so each row can carry its own Pango weight/style: built-ins
-	// render bold, saved customs standard, and the transient "Unsaved custom"
-	// placeholder italic. m_preset_model is the backing store; its columns are
-	// indexed by the PresetCol enum below. The enum is public so the file-local
-	// model helpers in settings-dialog.cpp can name the columns.
+	// Expose model columns to dialog helpers. Built-ins use bold, custom
+	// presets normal weight and unsaved changes italics.
 	enum PresetCol
 	{
 		PRESET_COL_ID = 0,     // G_TYPE_STRING — selection key (gtk_combo_box_set_active_id)
@@ -167,23 +157,21 @@ private:
 	// Dialog-wide "programmatic update in progress" guard. Set for the whole
 	// sync_preset_widgets() body (and the combo rebuild) so every widget signal
 	// handler early-returns before writing Settings — the cascade of set_active
-	// calls during a preset switch cannot write a divergent value back (supported behavior).
+	// calls during a preset switch cannot write a divergent value back.
 	bool m_programmatic_update = false;
 
 	// Last preset id applied via the combo. Tracked so re-applying the active
-	// preset behaves as "reset to this preset" (supported behavior).
+	// preset behaves as "reset to this preset".
 	std::string m_last_applied_preset_id;
 
 	// Live sensitivity recompute hooks owned by the Places / Sidebar tab
 	// builders. Invoked at the end of sync_preset_widgets() so a preset switch
 	// refreshes every dependent control's enabled/greyed state across all tabs
-	// without a dialog reopen (supported behavior).
+	// without a dialog reopen.
 	std::function<void()> m_places_refresh_sensitivity;
 	std::function<void()> m_sidebar_apply_sub_enable;
 
-	// Switches owned by the Places / Sidebar tabs, driven during preset sync so
-	// the "Enable Places" and "Enable sidebar" controls follow the active preset
-	// (supported behavior).
+	// Sync switches owned by Places and Sidebar after preset changes.
 	GtkWidget* m_places_enabled_switch = nullptr;
 	GtkWidget* m_enable_sidebar_switch = nullptr;
 
@@ -196,7 +184,6 @@ private:
 	GdkScreen* m_composited_screen = nullptr;
 	gulong m_composited_changed_slot = 0;
 
-	// Appearance customization (runtime implementation)
 	GtkWidget* m_corner_radius = nullptr;
 	GtkWidget* m_menu_opacity = nullptr;
 	GtkWidget* m_sidebar_position_combo = nullptr;
@@ -204,13 +191,11 @@ private:
 	GtkWidget* m_show_profile = nullptr;
 	GtkWidget* m_show_session = nullptr;
 
-	// Behavior layout (runtime implementation)
 	GtkWidget* m_panel_gap = nullptr;
 	GtkWidget* m_layout_mode_combo = nullptr;
 	GtkWidget* m_grid_density_combo = nullptr;
 	GtkWidget* m_grid_section = nullptr;
 
-	// Layout
 	GtkWidget* m_profile_shape = nullptr;
 	GtkWidget* m_profile_shape_label = nullptr;
 	GtkWidget* m_menu_width = nullptr;
@@ -237,26 +222,21 @@ private:
 	GtkWidget* m_calculator_result_font_size_label = nullptr;
 	GtkWidget* m_calculator_max_decimal_places_label = nullptr;
 
-	// Behavior
 	GtkWidget* m_hover_switch_category = nullptr;
 	GtkWidget* m_stay_on_focus_out = nullptr;
 	GtkWidget* m_sort_categories = nullptr;
 
-	// Default Display
 	GtkWidget* m_display_favorites = nullptr;
 	GtkWidget* m_display_recent = nullptr;
 	GtkWidget* m_display_applications = nullptr;
 
-	// Recently Used
 	GtkWidget* m_remember_favorites = nullptr;
 	GtkWidget* m_recent_items_max = nullptr;
 
-	// Session Commands
 	GtkWidget* m_confirm_session_command = nullptr;
 
 	std::vector<CommandEdit*> m_commands;
 
-	// Search Actions
 	GtkTreeView* m_actions_view = nullptr;
 	GtkListStore* m_actions_model = nullptr;
 	GtkWidget* m_action_add = nullptr;
@@ -266,7 +246,6 @@ private:
 	GtkWidget* m_action_command = nullptr;
 	GtkWidget* m_action_regex = nullptr;
 
-	// Search Ranking 2.0 tab
 	GtkWidget* m_fuzzy_enabled = nullptr;
 	GtkWidget* m_fuzzy_threshold = nullptr;
 	GtkWidget* m_favorites_boost_enabled = nullptr;

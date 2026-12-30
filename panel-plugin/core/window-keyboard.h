@@ -144,10 +144,8 @@ bool target_is_eligible(const FocusTarget& target, MenuState state);
  * @targets: candidates collected for this event.
  * @rtl: whether horizontal visual tie order is reversed.
  *
- * Scores only targets strictly ahead of the origin by forward separation,
- * perpendicular alignment, visual row order, physical leading-to-trailing
- * order, and finally the supplied stable ordinal. Returns NO_TARGET when no
- * candidate is usable in the pressed half-plane.
+ * Rank forward candidates by distance, alignment, row, physical order and
+ * stable ordinal. Use NO_TARGET for an empty half-plane.
  */
 std::size_t choose_spatial_target(const NavigationRect& origin,
 		PhysicalDirection direction,

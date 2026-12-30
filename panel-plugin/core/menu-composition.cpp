@@ -56,8 +56,7 @@ void append_logical_slots(std::vector<MenuSlot>& target,
  * @out: composition whose row visibility and horizontal edge are resolved.
  * @input: current Docked or Centered inputs.
  *
- * Produces the complete vertical order, including the bottommost shared row
- * used when Session is present without a sidebar.
+ * Place Session in the shared bottom row when the sidebar is hidden.
  */
 void resolve_windowed_bands(MenuComposition& out,
 		const MenuCompositionInput& input)

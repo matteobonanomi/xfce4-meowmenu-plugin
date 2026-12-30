@@ -92,9 +92,7 @@ enum class MenuSurfaceRole
 
 /* MenuCompositionInput:
  *
- * One immutable snapshot of stored layout intent and current action
- * availability. The resolver clamps action availability to a present/absent
- * decision and does not mutate persistent settings.
+ * Snapshot settings and action presence without writing back derived state.
  */
 struct MenuCompositionInput
 {
@@ -110,12 +108,7 @@ struct MenuCompositionInput
 
 /* MenuComposition:
  *
- * Complete GTK-independent instructions for one menu layout pass. Slot lists
- * are stored in physical left-to-right order; logical leading/trailing roles
- * are mirrored by the resolver for right-to-left interfaces. Explicit Left
- * and Right sidebars remain on their selected physical sides. SidebarReserve
- * is a non-interactive header column used only above a visible windowed
- * vertical sidebar when Profile is hidden.
+ * Resolve slot order and visibility together before touching GTK.
  */
 struct MenuComposition
 {
@@ -200,16 +193,10 @@ MenuComposition meow_resolve_menu_composition(const MenuCompositionInput& input)
  * @horizontal: allocated Horizontal navigation in launcher coordinates.
  * @secondary: allocated Apps/Places and Session row in launcher coordinates.
  *
- * Extends semantic Chrome through the outer layout inset and the gap beside a
- * secondary row, so auxiliary controls have equal space toward the launcher
- * edge and toward the Content boundary. The allocated outer inset is reused
- * when available; @region_gap is its safe pre-allocation fallback. Horizontal
- * and secondary bands on the same edge are returned as one continuous
- * rectangle. A visible secondary band also returns one one-pixel separator on
- * its Content edge. Horizontal navigation with a visible secondary band
- * returns a second one-pixel separator in the existing allocation gap. The two
- * boundary positions balance the live Horizontal and secondary control centres
- * between their visible edges without changing either allocation.
+ * Extend Chrome to the outer inset, using @region_gap before allocation. Merge
+ * adjacent bands on the same edge. Separate secondary controls from Content
+ * with a one-pixel line and add another in the gap for horizontal navigation
+ * without resizing controls.
  *
  * Returns: at most one vertical column, one full-width edge band, and its
  * Content-edge separator.

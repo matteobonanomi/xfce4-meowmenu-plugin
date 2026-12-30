@@ -64,9 +64,7 @@ void render_calculator_engine(GtkCellLayout*, GtkCellRenderer* cell,
 
 /* init_extras_tab:
  *
- * Builds the optional-provider settings page. Selecting None preserves the
- * stored subordinate choices but makes them unavailable until an engine is
- * enabled again.
+ * Choosing None disables dependent controls while preserving their values.
  *
  * Returns: the Extras page wrapped for the dialog stack.
  */

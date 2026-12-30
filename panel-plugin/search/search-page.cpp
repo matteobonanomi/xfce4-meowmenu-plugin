@@ -71,7 +71,6 @@ SearchPage::SearchPage(Settings* settings, Window* window) :
 			}
 		});
 
-	// Create message for when no applications are found
 	m_message = gtk_info_bar_new();
 	GtkInfoBar* bar = GTK_INFO_BAR(m_message);
 	gtk_info_bar_set_message_type(bar, GTK_MESSAGE_INFO);
@@ -109,10 +108,7 @@ bool SearchPage::has_calculator_result() const
 
 /* focus_first_visual_result:
  *
- * Applies the shared search anchor order: Calculator first, then the first
- * current list or grid item, and finally the Search entry when no item exists.
- * The fallback keeps the query visible and editable without inventing a
- * selectable result.
+ * Prefer Calculator, then the first result. Leave unmatched searches editable.
  *
  * Returns: true when Calculator or an ordinary result received focus.
  */
@@ -181,7 +177,6 @@ void SearchPage::set_filter(const gchar* filter)
 	m_calculator_result->clear();
 	++m_calculator_generation;
 
-	// Clear search results for empty filter
 	if (!filter)
 	{
 		m_query.clear();
@@ -207,7 +202,6 @@ void SearchPage::set_filter(const gchar* filter)
 	}
 	m_query.set(raw_query);
 
-	// Create search results
 	m_search_action_matches.clear();
 	m_search_action_matches.reserve(m_settings->search_actions.size());
 	for (auto action : m_settings->search_actions)
@@ -461,7 +455,6 @@ void SearchPage::update_search_order()
 	// Reset in case a launcher is no longer in favorites or recent
 	std::sort(m_launchers.begin(), m_launchers.end(), &Element::less_than);
 
-	// Move launchers for favorites and recent to front
 	unsigned int pos = 0;
 	for (const std::string& desktop_id : m_settings->recent)
 	{

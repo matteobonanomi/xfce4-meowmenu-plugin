@@ -85,9 +85,8 @@ CalculatorResult::CalculatorResult() :
 {
 	gtk_style_context_add_class(gtk_widget_get_style_context(m_widget),
 			"calculator-result");
-	// The banner owns exactly one result row. Explicitly stop descendant expand
-	// flags from propagating through the surrounding GtkStack and consuming the
-	// spare results-pane height.
+	// Stop child expansion through GtkStack so the banner stays one row
+	// high.
 	gtk_widget_set_vexpand(m_widget, FALSE);
 	gtk_container_add(GTK_CONTAINER(m_widget), m_row);
 	gtk_widget_set_can_focus(m_row, TRUE);
@@ -225,8 +224,7 @@ void CalculatorResult::set_missing_bc()
  * @is_grid: whether the active launcher presentation is a grid.
  *
  * Applies the launcher-owned visual metrics to the external full-width banner.
- * The banner stays outside GtkIconView so the same fixed-height row naturally
- * spans every current grid column without a synthetic launcher-model item.
+ * Keep the banner outside the model so it spans all columns.
  */
 void CalculatorResult::set_presentation_metrics(int item_height, int icon_size,
 		bool is_grid, int auto_font_size)

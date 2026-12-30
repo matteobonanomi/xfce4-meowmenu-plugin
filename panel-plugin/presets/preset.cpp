@@ -135,10 +135,8 @@ void WhiskerMenu::apply_preset(const LayoutPreset& preset, Settings& settings)
 
 /* initialize_file_presets:
  *
- * Loads built-in .meowpreset files from the system data directory and from
- * the user-level drop-in folder. File-loaded entries shadow BUILTIN_PRESETS[]
- * by id; BUILTIN_PRESETS[] remains the fallback when files are absent or all
- * malformed (supported behavior).
+ * System and user files override compiled presets by ID. Keep compiled
+ * defaults when no file validates.
  *
  * Call once at startup (SettingsDialog constructor) before the preset combo
  * is populated.
@@ -383,9 +381,7 @@ const std::vector<LayoutPreset>& WhiskerMenu::enumerate_user_presets(XfconfChann
 		return g_user_presets;
 	}
 
-	// Group properties by uuid. display_name is the legacy label key; name is
-	// the stored identity surfaced as the active-preset label (falls back to
-	// display_name when absent on a pre-v5 custom preset).
+	// Group by UUID. Use display_name only when pre-v5 presets lack name.
 	struct UuidEntry
 	{
 		std::string display_name;
@@ -402,14 +398,9 @@ const std::vector<LayoutPreset>& WhiskerMenu::enumerate_user_presets(XfconfChann
 		const gchar* path = static_cast<const gchar*>(key_ptr);
 		const GValue* gval = static_cast<const GValue*>(value_ptr);
 
-		// Keys are "<base>/presets/<uuid>/<prop>". A property-base channel
-		// (the live plugin uses one, e.g. base "/plugins/plugin-N") makes
-		// xfconf_channel_get_properties() return FULL paths that include the
-		// channel base, not base-relative ones — so anchor on the "/presets/"
-		// segment wherever it occurs rather than assuming it is at the start.
-		// NOTE: this is what made saved user presets never appear in the dropdown
-		// (enumeration silently dropped every key whose path did not begin with
-		// "/presets/"); base-less channels still match at offset 0.
+		// NOTE: Xfconf returns absolute paths on anchored channels.
+		// Find /presets/ after the plugin base or saved entries
+		// disappear.
 		const gchar* marker = strstr(path, "/presets/");
 		if (!marker)
 		{
@@ -587,7 +578,6 @@ bool WhiskerMenu::rename_user_preset(const std::string& uuid, const std::string&
 		return false;
 	}
 
-	// Check the preset exists in cache
 	bool found = false;
 	for (const auto& p : g_user_presets)
 	{
@@ -615,10 +605,7 @@ bool WhiskerMenu::rename_user_preset(const std::string& uuid, const std::string&
 		}
 	}
 
-	// Update both the legacy display-name label and the stored identity name.
-	// The dropdown and active-preset field surface "name" (falling back to
-	// display-name only for pre-v5 presets), so a rename that touched only
-	// display-name would leave the visible label stale (supported behavior).
+	// Rename both keys so current and pre-v5 readers agree.
 	const std::string prefix = "/presets/" + uuid + "/";
 	xfconf_channel_set_string(settings.channel, (prefix + "display-name").c_str(), new_name.c_str());
 	xfconf_channel_set_string(settings.channel, (prefix + "name").c_str(), new_name.c_str());

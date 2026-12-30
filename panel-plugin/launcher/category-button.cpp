@@ -41,9 +41,8 @@ gboolean CategoryButton::hover_timeout(gpointer user_data)
 	CategoryButton* self = static_cast<CategoryButton*>(user_data);
 	self->m_hover_timeout_id = 0;
 	GtkToggleButton* button = GTK_TOGGLE_BUTTON(self->m_button);
-	// NOTE: a keyboard navigation may have fired after this 150 ms timeout was
-	// armed; honouring the per-menu policy keeps the stale pointer from
-	// activating the button it still rests over (the documented behavior).
+	// NOTE: Ignore stationary pointer crossings after keyboard navigation
+	// until genuine motion.
 	const bool pointer_inside = gtk_widget_get_state_flags(GTK_WIDGET(button))
 			& GTK_STATE_FLAG_PRELIGHT;
 	if (self->m_activation
@@ -93,7 +92,7 @@ CategoryButton::CategoryButton(Settings* settings, CategoryActivation* activatio
 	gtk_widget_set_focus_on_click(GTK_WIDGET(m_button), false);
 
 	// Pointer-motion events are needed to re-arm hover after a keyboard
-	// navigation suppressed it (the documented behavior); a plain button does not request them.
+	// navigation suppressed it; a plain button does not request them.
 	gtk_widget_add_events(GTK_WIDGET(m_button), GDK_POINTER_MOTION_MASK);
 
 	connect(m_button, "enter-notify-event",
@@ -112,7 +111,7 @@ CategoryButton::CategoryButton(Settings* settings, CategoryActivation* activatio
 	// Genuine pointer motion re-arms hover activation that a keyboard
 	// navigation had suppressed, so "keyboard wins over a still pointer" stays
 	// deterministic: only after the user actually moves the mouse does hover
-	// take over again (the documented behavior, C5).
+	// take over again.
 	connect(m_button, "motion-notify-event",
 		[this](GtkWidget*, GdkEvent*) -> gboolean
 		{
@@ -128,7 +127,7 @@ CategoryButton::CategoryButton(Settings* settings, CategoryActivation* activatio
 			// While hover is suppressed (a keyboard navigation just moved focus
 			// here), do not auto-activate on focus-in: the window handler owns
 			// the keyboard activation model (live vs Enter-to-commit) and a
-			// focus-in activation here would bypass its guard (the documented behavior).
+			// focus-in activation here would bypass its guard.
 			if (m_activation && m_activation->focus_should_activate(
 					m_settings->category_hover_activate,
 					gtk_toggle_button_get_active(button)))
@@ -154,7 +153,7 @@ CategoryButton::CategoryButton(Settings* settings, CategoryActivation* activatio
 	m_label = gtk_label_new(text);
 	gtk_label_set_xalign(GTK_LABEL(m_label), 0.0);
 	m_label_chars = g_utf8_strlen(text, -1);
-	// Content-fit sidebar width (the documented behavior): a label longer than the shared cap
+	// Content-fit sidebar width: a label longer than the shared cap
 	// ellipsises instead of widening the sidebar without bound; shorter labels
 	// keep their natural width. The cross-mode width *floor* is applied later by
 	// Window::sync_category_label_width(), which pins every button — visible or
@@ -210,12 +209,8 @@ void CategoryButton::reload_icon_size(int render_size, int slot_size)
 			bounded_slot > 1 ? bounded_slot : -1);
 	gtk_widget_set_visible(m_icon, bounded_render > 1);
 
-	// NOTE: schema v2 — categories are rendered icon-only whenever the sidebar is
-	// laid out horizontally (sidebar-position = horizontal); the legacy
-	// /position-categories-horizontal key is migrated away (see migrate_schema).
-	// The single shared decision (the documented behavior) ensures Apps category buttons and
-	// Places section buttons — all CategoryButtons reloaded on the same trigger —
-	// show or hide labels identically in both modes.
+	// NOTE: Apps and Places share label visibility. Horizontal strips
+	// force icons without changing the saved preference.
 	const bool sidebar_horizontal = meow_parse_sidebar_position(
 			m_settings->sidebar_position) == SidebarPosition::Horizontal;
 	if (meow_category_label_visible(m_settings->category_show_name, sidebar_horizontal))
@@ -236,15 +231,9 @@ void CategoryButton::reload_icon_size(int render_size, int slot_size)
 
 /* measure_label_width:
  *
- * Measure the natural pixel width of the label text in its current font. A
- * label longer than the cap is measured only up to the cap, matching its
- * on-screen ellipsised width, so one very long entry cannot push the floor
- * without bound. Uses a throwaway PangoLayout from the label's own context
- * rather than gtk_widget_get_preferred_width(): it reflects the real glyph
- * widths (no average-character padding), is independent of the widget's current
- * size request (so it never ratchets when re-measured after set_min_label_width)
- * and is independent of visibility (a hidden off-mode button still reports its
- * true width).
+ * Use a temporary Pango layout with the label font and character cap. Hidden
+ * labels still count and previous size requests cannot inflate the next
+ * measurement.
  *
  * Returns: the capped natural label width in pixels.
  */
@@ -269,17 +258,9 @@ int WhiskerMenu::CategoryButton::measure_label_width() const
 /* set_min_label_width:
  * @width: the shared minimum label width in pixels.
  *
- * Pin the label's minimum width to @width. The window pins every category
- * button — Apps and Places, visible or hidden — to the same value (the widest
- * measured label across both modes), so the sidebar width is held by whichever
- * buttons are currently visible and cannot collapse when an Apps<->Places switch
- * hides one set. The floor must live on the buttons rather than on the shared
- * width GtkSizeGroup, because the group's hidden-widget contribution
- * (set_ignore_hidden(FALSE)) is not negotiated reliably across re-layouts: a
- * focus change in the results view drops the hidden buttons and collapses the
- * sidebar to the narrower visible set. A capped (ellipsising) label keeps its
- * max-width-chars upper bound from the constructor; this only sets the lower
- * bound.
+ * Pin both modes to the widest measured label. GTK may drop hidden size-group
+ * members on focus changes, so each visible button must carry the floor. Keep
+ * the existing ellipsis cap.
  */
 void WhiskerMenu::CategoryButton::set_min_label_width(int width)
 {

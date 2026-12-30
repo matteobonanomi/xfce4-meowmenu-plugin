@@ -154,11 +154,8 @@ private:
 
 	/* sync_category_label_width:
 	 *
-	 * Pin every sidebar category button (Apps and Places) to the same minimum
-	 * label width — the widest label across both modes, clamped to the cap — so
-	 * the sidebar width is carried by the visible buttons and survives an
-	 * Apps<->Places switch. Call after the built-in buttons exist and again
-	 * whenever the application categories change.
+	 * After initial setup and category changes, apply the widest capped
+	 * Apps or Places label to both groups to prevent width jumps.
 	 */
 	void sync_category_label_width();
 	void bind_category_focus_adjustments();
@@ -172,14 +169,9 @@ private:
 	 * @target: the category radio button to move keyboard focus to (already
 	 *          confirmed visible/sensitive/focusable; must not be NULL).
 	 *
-	 * Performs a keyboard-origin category focus move under the
-	 * m_keyboard_category_nav guard so the `toggled` handlers keep focus in the
-	 * sidebar instead of handing off to the search entry. When the
-	 * hover-activation setting is on the target is also activated so results
-	 * update live; when it is off only focus/highlight moves and the committed
-	 * category is left untouched until Enter/Space. Hover auto-activation is
-	 * suppressed until the next genuine pointer motion so a stationary pointer
-	 * cannot eject keyboard focus.
+	 * Guard focus during toggles and suppress hover until pointer motion.
+	 * Hover mode activates immediately. Otherwise Enter or Space commits
+	 * the focused category.
 	 */
 	void keyboard_navigate_category(GtkWidget* target);
 	bool dispatch_directional_navigation(Keyboard::PhysicalDirection direction);
@@ -188,7 +180,7 @@ private:
 	 *
 	 * Returns Searching iff the search entry holds at least one
 	 * character, Browsing otherwise. Used by the focus router to skip
-	 * the inert sidebar while typing (supported behavior).
+	 * the inert sidebar while typing.
 	 */
 	Keyboard::MenuState current_menu_state() const;
 	gboolean on_map_event();
@@ -202,14 +194,9 @@ private:
 	 * @radius:     clamped corner radius in pixels (0 = square).
 	 * @composited: true when an RGBA visual / compositor is available.
 	 *
-	 * Masks the toplevel GdkWindow to the rounded silhouette so the corner
-	 * rounding clips EVERY child, including native-windowed regions (the apps
-	 * scrolledwindow/treeview) that composite straight onto the toplevel surface
-	 * and therefore ignore the cairo rounded clip in on_draw_event — they would
-	 * otherwise leave an opaque square corner outside the rounded outline. The
-	 * mask is reset (square, full rectangle) when radius is 0 or the desktop is
-	 * not composited. The (width, height, radius, composited) signature is cached
-	 * so a re-entrant draw only touches the shape when the silhouette changes.
+	 * HACK: Native children bypass the Cairo clip. Mask the window only
+	 * when geometry or compositing changes, clearing the mask for zero
+	 * radius or no compositor.
 	 */
 	void apply_window_shape(int width, int height, int radius, bool composited);
 
@@ -225,9 +212,8 @@ private:
 	void category_toggled(GtkToggleButton* button);
 	void center_window();
 	void move_window();
-	// True when /layout-mode resolves to Centered. Drives the centred
-	// placement, panel-gap suppression and continuous re-centre-on-resize
-	// paths; classified defensively so an unknown value behaves as Docked.
+	// Centred follows the panel without a gap during resize. Unknown modes
+	// dock.
 	bool centered_layout() const;
 	void clear_resize_handles();
 	InteractiveResize::DisplaySignature resize_display_signature(
@@ -267,10 +253,8 @@ private:
 	 *         A negative value preserves @icon_size exactly when no usable
 	 *         region metric is available.
 	 *
-	 * Swaps the toggle's child between a GtkLabel and a GtkImage in place,
-	 * leaving the toggle's active state and styling untouched. When the child is
-	 * already an image it is reused and only its icon name and pixel size are
-	 * refreshed, so a live category-icon-size change resizes the toggle too.
+	 * Preserve toggle state and styling. Resize existing images in place
+	 * when category icon size changes.
 	 */
 	void set_mode_button_content(GtkToggleButton* button, bool show_icons,
 			const char* const* icon_chain, const char* short_label,
@@ -279,10 +263,8 @@ private:
 	/* apply_switch_presentation:
 	 * @pres: the computed presentation for this layout pass.
 	 *
-	 * Drives the Apps/Places switch from @pres: text↔icon child swap,
-	 * box orientation, and relocation between the category list and the
-	 * search-bar row (using per-pass g_object_ref guards). Reflects computed
-	 * state only — the stored switch/sidebar intent is never written.
+	 * Hold references while moving the switch between categories and
+	 * Search. Apply @pres without writing settings.
 	 */
 	void apply_switch_presentation(const SelectorPresentation& presentation);
 	void update_favourite_drop_targets();
@@ -347,7 +329,6 @@ private:
 	GtkWidget* m_favorites_heading;
 	GtkWidget* m_recent_heading;
 
-	// Places mode (current behavior)
 	PlacesPage* m_places;
 	GtkBox* m_mode_selector_box;
 	GtkToggleButton* m_mode_btn_apps;
@@ -369,25 +350,17 @@ private:
 	GtkWidget* m_mode_selector_separator;
 	GtkWidget* m_category_group_separator;
 	std::vector<GtkWidget*> m_app_category_widgets;
-	// The dynamically-loaded application-category buttons, kept alongside their
-	// widgets so the shared sidebar width floor can be recomputed when they
-	// arrive (see sync_category_label_width). Reset on every set_categories().
+	// Rebuild the width measurement set whenever categories change.
 	std::vector<CategoryButton*> m_app_categories;
 
 	GtkScrolledWindow* m_sidebar;
-	// Horizontally-scrolling container for the Horizontal category strip
-	// (supported behavior). Created lazily on the first strip layout; the
-	// Apps/Places selector is not a child of this strip. nullptr until the
-	// sidebar is first shown horizontally.
+	// Created on first strip layout. The mode switch lives elsewhere.
 	GtkScrolledWindow* m_strip_scroll;
-	// Symmetric expanding spacers around the category group in strip mode. They
-	// center fitting category lists while collapsing to the available slack when
-	// the list overflows. Hidden in the vertical sidebar.
+	// Centre strip categories with spacers that collapse on overflow.
 	GtkWidget* m_strip_lead_spacer;
 	GtkWidget* m_strip_trail_spacer;
-	// Current structural placement of the category list, so update_layout()
-	// only reparents on an actual transition: 1 = vertical sidebar,
-	// 2 = horizontal strip, 3 = hidden (sidebar disabled).
+	// Reparent only on transitions between vertical (1), strip (2) and
+	// hidden (3).
 	int m_sidebar_struct;
 	GtkBox* m_category_buttons;
 	CategoryButton* m_default_button;
@@ -395,7 +368,7 @@ private:
 	// width even while some buttons are hidden during an Apps↔Places switch.
 	GtkSizeGroup* m_category_width_group;
 	// Forces the two Apps/Places mode buttons to equal width in every layout
-	// and preset, surviving the icon↔text child swap (supported behavior).
+	// and preset, surviving the icon↔text child swap.
 	GtkSizeGroup* m_mode_button_size_group;
 
 	GdkRectangle m_geometry;
@@ -414,9 +387,7 @@ private:
 	guint m_focus_out_idle;
 	int m_profile_shape;
 	bool m_supports_alpha;
-	// Theme-derived separator colour (luminance-nudged from the menu background),
-	// computed once in update_background_css() and reused by on_draw_event so the
-	// single window border and secondary-row divider cannot diverge in colour.
+	// Cache one theme colour for the outer border and row divider.
 	GdkRGBA m_separator_rgba = { 0.0, 0.0, 0.0, 1.0 };
 	// Cached signature of the last shape mask applied to the toplevel window, so
 	// apply_window_shape() re-masks only when the rounded silhouette changes.

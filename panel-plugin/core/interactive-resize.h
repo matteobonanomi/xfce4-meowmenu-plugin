@@ -292,7 +292,6 @@ private:
 	Lifecycle m_lifecycle;
 	BackendPolicy m_policy;
 	ReducerState m_geometry;
-	PointerSample m_latest_input;
 	Rectangle m_pending_geometry;
 	Rectangle m_terminal_rectangle;
 	Rectangle m_pre_drag;

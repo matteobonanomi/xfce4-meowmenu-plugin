@@ -86,19 +86,33 @@ if [[ -n "$testlog" ]]; then
     echo "Meson test log not found: $testlog" >&2
     failures=$((failures + 1))
   else
-    passed="$(awk '$1 == "Ok:" {value=$2} END {print value+0}' "$testlog")"
-    skipped="$(awk '$1 == "Skipped:" {value=$2} END {print value+0}' "$testlog")"
-    failed="$(awk '$1 == "Fail:" {value=$2} END {print value+0}' "$testlog")"
-    timed_out="$(awk '$1 == "Timeout:" {value=$2} END {print value+0}' "$testlog")"
-    disabled="${MEOWMENU_DISABLED_TESTS:-0}"
-    executed=$((passed + skipped + failed + timed_out))
-    configured=$((executed + disabled))
-    if ((configured == 0)); then
-      echo "Meson test summary is missing from $testlog" >&2
-      failures=$((failures + 1))
+    # The runner exports the configured inventory before running the suite.
+    # An RPM build copies both machine files beside the retained text log.
+    logs="$(dirname "$testlog")"
+    inventory="${testlog}.selection"
+    results="${testlog}.json"
+    if [[ ! -e "$inventory" && "$(basename "$testlog")" == testlog.txt ]]; then
+      inventory="$logs/../meson-info/intro-tests.json"
+      results="$logs/testlog.json"
     fi
-    if ((failed > 0 || timed_out > 0)); then
-      failures=$((failures + 1))
+    metrics="$(dirname "$0")/../../tests/test_suite_metrics.py"
+    report="$(python3 "$metrics" --verify "$inventory" "$results")" || failures=$((failures + 1))
+    if [[ -n "$report" ]]; then
+      printf '%s\n' "$report"
+      read -r configured executed skipped failed timed_out < <(
+        python3 - "$inventory" "$report" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+data = json.loads(sys.argv[2])
+rows = data["results"]
+print(len(json.loads(Path(sys.argv[1]).read_text())), len(rows),
+      len(data["declared_skips"]),
+      sum(not row.endswith(("=OK", "=TIMEOUT")) and "=SKIP " not in row for row in rows),
+      sum(row.endswith("=TIMEOUT") for row in rows))
+PYTHON
+      )
     fi
   fi
 fi

@@ -2,6 +2,7 @@
  * Direct normal-path checks for panel title presentation and Properties open.
  */
 
+#include "support/gtk-fixture.h"
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -10,6 +11,9 @@
 #include <xfconf/xfconf.h>
 
 #include "core/plugin.h"
+#include "core/window.h"
+#include "launcher/applications-page.h"
+#include "support/glib-main-loop.h"
 #include "private-xfconf-fixture.h"
 #include "settings.h"
 
@@ -93,11 +97,10 @@ int visible_properties_count()
 
 static int run_test(int argc, char** argv)
 {
-	if (!gtk_init_check(&argc, &argv))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77;
-	}
+	(void) argc;
+	(void) argv;
+	if (const int display = meowmenu_test::display_status("plugin_lifecycle"))
+		return display;
 
 	XfcePanelPlugin* host = XFCE_PANEL_PLUGIN(g_object_new(
 			XFCE_TYPE_PANEL_PLUGIN,
@@ -191,7 +194,18 @@ static int run_test(int argc, char** argv)
 			}), &search_action_writes);
 
 	settle_private_xfconf();
+	// Remove the owner while a replacement is waiting for its callback.
+	plugin->get_window()->show(Window::PositionAtCenter);
+	auto* page = plugin->get_window()->get_applications();
+	assert(meowmenu_test::run_until([&]() { return page->has_publication(); },
+			5000, "initial publication"));
+	page->invalidate();
+	assert(!page->load());
+	GtkWidget* surface = page->get_widget();
+	g_object_add_weak_pointer(G_OBJECT(surface), reinterpret_cast<gpointer*>(&surface));
 	g_signal_emit_by_name(host, "free-data");
+	settle_private_xfconf();
+	assert(!surface);
 	while (g_main_context_iteration(nullptr, false))
 	{
 	}
@@ -207,5 +221,5 @@ static int run_test(int argc, char** argv)
 
 int main(int argc, char** argv)
 {
-	return run_with_private_xfconf(argc, argv, &run_test);
+	return run_with_private_xfconf(argc, argv, &run_test, true);
 }

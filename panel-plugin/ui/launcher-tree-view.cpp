@@ -190,7 +190,6 @@ LauncherTreeView::LauncherTreeView(Settings* settings) :
 	m_settings(settings),
 	m_icon_size(0)
 {
-	// Create the view
 	m_view = GTK_TREE_VIEW(gtk_tree_view_new());
 	gtk_tree_view_set_activate_on_single_click(m_view, true);
 	gtk_tree_view_set_headers_visible(m_view, false);
@@ -203,14 +202,11 @@ LauncherTreeView::LauncherTreeView(Settings* settings) :
 	// Only select launcher when moving mouse, not when menu is shown
 	enable_hover_selection(GTK_WIDGET(m_view));
 
-	// Only allow up to one selected item
 	GtkTreeSelection* selection = gtk_tree_view_get_selection(m_view);
 	gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
 
-	// Keyboard cursor moves change the selection without passing through the
-	// hover chokepoint, so recomposite the whole surface on every selection
-	// change while the background is translucent (no-op when opaque). This is the
-	// keyboard half of the single-highlight safeguard (the documented behavior).
+	// Keyboard selection bypasses hover. Redraw translucent surfaces to
+	// erase the previous highlight.
 	connect(selection, "changed",
 		[this](GtkTreeSelection*)
 		{
@@ -221,10 +217,8 @@ LauncherTreeView::LauncherTreeView(Settings* settings) :
 
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_view)), "launchers");
 
-	// the documented behavior: bring the focused row into view without snap-scrolling on
-	// programmatic cursor moves (Tab into Results, arrow exit out of the
-	// sidebar). use_align=FALSE keeps the existing scroll position when
-	// the cursor row is already visible.
+	// Let GTK reveal the cursor without moving an already visible row when
+	// focus enters Results.
 	connect(m_view, "focus-in-event",
 		[](GtkWidget* widget, GdkEvent*) -> gboolean
 		{
@@ -249,7 +243,6 @@ LauncherTreeView::LauncherTreeView(Settings* settings) :
 			return GDK_EVENT_PROPAGATE;
 		});
 
-	// Expand on click
 	connect(m_view, "row-activated",
 		[this](GtkTreeView* tree_view, GtkTreePath* path, GtkTreeViewColumn*)
 		{

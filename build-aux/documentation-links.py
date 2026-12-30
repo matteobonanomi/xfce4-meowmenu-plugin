@@ -58,6 +58,10 @@ def fallback_markdown_files(root: Path):
 def markdown_files(root: Path):
     """List Markdown from a checkout or a gitless release source tree."""
     try:
+        # A release archive can sit under an ignored build directory.
+        # Only a checkout root owns its inventory, including linked worktrees.
+        if not (root / ".git").exists():
+            raise FileNotFoundError
         result = subprocess.run(
             [
                 "git", "ls-files", "--cached", "--others",

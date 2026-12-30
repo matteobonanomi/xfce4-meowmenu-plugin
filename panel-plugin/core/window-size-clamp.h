@@ -31,11 +31,8 @@ namespace meow
  *   axis" (e.g. the monitor could not be resolved).
  * @out_w / @out_h: receive the clamped size; never NULL.
  *
- * Shrinks @desired_* so the window never exceeds the work area, leaving a small
- * margin so the window is not flush to the screen edge. Never enlarges: at
- * realistic 1x work areas the output equals the input, guaranteeing no change
- * to the standard-DPI layout. Output is always >= 1 on each axis when the
- * corresponding desired input is >= 1.
+ * Leave an edge margin without enlarging the window. Positive dimensions stay
+ * at least one pixel.
  */
 void clamp_default_size(int desired_w, int desired_h,
                         int workarea_w, int workarea_h,
@@ -49,12 +46,8 @@ void clamp_default_size(int desired_w, int desired_h,
  * @out_x / @out_y: receive the top-left at which the window must be placed so
  *   its geometric centre coincides with the monitor centre; never NULL.
  *
- * Pure geometry. @win_w/@win_h are first clamped to the monitor so a window
- * larger than the screen can never overflow it, then the top-left is computed
- * as monitor.origin + (monitor.size - clamped_size)/2. The result is therefore
- * always fully on-monitor and centred, and depends only on the size and the
- * monitor — never on any previous position — so repeated calls across a resize
- * keep the centre fixed (no drift).
+ * Clamp to monitor size before centring relative to its origin. Ignore earlier
+ * positions to prevent drift.
  */
 void centered_origin(const GdkRectangle& monitor, int win_w, int win_h,
                      int* out_x, int* out_y);

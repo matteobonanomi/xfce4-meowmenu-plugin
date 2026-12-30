@@ -64,10 +64,8 @@ inline WindowGeometryChanges window_geometry_changes(
  * @displayed: geometry currently presented by the window.
  * @requested: newest accepted geometry owned by the pending Window frame.
  *
- * Captures the exact old and new toplevel widths used by the synchronous
- * result-grid update and classifies the remaining axis-specific work. The plan
- * is immutable for one delivery, so no child callback can substitute a stale
- * width after the Window begins applying the frame.
+ * Freeze both window widths and remaining axis work before callbacks can
+ * change the grid request.
  *
  * Returns: the complete work plan for one visible resize transaction.
  */

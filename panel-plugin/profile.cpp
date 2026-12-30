@@ -68,9 +68,7 @@ Profile::Profile(Settings* settings, Window* window) :
 
 	gtk_style_context_add_class(gtk_widget_get_style_context(m_username), "profile-username");
 
-	// The outer block owns the sidebar width while the inner content keeps the
-	// avatar and username together. This lets icon-only sidebars centre the
-	// complete Profile group without changing its shared column width.
+	// Centre icon-only Profile content within the shared sidebar width.
 	m_widget = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
 	m_content = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
 	m_leading_spacer = gtk_label_new(nullptr);
@@ -189,7 +187,6 @@ void Profile::update_picture()
 
 void Profile::init_fallback()
 {
-	// Load username
 	const gchar* name = g_get_real_name();
 	if (g_strcmp0(name, "Unknown") == 0)
 	{
@@ -197,7 +194,6 @@ void Profile::init_fallback()
 	}
 	set_username(name);
 
-	// Load picture and monitor for changes
 	g_free(m_file_path);
 	m_file_path = g_build_filename(g_get_home_dir(), ".face", nullptr);
 
@@ -232,7 +228,6 @@ void Profile::on_user_changed(ActUser* user)
 		return;
 	}
 
-	// Load username
 	const char* name = act_user_get_real_name(user);
 	if (xfce_str_is_empty(name))
 	{
@@ -240,7 +235,6 @@ void Profile::on_user_changed(ActUser* user)
 	}
 	set_username(name);
 
-	// Load picture
 	g_free(m_file_path);
 	const gchar* icon_file = act_user_get_icon_file(user);
 	m_file_path = !xfce_str_is_empty(icon_file) ? g_strdup(icon_file) : nullptr;

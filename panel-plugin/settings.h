@@ -44,7 +44,6 @@ enum class ReloadIntent
 
 ReloadIntent classify_reload_intent(const gchar* property);
 
-// Boolean setting
 class Boolean
 {
 public:
@@ -75,7 +74,6 @@ private:
 };
 
 
-// Integer setting
 class Integer
 {
 public:
@@ -110,7 +108,6 @@ private:
 };
 
 
-// String setting
 class String
 {
 public:
@@ -156,7 +153,6 @@ private:
 };
 
 
-// String list setting
 class StringList
 {
 public:
@@ -225,7 +221,6 @@ private:
 };
 
 
-// SearchAction list setting
 class SearchActionList
 {
 public:
@@ -281,7 +276,6 @@ private:
 };
 
 
-// Settings class
 class Settings
 {
 	explicit Settings(Plugin* plugin);
@@ -308,9 +302,7 @@ public:
 	 * @content_reload_allowed: false while a list wrapper is already managing
 	 *                          its own content lifetime.
 	 *
-	 * Applies the single declared Button, Layout, Content, or None consequence.
-	 * Local Properties handlers and external notifications share this entry
-	 * point so one logical write cannot select competing refresh paths.
+	 * Route local and external writes through one refresh decision.
 	 */
 	void dispatch_property_change(const gchar* property,
 			bool content_reload_allowed = true);
@@ -419,7 +411,7 @@ public:
 	Integer menu_height;
 	Integer menu_opacity;
 
-	// Layout Presets (current behavior) — schema versioning & preset tracking
+	// Layout Presets — schema versioning & preset tracking
 	Integer schema_version;
 	String  current_preset_id;
 
@@ -441,7 +433,7 @@ public:
 
 	// Layout Presets — element positions
 	String sidebar_position;
-	// Whether the category sidebar is shown at all (supported behavior). OFF relocates
+	// Whether the category sidebar is shown at all. OFF relocates
 	// the Apps/Places switch into the search-bar row; the legacy "hidden"
 	// sidebar-position migrates to this being false.
 	Boolean sidebar_enabled;
@@ -455,7 +447,6 @@ public:
 	// Layout Presets — window mode
 	String layout_mode;
 
-	// Places mode (current behavior)
 	Boolean places_enabled;
 	Boolean places_history_enabled;
 	Boolean places_favourites_enabled;
@@ -464,9 +455,7 @@ public:
 	Boolean places_remember_last_mode;
 	String  places_last_mode;
 	StringList places_favourites;
-	// Render the Apps/Places switch as two themed icon buttons instead of text
-	// (supported behavior). Stored value is the user's intent; layouts that force
-	// icon-only mode never overwrite it.
+	// Forced icons leave the stored switch preference intact.
 	Boolean places_switch_show_icons;
 
 	// Optional calculator settings. Engine is a closed identifier; numeric

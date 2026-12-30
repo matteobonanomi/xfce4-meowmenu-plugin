@@ -56,9 +56,8 @@ MappedResultFrame::~MappedResultFrame()
  * @prepare: optional layout-readiness callback.
  * @prepare_data: borrowed context valid until cancellation or completion.
  *
- * Starts one bounded mapped-frame transaction and observes dependency
- * destruction so no callback can outlive its page-owned preparation context.
- * An already pending request remains authoritative and is not replaced.
+ * Keep the first pending frame request. Cancel on dependency loss before the
+ * page releases its context.
  *
  * Returns: true when a callback is already pending or was scheduled.
  */

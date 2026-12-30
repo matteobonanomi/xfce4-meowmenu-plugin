@@ -5,6 +5,12 @@
 %:
 	dh $@ --buildsystem=meson
 
+override_dh_auto_test:
+	status=0; MEOWMENU_REQUIRE_DISPLAY=1 MEOWMENU_REQUIRE_XFCONF=1 xvfb-run -a dh_auto_test || status=$$?; \
+	dir=$$(find . -path '*/meson-info/intro-tests.json' -print -quit); \
+	python3 tests/test_suite_metrics.py --verify "$$dir" "$${dir%/meson-info/*}/meson-logs/testlog.json" || exit 1; \
+	exit "$$status"
+
 override_dh_auto_configure:
 	dh_auto_configure -- \
 		-Daccountsservice=disabled \

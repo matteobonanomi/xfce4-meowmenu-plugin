@@ -108,6 +108,7 @@ public:
 	void hide();
 
 	void run(GdkScreen* screen) const override;
+	void run_command(GdkScreen* screen, bool already_recorded) const;
 
 	void run(GdkScreen* screen, DesktopAction* action) const;
 

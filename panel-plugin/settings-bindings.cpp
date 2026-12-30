@@ -340,7 +340,6 @@ bool StringList::load(const gchar* property, const GValue* value, bool& reload_m
 		return true;
 	}
 
-	// Handle resetting to default
 	if (G_VALUE_TYPE(value) == G_TYPE_INVALID)
 	{
 		m_modified = false;
@@ -350,7 +349,6 @@ bool StringList::load(const gchar* property, const GValue* value, bool& reload_m
 		return true;
 	}
 
-	// Convert GValue to string list
 	std::vector<std::string> strings;
 	if (G_VALUE_HOLDS(value, G_TYPE_PTR_ARRAY))
 	{
@@ -377,7 +375,6 @@ bool StringList::load(const gchar* property, const GValue* value, bool& reload_m
 		strings.push_back(g_value_get_string(value));
 	}
 
-	// Load string list
 	set(strings, false);
 	reload_menu = true;
 
@@ -757,14 +754,12 @@ void SearchActionList::save()
 
 void SearchActionList::clone(const std::vector<SearchAction*>& in, std::vector<SearchAction*>& out) const
 {
-	// Remove previous actions
 	for (auto action : out)
 	{
 		delete action;
 	}
 	out.clear();
 
-	// Copy actions
 	out.reserve(in.size());
 	for (auto action : in)
 	{

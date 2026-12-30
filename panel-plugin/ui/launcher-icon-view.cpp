@@ -56,11 +56,8 @@ void WhiskerMenu::launcher_icon_view_set_transparent_grid_style(
 /* launcher_icon_view_apply_automatic_layout:
  * @view: live result grid returning to GTK-managed placement.
  *
- * Clears explicit columns and item width together. GtkIconView can otherwise
- * preserve forced geometry while a populated page is hidden, leaving that
- * model unpainted when a sibling page becomes visible. The parent scroller
- * remains the viewport-width authority and the renderer supplies natural cell
- * sizing.
+ * Reset columns and cell width together so hidden grids cannot retain stale
+ * geometry. The scroller owns width and the renderer sizes cells.
  */
 void WhiskerMenu::launcher_icon_view_apply_automatic_layout(GtkIconView* view,
 		int, int)
@@ -80,10 +77,8 @@ void WhiskerMenu::launcher_icon_view_apply_automatic_layout(GtkIconView* view,
  * @view: mapped icon grid whose current model placement is inspected.
  * @renderer: optional production renderer used to narrow each item rectangle.
  *
- * Treats an empty model as a valid empty presentation and samples the first
- * and last populated paths for positive placement. GtkIconView lays out paths
- * in model order, so a usable final path demonstrates scrollable placement
- * without scanning the complete model on every warm presentation.
+ * An empty model is ready. Otherwise check the first and last cell rectangles
+ * because GTK assigns paths in order.
  *
  * Returns: true when the current mapped allocation has usable model geometry.
  */
@@ -123,12 +118,9 @@ static bool launcher_icon_view_has_usable_layout(GtkIconView* view,
  * @layout_generation: current non-zero model/viewport generation.
  * @state: per-view generation and bounded-work counters.
  *
- * Invalidates measurement as well as paint. GtkIconView can retain a complete
- * model attached while hidden without assigning cell rectangles; a draw-only
- * request cannot repair that state. One request is allowed while hidden and
- * one at the first mapped frame; later calls for the same generation coalesce.
- * Completion is recorded separately from the draw callback, where GTK cell
- * placement is safe to inspect.
+ * Hidden grids may lack cell rectangles. Queue layout and paint once while
+ * hidden and again on mapping. Check placement outside drawing and coalesce
+ * later requests for this generation.
  *
  * Returns: true when the generation is already complete.
  */
@@ -246,7 +238,6 @@ LauncherIconView::LauncherIconView(Settings* settings) :
 	m_layout_mode(),
 	m_transparent_grid(false)
 {
-	// Create the view
 	m_view = GTK_ICON_VIEW(gtk_icon_view_new());
 	gtk_widget_set_hexpand(GTK_WIDGET(m_view), TRUE);
 
@@ -264,16 +255,12 @@ LauncherIconView::LauncherIconView(Settings* settings) :
 
 	reload_icon_size();
 
-	// Use single clicks to activate items
 	gtk_icon_view_set_activate_on_single_click(m_view, true);
 
-	// Only allow up to one selected item
 	gtk_icon_view_set_selection_mode(m_view, GTK_SELECTION_SINGLE);
 
-	// Keyboard cursor moves change the selection without passing through the
-	// hover chokepoint, so recomposite the whole surface on every selection
-	// change while the background is translucent (no-op when opaque). This is the
-	// keyboard half of the single-highlight safeguard (the documented behavior).
+	// Keyboard selection bypasses hover. Redraw translucent surfaces to
+	// erase the previous highlight.
 	connect(m_view, "selection-changed",
 		[this](GtkIconView*)
 		{
@@ -308,10 +295,9 @@ LauncherIconView::LauncherIconView(Settings* settings) :
 	gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(m_view)), "launchers");
 	sync_transparent_grid_style();
 
-	// Handle hover selection
 	enable_hover_selection(GTK_WIDGET(m_view));
 
-	// the documented behavior: keep the focused item visible on programmatic cursor moves
+	// keep the focused item visible on programmatic cursor moves
 	// (Tab into Results, sidebar arrow exit). use_align=FALSE so an
 	// already-visible item does not jump.
 	connect(m_view, "focus-in-event",
@@ -667,7 +653,6 @@ void LauncherIconView::reload_icon_size()
 {
 	sync_transparent_grid_style();
 
-	// Fetch icon size
 	const int icon_size = m_settings->launcher_icon_size.get_size();
 	const char* density = m_settings->grid_density;
 	const std::string density_value = density ? density : "";
@@ -683,7 +668,6 @@ void LauncherIconView::reload_icon_size()
 	m_grid_density = density_value;
 	m_layout_mode = layout_value;
 
-	// Configure icon renderer
 	if (m_icon_size > 1)
 	{
 		g_object_set(m_icon_renderer, "size", m_icon_size, "visible", true, nullptr);
@@ -693,10 +677,8 @@ void LauncherIconView::reload_icon_size()
 		g_object_set(m_icon_renderer, "visible", false, nullptr);
 	}
 
-	// Reset padding to fix icon clipping
 	gtk_icon_view_set_item_padding(m_view, 0);
 
-	// Adjust item size based on icon size
 	int base_padding = 2;
 	switch (m_settings->launcher_icon_size)
 	{
@@ -756,10 +738,8 @@ void LauncherIconView::reload_icon_size()
 
 /* get_item_height:
  *
- * Returns one deterministic grid-row height from the renderer's configured
- * icon, padding, spacing, and label allowance. Live cell rectangles are not
- * used because a transient single-item model can stretch them across the
- * results area, which would incorrectly move external rows such as Calculator.
+ * Use renderer metrics for row height. A single stretched result must not
+ * displace the Calculator row.
  */
 int LauncherIconView::get_item_height() const
 {
@@ -796,11 +776,8 @@ void LauncherIconView::sync_transparent_grid_style()
 /* set_viewport_width:
  * @viewport_width: current visible Results width in logical pixels.
  *
- * Caches the width supplied by the owning scroller and invalidates the current
- * presentation generation when it changes. Columns and cell width remain
- * automatic because explicit geometry can leave a populated sibling page
- * unpainted when it becomes visible. The Window still delivers the accepted
- * viewport synchronously; GTK owns the resulting cell placement.
+ * Invalidate layout on viewport width changes. GTK places cells automatically
+ * to avoid blank grids after page switches.
  */
 void LauncherIconView::set_viewport_width(int viewport_width)
 {
@@ -818,10 +795,8 @@ void LauncherIconView::set_viewport_width(int viewport_width)
 
 /* prepare_presentation:
  *
- * Completes one measurement pass for each model/viewport generation after the
- * icon grid is mapped. Hidden calls deliberately remain pending so the map
- * callback repeats preparation with a usable allocation. This avoids model
- * churn and keeps repeated presentation of an unchanged grid resize-free.
+ * Leave hidden generations pending until mapping supplies a usable allocation.
+ * Reuse measurements until model or viewport changes.
  */
 bool LauncherIconView::prepare_presentation()
 {

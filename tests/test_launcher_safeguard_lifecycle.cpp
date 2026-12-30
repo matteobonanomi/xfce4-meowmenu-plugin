@@ -1,43 +1,12 @@
-/* test_launcher_safeguard_lifecycle:
- *
- * Freezes the transparent-surface scroll-reveal safeguard in LauncherView. It
- * connects a value-changed handler to the scrolled window's vertical
- * GtkAdjustment — the one safeguard connection on an object the view does NOT
- * own and which outlives it across menu rebuilds. That handler MUST stop firing
- * once the view is destroyed, or a later value-changed on the surviving
- * adjustment invokes queue_full_redraw_safeguard() -> get_widget() on a
- * freed view: the intermittent plugin crash/restart the documented behavior describes (closing,
- * rebuilding, or reloading the menu after scrolling a translucent list).
- *
- * Setup faithful to production: the view is placed in a real GtkScrolledWindow,
- * which installs its vertical adjustment on the scrollable child (firing the
- * base's notify::vadjustment hook) — exactly how the safeguard is wired at
- * runtime. We hold our own ref on that adjustment so it survives the view, as the
- * reused scrolled window does in production.
- *
- * The fix lives entirely in the header-only base LauncherView, so a minimal
- * concrete subclass over a real GtkTreeView exercises the identical production
- * code path (the notify::vadjustment binding, the view-"destroy" disconnect, and
- * the adjustment-swap disconnect) without dragging in the Settings/Plugin/xfconf
- * graph the real LauncherTreeView constructor requires. Exercising one concrete
- * view validates the base for both views (research R6).
- *
- * Observable: get_widget() is the first thing the safeguard touches on the view,
- * so a call counter on it tells us precisely whether the safeguard handler fired
- * for a given value-changed emission — reliably, unlike g_signal_handler_find,
- * which does not match the closure-connected handler here. After teardown the
- * handler must NOT fire (count unchanged) and the process must not fault; against
- * the pre-fix code this same emission is a use-after-free that segfaults and is
- * caught by the sanitizer CI (constitution VI).
- *
- * Constructing the GtkScrolledWindow / GtkTreeView builds their style contexts,
- * which GTK 3 cannot create without a display connection, so the test skips
- * cleanly when no display is present. CI runs it under a virtual display so the
- * safeguard lifetime path — and its use-after-free guard — is still exercised
- * under the sanitizers.
+/*
+ * The scroller survives view replacement. Its adjustment must stop calling
+ * the old view even if GTK emits another value change after destruction.
  */
 
+#include "support/gtk-fixture.h"
 #include "ui/launcher-view.h"
+#include "ui/grid-presentation.h"
+#include "core/opacity-model.h"
 #include "config/xfce-helpers.h"
 #include "launcher/command-timeout.h"
 #include "launcher/launcher-safety.h"
@@ -57,11 +26,7 @@ namespace
 
 int g_failures = 0;
 
-// Counts calls to the test view's get_widget(). The safeguard redraw calls
-// get_widget() whenever it fires while translucent, so the delta around a
-// value-changed emission reports whether the safeguard handler ran. It is a
-// process-global (not a member), so it survives the view's destruction and stays
-// readable after teardown.
+// Keep the redraw count outside the view to detect calls after destruction.
 int g_get_widget_calls = 0;
 
 #define CHECK(cond) do { \
@@ -172,49 +137,37 @@ int main()
 			"/usr/share/applications");
 	CHECK(g_strcmp0(relpath, "applications/app name.desktop") == 0);
 	g_free(relpath);
-	CHECK(launcher_hide_relpath_for_uri(
+	for (const char* uri : {
 			"https://example.invalid/app.desktop",
-			"/usr/share/applications") == nullptr);
-	CHECK(launcher_hide_relpath_for_uri(
 			"file:///opt/apps/app.desktop",
-			"/usr/share/applications") == nullptr);
-	CHECK(launcher_hide_relpath_for_uri(
 			"file:///usr/share/applications-other/app.desktop",
-			"/usr/share/applications") == nullptr);
-	CHECK(launcher_hide_relpath_for_uri(
 			"file:///usr/share/applications/../outside.desktop",
-			"/usr/share/applications") == nullptr);
-	CHECK(launcher_hide_relpath_for_uri(
-			"smb://example.invalid/app.desktop",
-			"/usr/share/applications") == nullptr);
+			"smb://example.invalid/app.desktop" })
+	{
+		CHECK(!launcher_hide_relpath_for_uri(uri, "/usr/share/applications"));
+	}
 
 	GError* error = nullptr;
-	gchar* scratch = g_dir_make_tmp("meow-launcher-safety-XXXXXX", &error);
+	g_autofree gchar* scratch = g_dir_make_tmp("meow-launcher-safety-XXXXXX", &error);
 	CHECK(scratch != nullptr);
 	CHECK(error == nullptr);
-	gchar* applications_dir = g_build_filename(scratch, "applications", nullptr);
-	gchar* outside_dir = g_build_filename(scratch, "outside", nullptr);
+	g_autofree gchar* applications_dir = g_build_filename(scratch, "applications", nullptr);
+	g_autofree gchar* outside_dir = g_build_filename(scratch, "outside", nullptr);
 	CHECK(g_mkdir(applications_dir, 0700) == 0);
 	CHECK(g_mkdir(outside_dir, 0700) == 0);
-	gchar* link_path = g_build_filename(applications_dir, "linked", nullptr);
+	g_autofree gchar* link_path = g_build_filename(applications_dir, "linked", nullptr);
 	CHECK(symlink(outside_dir, link_path) == 0);
-	gchar* escaped_path = g_build_filename(link_path, "app.desktop", nullptr);
-	gchar* escaped_uri = g_filename_to_uri(escaped_path, nullptr, &error);
+	g_autofree gchar* escaped_path = g_build_filename(link_path, "app.desktop", nullptr);
+	g_autofree gchar* escaped_uri = g_filename_to_uri(escaped_path, nullptr, &error);
 	CHECK(escaped_uri != nullptr);
 	CHECK(error == nullptr);
 	relpath = launcher_hide_relpath_for_uri(escaped_uri, applications_dir);
 	CHECK(g_strcmp0(relpath, "applications/linked/app.desktop") == 0);
 	g_free(relpath);
-	g_free(escaped_uri);
-	g_free(escaped_path);
 	CHECK(g_remove(link_path) == 0);
 	CHECK(g_rmdir(outside_dir) == 0);
 	CHECK(g_rmdir(applications_dir) == 0);
 	CHECK(g_rmdir(scratch) == 0);
-	g_free(link_path);
-	g_free(outside_dir);
-	g_free(applications_dir);
-	g_free(scratch);
 
 	GtkListStore* store = gtk_list_store_new(1, G_TYPE_STRING);
 	gtk_list_store_insert_with_values(store, nullptr, -1, 0, "row", -1);
@@ -232,11 +185,8 @@ int main()
 	// cannot do without a display connection. Skip cleanly on a headless host
 	// instead of aborting; CI supplies a virtual display so the safeguard
 	// lifetime path still runs under the sanitizers.
-	if (!gtk_init_check(nullptr, nullptr))
-	{
-		std::printf("# SKIP: GTK could not initialise (no display)\n");
-		return 77; // meson exitcode protocol: 77 marks the test skipped
-	}
+	if (const int display = meowmenu_test::display_status("launcher_safeguard_lifecycle"))
+		return display;
 
 	GtkWidget* scrolled = gtk_scrolled_window_new(nullptr, nullptr);
 	g_object_ref_sink(scrolled);
@@ -251,7 +201,15 @@ int main()
 	view->request_content_redraw();
 	CHECK(g_get_widget_calls > before);
 	before = g_get_widget_calls;
-	view->set_full_redraw_safeguard(true);
+	// Exercise the real decision before binding the translucent view.
+	CHECK(meowmenu_effective_background_alpha(60, false) == 1.0);
+	using Kind = LauncherViewKind;
+	CHECK(!full_redraw_safeguard_required(100, Kind::List, true));
+	CHECK(!full_redraw_safeguard_required(100, Kind::IconGrid, false));
+	CHECK(full_redraw_safeguard_required(100, Kind::IconGrid, true));
+	const bool translucent = full_redraw_safeguard_required(99, Kind::Tree, false);
+	CHECK(translucent);
+	view->set_full_redraw_safeguard(translucent);
 	view->request_content_redraw();
 	CHECK(g_get_widget_calls > before);
 

@@ -126,11 +126,8 @@ WhiskerMenu::meow_size_group_set_widget(GtkSizeGroup* group,
  * @active: whether windowed vertical-column sizing is active.
  * @profile_visible: whether @profile contributes its natural width.
  *
- * Measures with stale requests cleared, reserves the automatic vertical
- * scrollbar's theme width, then fixes both column owners to the larger natural
- * width. Explicitly disabling expansion keeps later surplus window allocation
- * in the Results column rather than feeding it back through a cross-parent
- * GtkSizeGroup.
+ * Clear stale requests and reserve scrollbar width before matching natural
+ * widths. Disable expansion so Results takes the surplus.
  *
  * Returns: the applied width, or -1 when inactive or given invalid widgets.
  */
@@ -267,11 +264,8 @@ WhiskerMenu::meow_session_spacer_position(bool right_sidebar,
  * @active: whether windowed vertical-sidebar alignment is active.
  * @category_names_visible: true for leading alignment; false for centring.
  *
- * Keeps width ownership separate from content positioning. Category buttons
- * place their child after both the theme border and padding, so both metrics
- * contribute to the Profile inset. Symmetric expanding spacers centre the
- * whole group when category labels are hidden and contribute tolerance to its
- * natural width.
+ * Include theme padding and border in the Profile inset. Without labels,
+ * centre the group between expanding spacers.
  *
  * Returns: the applied logical inset, 0 when inactive, or -1 when invalid.
  */

@@ -72,10 +72,10 @@ void Element::set_icon(const gchar* icon)
 
 //-----------------------------------------------------------------------------
 
-void Element::spawn(GdkScreen* screen, const gchar* command, const gchar* working_directory, gboolean startup_notify, const gchar* icon_name) const
+bool Element::spawn(GdkScreen* screen, const gchar* command, const gchar* working_directory, gboolean startup_notify, const gchar* icon_name) const
 {
 	CommandInterpretation interpretation = CommandInterpretation::parse(command);
-	spawn(screen, interpretation, working_directory, startup_notify, icon_name);
+	return spawn(screen, interpretation, working_directory, startup_notify, icon_name);
 }
 
 //-----------------------------------------------------------------------------
@@ -89,8 +89,9 @@ void Element::spawn(GdkScreen* screen, const gchar* command, const gchar* workin
  *
  * Executes an already interpreted launcher command through Xfce while retaining
  * the existing environment, PATH lookup, timestamp, and single error dialog.
+ * Returns true when the command started, regardless of its later exit.
  */
-void Element::spawn(GdkScreen* screen,
+bool Element::spawn(GdkScreen* screen,
 		const CommandInterpretation& interpretation,
 		const gchar* working_directory, gboolean startup_notify,
 		const gchar* icon_name) const
@@ -123,6 +124,7 @@ void Element::spawn(GdkScreen* screen,
 				interpretation.command_line().c_str());
 		g_clear_error(&error);
 	}
+	return result;
 }
 
 //-----------------------------------------------------------------------------

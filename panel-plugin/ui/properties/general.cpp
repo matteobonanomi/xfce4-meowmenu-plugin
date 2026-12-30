@@ -39,11 +39,8 @@ using namespace WhiskerMenu;
  * @scale: the Menu-opacity scale.
  * @label: its mnemonic label.
  *
- * Reflects whether the control's screen is composited. Opacity has no visible
- * effect without a compositor (the renderer paints fully solid in that case), so
- * the control is made insensitive with a tooltip explaining why; with a
- * compositor present it is sensitive and carries no tooltip. Called once when the
- * tab builds and again from the screen's composited-changed signal.
+ * Refresh on creation and compositor changes. When the menu must be opaque,
+ * disable the control and explain why in its tooltip.
  */
 static void set_menu_opacity_compositing_state(GtkWidget* scale, GtkWidget* label)
 {
@@ -62,16 +59,8 @@ static void set_menu_opacity_compositing_state(GtkWidget* scale, GtkWidget* labe
 
 /* init_general_tab:
  *
- * Builds the General tab. Each of the three section frames lays its controls
- * across two equal-width columns (C1 | C2) built with make_two_column_section();
- * the homogeneous columns share one midpoint across all three sections. Sections
- * (top-to-bottom):
- *   1. Preset          — select/save/import/export presets; a "?" help control
- *                        reveals the active preset's description on hover/focus.
- *   2. Panel plugin    — button title/icon visibility, title, icon picker,
- *                        single-row toggle.
- *   3. General menu    — layout-mode, menu-width/height, panel-gap,
- *                        corner-radius, menu-opacity, stay-on-focus-out.
+ * Align preset, panel and menu controls on a shared midpoint. The help button
+ * exposes the active preset description on hover or focus.
  *
  * Width, height, panel gap and corner radius register a (widget, LayoutControl)
  * pair in m_layout_controls so the live handler installed by
@@ -86,18 +75,11 @@ GtkWidget* SettingsDialog::init_general_tab()
 	GtkBox* page = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 18));
 	gtk_container_set_border_width(GTK_CONTAINER(page), 12);
 
-	// =========================================================================
-	// 1. Preset section
-	// =========================================================================
-	// The section content is a vertical box so the full-width Wayland warning
-	// info-bar can sit above the two-column control grid.
+	// Let the Wayland warning span both columns.
 	GtkWidget* preset_content = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
 
-	// FullScreen warning InfoBar — shown when fullscreen is active but
-	// gtk-layer-shell is unavailable. HACK: at build time we don't know whether
-	// the running compositor will honour layer-shell, so we conservatively show
-	// the warning only when the dependency isn't compiled in. It stays full-width
-	// at the top of the Preset section.
+	// HACK: Only warn in Full Screen when built without layer-shell. Build
+	// support cannot predict compositor support.
 #if defined(HAVE_GTK_LAYER_SHELL)
 	(void)0;
 #else
@@ -127,10 +109,7 @@ GtkWidget* SettingsDialog::init_general_tab()
 	// --- Selector row (row 0): combo in C1; "?" help control in C2. ---
 	GtkWidget* preset_label = gtk_label_new_with_mnemonic(_("_Preset:"));
 
-	// Model-driven selector: an explicit GtkListStore lets each row carry its own
-	// Pango weight/style so refresh_preset_combo() can render built-ins bold,
-	// saved customs standard, and the "Unsaved custom" placeholder italic. The
-	// id column keeps gtk_combo_box_set_active_id()-based selection working.
+	// Style rows by origin while keeping IDs stable for selection.
 	m_preset_model = gtk_list_store_new(PRESET_N_COLS,
 		G_TYPE_STRING, G_TYPE_STRING, G_TYPE_INT, G_TYPE_INT);
 	m_preset_combo = gtk_combo_box_new_with_model(GTK_TREE_MODEL(m_preset_model));
@@ -148,10 +127,7 @@ GtkWidget* SettingsDialog::init_general_tab()
 	add_form_row(preset_grid, COLUMN_C1, 0, preset_label, m_preset_combo, true, nullptr);
 	gtk_label_set_mnemonic_widget(GTK_LABEL(preset_label), m_preset_combo);
 
-	// "?" help control: reveals the active preset's description on hover/focus,
-	// replacing the former always-visible inline description paragraph. Its
-	// tooltip is refreshed by the preset-sync path (refresh_customized_indicator
-	// / sync_preset_widgets) and by the combo "changed" handler below.
+	// Refresh the help tooltip on both preset sync and selection.
 	m_preset_help = make_help_button(_("Show the selected preset's description"));
 	add_form_row(preset_grid, COLUMN_C2, 0, nullptr, m_preset_help, false, nullptr);
 
@@ -232,10 +208,8 @@ GtkWidget* SettingsDialog::init_general_tab()
 				}
 				else
 				{
-					// save_current_as_user_preset set /current-preset-id to the new
-					// uuid and re-enumerated, so the rebuilt combo's recompute lands
-					// on the new row (settings match it → not diverged), selected and
-					// named, with no dialog reopen (supported behavior, supported behavior).
+					// The saved UUID is active. Rebuild to
+					// select its named row.
 					refresh_preset_combo();
 					m_settings->dispatch_property_change("/view-mode");
 				}
@@ -318,11 +292,9 @@ GtkWidget* SettingsDialog::init_general_tab()
 				_("Delete preset \"%s\"?"), preset->display_name.c_str()))
 			{
 				std::string uuid = preset->id;
-				// delete_user_preset clears /current-preset-id when the removed
-				// preset was the active one (the only deletable case from this UI,
-				// since Delete is enabled only for the applied custom). Apply Modern
-				// as the fallback BEFORE rebuilding the combo so the recompute lands
-				// directly on Modern instead of flashing "Unsaved custom" (supported behavior).
+				// Deleting the active custom clears its ID.
+				// Apply Modern before refreshing to prevent an
+				// unsaved row flashing.
 				delete_user_preset(uuid, *m_settings);
 				apply_preset(BUILTIN_PRESETS[PRESET_MODERN], *m_settings);
 				m_settings->dispatch_property_change("/view-mode");
@@ -331,7 +303,6 @@ GtkWidget* SettingsDialog::init_general_tab()
 			}
 		});
 
-	// Export / Import actions populate io_box (C2 row 2, declared above).
 	m_preset_export_btn = gtk_button_new_with_mnemonic(_("E_xport…"));
 	gtk_widget_set_sensitive(m_preset_export_btn, false);
 	gtk_box_pack_start(GTK_BOX(io_box), m_preset_export_btn, false, false, 0);
@@ -472,10 +443,8 @@ GtkWidget* SettingsDialog::init_general_tab()
 
 			if (result.status == ImportStatus::Ok)
 			{
-				// Apply the imported preset so it both appears in the dropdown and
-				// takes effect (AC US4#2): import writes the /presets/<uuid>/ subtree
-				// but not /current-preset-id, so without this the freshly imported
-				// preset would list but not become the active selection.
+				// Import writes the preset subtree. Apply it
+				// separately to select the new ID.
 				const LayoutPreset* imported = find_preset_by_id(result.new_uuid);
 				if (imported)
 				{
@@ -506,11 +475,9 @@ GtkWidget* SettingsDialog::init_general_tab()
 				_("All settings will be reset to defaults and the Modern preset will be applied."),
 				_("Reset all settings to defaults?")))
 			{
-				// Hard reset: clear all plugin properties except saved user
-				// presets. The channel is property-base-anchored, so reset must
-				// run on base-relative paths — reset_settings_to_defaults() strips
-				// the base get_properties() embeds (see that helper for why a
-				// full path would silently no-op here).
+				// Preserve saved presets. Reset relative to
+				// the channel base because absolute keys would
+				// silently miss.
 				reset_settings_to_defaults(m_settings->channel, m_plugin->get_property_base());
 
 				apply_preset(BUILTIN_PRESETS[PRESET_MODERN], *m_settings);
@@ -523,10 +490,8 @@ GtkWidget* SettingsDialog::init_general_tab()
 			}
 		});
 
-	// Populate the preset combo. refresh_preset_combo() rebuilds the rows and then
-	// the divergence recompute selects the applied preset's row (or the italic
-	// "Unsaved custom" placeholder when the live settings already diverge on
-	// open) and sets the description — the field is never blank (supported behavior).
+	// Resolve existing divergence on opening so the selector always has a
+	// description.
 	refresh_preset_combo();
 
 	connect(m_preset_combo, "changed",
@@ -544,12 +509,9 @@ GtkWidget* SettingsDialog::init_general_tab()
 			// hover/focus tooltip (the always-visible inline paragraph is gone).
 			const std::string description = preset_description_for_display(*preset);
 			gtk_widget_set_tooltip_text(m_preset_help, description.c_str());
-			// Applying a built-in preset only writes Settings fields and
-			// current_preset_id; it never touches any /presets/<uuid>/ entry, so
-			// custom presets stay immutable and distinct (supported behavior). Re-running
-			// the apply chain for the active id acts as "reset to this preset"
-			// (supported behavior) — the "Reset preset" button drives the same path for the
-			// already-selected entry, which the combo's "changed" signal cannot.
+			// Applying leaves saved presets intact. Reset uses
+			// this same path because selecting the active row
+			// again emits no change.
 			apply_preset(*preset, *m_settings);
 			m_last_applied_preset_id = preset->id;
 			m_settings->dispatch_property_change("/view-mode");
@@ -559,12 +521,7 @@ GtkWidget* SettingsDialog::init_general_tab()
 			refresh_customized_indicator();
 		});
 
-	// =========================================================================
-	// 2. Panel plugin section
-	// =========================================================================
-	// Per-column label size group lines the C1 / C2 label colons up within a
-	// half; it must not span the two halves (the homogeneous grid owns the 50/50
-	// split). Only the Title/Icon labels need it here.
+	// Group labels within each half to preserve the midpoint.
 	GtkSizeGroup* panel_c1_labels = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
 	GtkSizeGroup* panel_c2_labels = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
 
@@ -572,13 +529,11 @@ GtkWidget* SettingsDialog::init_general_tab()
 	GtkWidget* panel_frame = make_aligned_frame(_("Panel plugin"), panel_grid);
 	gtk_box_pack_start(page, panel_frame, false, false, 0);
 
-	// Row 0: visibility toggles — title in C1, icon in C2.
 	m_button_title_visible = gtk_check_button_new_with_mnemonic(_("Show panel button _title"));
 	add_form_row(panel_grid, COLUMN_C1, 0, nullptr, m_button_title_visible, false, nullptr);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(m_button_title_visible),
 		static_cast<bool>(m_settings->button_title_visible));
 
-	// Row 1 C1: Title entry (wide-fill).
 	GtkWidget* title_label = gtk_label_new_with_mnemonic(_("T_itle:"));
 	m_title = gtk_entry_new();
 	gtk_entry_set_text(GTK_ENTRY(m_title), m_settings->button_title);
@@ -608,13 +563,11 @@ GtkWidget* SettingsDialog::init_general_tab()
 			refresh_customized_indicator();
 		});
 
-	// Row 0 C2: Show panel button icon toggle.
 	m_button_icon_visible = gtk_check_button_new_with_mnemonic(_("Show panel button _icon"));
 	add_form_row(panel_grid, COLUMN_C2, 0, nullptr, m_button_icon_visible, false, nullptr);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(m_button_icon_visible),
 		static_cast<bool>(m_settings->button_icon_visible));
 
-	// Row 1 C2: Icon picker (narrow).
 	GtkWidget* icon_label = gtk_label_new_with_mnemonic(_("Ic_on:"));
 	m_icon_button = gtk_button_new();
 	gtk_label_set_mnemonic_widget(GTK_LABEL(icon_label), m_icon_button);
@@ -647,12 +600,11 @@ GtkWidget* SettingsDialog::init_general_tab()
 			refresh_customized_indicator();
 		});
 
-	// Row 2 C1: single-row panel layout (C2 stays empty; C1 holds half width).
 	m_button_single_row = gtk_check_button_new_with_mnemonic(_("Use a single panel _row"));
 	add_form_row(panel_grid, COLUMN_C1, 2, nullptr, m_button_single_row, false, nullptr);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(m_button_single_row),
 		static_cast<bool>(m_settings->button_single_row));
-	// Single-row is meaningful only for icon-only buttons (supported behavior §Panel plugin).
+	// Single-row is meaningful only for icon-only buttons.
 	gtk_widget_set_sensitive(m_button_single_row,
 		static_cast<bool>(m_settings->button_icon_visible)
 		&& !static_cast<bool>(m_settings->button_title_visible));
@@ -665,10 +617,6 @@ GtkWidget* SettingsDialog::init_general_tab()
 			refresh_customized_indicator();
 		});
 
-	// =========================================================================
-	// 3. General menu settings section
-	// =========================================================================
-	// Per-column label size groups align the colons within each half.
 	GtkSizeGroup* menu_c1_labels = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
 	GtkSizeGroup* menu_c2_labels = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
 
@@ -676,7 +624,6 @@ GtkWidget* SettingsDialog::init_general_tab()
 	GtkWidget* menu_frame = make_aligned_frame(_("General menu settings"), menu_grid);
 	gtk_box_pack_start(page, menu_frame, false, false, 0);
 
-	// Row 0 C1: Layout mode (narrow); C2 left empty.
 	GtkWidget* layout_label = gtk_label_new_with_mnemonic(_("_Layout mode:"));
 
 	m_layout_mode_combo = gtk_combo_box_text_new();
@@ -705,16 +652,14 @@ GtkWidget* SettingsDialog::init_general_tab()
 			if (!val)
 				return;
 			m_settings->layout_mode = val;
-			// Live transition is driven by the shared property-changed handler
-			// (apply_layout_mode_sensitivity); calling it here keeps the dialog
-			// in sync even if the handler hasn't fired yet for the local channel.
+			// Refresh immediately in case local notification is
+			// delayed.
 			apply_layout_mode_sensitivity();
 			update_grid_controls_state();
 			m_settings->dispatch_property_change("/layout-mode");
 			refresh_customized_indicator();
 		});
 
-	// Row 2 C1: Panel gap (narrow).
 	GtkWidget* panel_gap_label = gtk_label_new_with_mnemonic(_("_Panel gap:"));
 	m_panel_gap = gtk_spin_button_new_with_range(0, 50, 1);
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(m_panel_gap), m_settings->panel_gap);
@@ -731,7 +676,6 @@ GtkWidget* SettingsDialog::init_general_tab()
 			refresh_customized_indicator();
 		});
 
-	// Row 1 C1: Menu width (narrow, enable-when-docked).
 	GtkWidget* width_label = gtk_label_new_with_mnemonic(_("Menu _width:"));
 	m_menu_width = gtk_spin_button_new_with_range(10, SHRT_MAX, 1);
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(m_menu_width), m_settings->menu_width);
@@ -747,7 +691,6 @@ GtkWidget* SettingsDialog::init_general_tab()
 			m_settings->dispatch_property_change("/menu-width");
 		});
 
-	// Row 1 C2: Menu height (narrow, enable-when-docked).
 	GtkWidget* height_label = gtk_label_new_with_mnemonic(_("Menu _height:"));
 	m_menu_height = gtk_spin_button_new_with_range(10, SHRT_MAX, 1);
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(m_menu_height), m_settings->menu_height);
@@ -763,7 +706,6 @@ GtkWidget* SettingsDialog::init_general_tab()
 			m_settings->dispatch_property_change("/menu-height");
 		});
 
-	// Row 2 C2: Corner radius (narrow).
 	GtkWidget* corner_label = gtk_label_new_with_mnemonic(_("_Corner radius:"));
 	m_corner_radius = gtk_spin_button_new_with_range(0, 24, 1);
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(m_corner_radius), m_settings->corner_radius);
@@ -780,9 +722,7 @@ GtkWidget* SettingsDialog::init_general_tab()
 			refresh_customized_indicator();
 		});
 
-	// Row 3 C1: Menu opacity (wide-fill). One control fades the whole menu
-	// background uniformly in every layout mode, so it is sensitive in all modes
-	// (no LayoutControl registration); compositing availability gates it instead.
+	// Only compositing gates menu opacity across all layouts.
 	GtkWidget* mo_label = gtk_label_new_with_mnemonic(_("_Menu opacity:"));
 	m_menu_opacity = gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, 0.0, 100.0, 1.0);
 	gtk_scale_set_value_pos(GTK_SCALE(m_menu_opacity), GTK_POS_RIGHT);
@@ -802,9 +742,8 @@ GtkWidget* SettingsDialog::init_general_tab()
 			refresh_customized_indicator();
 		});
 
-	// HACK: without a compositor the window guards render the menu solid. Keep
-	// the control disabled in that fallback, but follow compositor changes live.
-	// X11 is the verified path; rendering remains safe on other backends.
+	// HACK: Disable opacity while the compositor is absent and follow live
+	// changes.
 	set_menu_opacity_compositing_state(m_menu_opacity, mo_label);
 	if (GdkScreen* mo_screen = gtk_widget_get_screen(m_menu_opacity))
 	{
@@ -816,7 +755,6 @@ GtkWidget* SettingsDialog::init_general_tab()
 			});
 	}
 
-	// Row 3 C2: Stay visible when focus is lost (control-only).
 	m_stay_on_focus_out = gtk_check_button_new_with_mnemonic(_("Stay _visible when focus is lost"));
 	add_form_row(menu_grid, COLUMN_C2, 3, nullptr, m_stay_on_focus_out, false, nullptr);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(m_stay_on_focus_out), m_settings->stay_on_focus_out);
@@ -829,11 +767,8 @@ GtkWidget* SettingsDialog::init_general_tab()
 			m_settings->stay_on_focus_out = gtk_toggle_button_get_active(button);
 		});
 
-	// Layout-mode-driven live sensitivity (supported behavior). Each control and its label
-	// register the same LayoutControl so they grey together; the pure
-	// control_enabled() matrix decides each state per mode. Panel gap and corner
-	// radius — previously always enabled — are now governed here too (supported behavior greys
-	// both in Full-Screen; supported behavior greys the gap in Centered).
+	// Register each label with its control so both follow the same layout
+	// constraints, including gap and corner radius.
 	m_layout_controls.push_back({m_menu_width,         WhiskerMenu::LayoutControl::MenuWidth});
 	m_layout_controls.push_back({width_label,          WhiskerMenu::LayoutControl::MenuWidth});
 	m_layout_controls.push_back({m_menu_height,        WhiskerMenu::LayoutControl::MenuHeight});

@@ -252,7 +252,6 @@ Transaction::Transaction() :
 		{{1, 1}, {1, 1}},
 		{AnchorKind::OppositeEdge, 0, 1, 0, 1, 0, 0},
 		{0, 0, 1, 1}},
-	m_latest_input{0, 0, 0, CoordinateSpace::Screen},
 	m_pending_geometry{0, 0, 1, 1},
 	m_terminal_rectangle{0, 0, 1, 1},
 	m_pre_drag{0, 0, 1, 1},
@@ -285,7 +284,6 @@ bool Transaction::begin(
 
 	m_policy = policy;
 	m_geometry = {direction, rectangle, pointer, bounds, anchor, rectangle};
-	m_latest_input = pointer;
 	m_pending_geometry = rectangle;
 	m_terminal_rectangle = rectangle;
 	m_pre_drag = rectangle;
@@ -310,7 +308,6 @@ bool Transaction::motion(
 	if (!active() || sample.space != m_geometry.press_pointer.space)
 		return false;
 
-	m_latest_input = sample;
 	*accepted = m_geometry.last_displayed;
 	if (m_policy == BackendPolicy::WaylandReleaseToApply)
 		return true;
@@ -375,7 +372,6 @@ bool Transaction::complete(
 	if (!active() || release.space != m_geometry.press_pointer.space)
 		return false;
 
-	m_latest_input = release;
 	m_has_pending_geometry = false;
 	m_frame_pending = false;
 	Rectangle candidate = {};

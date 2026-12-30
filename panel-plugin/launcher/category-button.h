@@ -83,11 +83,8 @@ public:
 
 	/* measure_label_width:
 	 *
-	 * Measure the label's natural width in pixels in its current font, capped to
-	 * MEOW_SIDEBAR_LABEL_MAX_CHARS characters so an over-long label contributes
-	 * only the cap (it ellipsises on screen). The window takes the maximum across
-	 * every sidebar button to size the shared width floor. Independent of widget
-	 * visibility, so a hidden off-mode button still reports its true width.
+	 * Include hidden labels in the shared width floor and respect
+	 * MEOW_SIDEBAR_LABEL_MAX_CHARS.
 	 *
 	 * Returns: the (capped) natural label width in pixels.
 	 */
@@ -96,9 +93,9 @@ public:
 	/* set_min_label_width:
 	 * @width: the shared minimum label width in pixels.
 	 *
-	 * Pin the label's minimum width so this button never requests less than the
-	 * widest sidebar label across both modes. See the implementation for why the
-	 * floor lives on the buttons rather than on the width size group.
+	 * Pin both modes to the widest measured label. GTK may drop hidden
+	 * size-group members on focus changes, so each visible button must
+	 * carry the floor. Keep the existing ellipsis cap.
 	 */
 	void set_min_label_width(int width);
 

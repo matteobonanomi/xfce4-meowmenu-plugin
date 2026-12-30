@@ -20,9 +20,8 @@ using namespace WhiskerMenu;
  * @remember_enabled: whether the saved top-level mode should be consulted.
  * @stored_mode: persisted mode text; may be NULL, empty, or obsolete.
  *
- * Resolves every opening to a closed, valid top-level mode. Only the exact
- * persisted value "places" opts into Places; all other input fails safely to
- * Applications without requiring a settings rewrite.
+ * Honour "places" only with Places and mode memory enabled. Otherwise
+ * open Applications without rewriting settings.
  *
  * Returns: the valid top-level mode to present.
  */

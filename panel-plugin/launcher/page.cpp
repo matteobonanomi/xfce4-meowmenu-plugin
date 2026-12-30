@@ -91,7 +91,6 @@ Page::Page(Settings* settings, Window* window, const gchar* icon, const gchar* t
 	m_reorderable(false),
 	m_viewport_width(0)
 {
-	// Create button
 	if (icon && text)
 	{
 		GIcon* gicon = g_themed_icon_new(icon);
@@ -99,10 +98,8 @@ Page::Page(Settings* settings, Window* window, const gchar* icon, const gchar* t
 		g_object_unref(gicon);
 	}
 
-	// Create view
 	create_view();
 
-	// Add scrolling to view
 	m_widget = gtk_scrolled_window_new(nullptr, nullptr);
 	gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(m_widget),
 			GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
@@ -143,10 +140,8 @@ void Page::reset_selection()
 {
 	m_view->collapse_all();
 
-	// Set keyboard focus on first item and scroll to top
 	select_first();
 
-	// Clear selection
 	m_view->clear_selection();
 }
 
@@ -154,7 +149,6 @@ void Page::reset_selection()
 
 void Page::select_first()
 {
-	// Select and set keyboard focus on first item
 	GtkTreeModel* model = m_view->get_model();
 	GtkTreeIter iter;
 	if (model && gtk_tree_model_get_iter_first(model, &iter))
@@ -166,7 +160,6 @@ void Page::select_first()
 		gtk_tree_path_free(path);
 	}
 
-	// Scroll to top
 	GtkAdjustment* adjustment = gtk_scrollable_get_vadjustment(GTK_SCROLLABLE(m_view->get_widget()));
 	gtk_adjustment_set_value(adjustment, gtk_adjustment_get_lower(adjustment));
 }
@@ -198,9 +191,8 @@ bool Page::focus_first_result()
 /* keyboard_move:
  * @direction: physical direction requested by the window dispatcher.
  *
- * Asks the concrete result view for an adjacent displayed item and applies
- * its cursor, selection, reveal, and focus transition as one operation. A
- * missing neighbour is a boundary no-op; model order is never wrapped.
+ * Move cursor, selection, visibility and focus together. Stop at the last
+ * displayed neighbour without wrapping.
  */
 bool Page::keyboard_move(Keyboard::PhysicalDirection direction)
 {
@@ -247,11 +239,8 @@ void Page::update_view()
 
 /* sync_viewport_width:
  *
- * Supplies the launcher view with the scroller's allocation after removing any
- * natural-size overshoot GTK has already added beyond the authoritative
- * toplevel width. Full Screen also caps the result to its work-area-derived
- * main column, while interactive resize remains authoritative through the
- * windowed size request.
+ * Exclude GTK overshoot from the grid width. Full Screen caps it to the
+ * main column, while drags use the window request.
  */
 void Page::sync_viewport_width()
 {
@@ -271,10 +260,8 @@ void Page::sync_viewport_width()
 
 /* Page::present:
  *
- * Synchronizes geometry and invalidates both the concrete result and composed
- * toplevel after this page becomes visible. The two immediate draws are
- * independent, and one coalesced mapped-frame draw closes the case where GTK
- * consumes hidden-stack damage before the page receives its visible allocation.
+ * Redraw the view and window independently after layout. Retry once on the
+ * mapped frame if GTK consumed damage while hidden.
  */
 void Page::present()
 {
@@ -302,9 +289,8 @@ void Page::present()
  * @current_toplevel_width: launcher width before the resize step.
  * @requested_toplevel_width: launcher width requested by the step.
  *
- * Pushes the predicted Results width into icon grids before the toplevel size
- * request changes. This breaks the requisition/allocation cycle that otherwise
- * hides results during a drag and delays column changes until button release.
+ * Predict grid width before resizing to break the GTK size cycle that
+ * otherwise hides results until release.
  */
 void Page::prepare_viewport_resize(int current_toplevel_width,
 		int requested_toplevel_width)
@@ -518,19 +504,21 @@ bool Page::activate_first()
 
 //-----------------------------------------------------------------------------
 
+/* Page::launcher_activated:
+ * @path: row in the active result model.
+ *
+ * Record an accepted attempt before dispatch, independently of Recent
+ * eligibility. Pass that credit through to the ordinary launcher.
+ */
 void Page::launcher_activated(GtkTreePath* path)
 {
-	// NOTE: 250 ms debounce against held-Enter key-repeat bursts (the documented behavior,
-	// the documented behavior). The state is process-global across pages because a single
-	// user keypress can only target one launcher at a time and a stuck
-	// key must not multi-launch.
+	// A held key can repeat across pages within the same 250 ms interval.
 	static Keyboard::ActivationDebounce s_debounce;
 	if (!s_debounce.accept(g_get_monotonic_time()))
 	{
 		return;
 	}
 
-	// Find element
 	Element* element = nullptr;
 	get_launcher_at_path(m_view, path, &element);
 	if (!element)
@@ -538,8 +526,8 @@ void Page::launcher_activated(GtkTreePath* path)
 		return;
 	}
 
-	// Add to recent and record frecency stats
-	if (Launcher* launcher = dynamic_cast<Launcher*>(element))
+	Launcher* launcher = dynamic_cast<Launcher*>(element);
+	if (launcher)
 	{
 		if (remember_launcher(launcher))
 		{
@@ -549,8 +537,13 @@ void Page::launcher_activated(GtkTreePath* path)
 	}
 
 	GdkScreen* screen = gtk_widget_get_screen(m_widget);
-	m_window->perform_then_dismiss(
-			[element, screen]() { element->run(screen); });
+	m_window->perform_then_dismiss([element, launcher, screen]()
+	{
+		if (launcher)
+			launcher->run_command(screen, true);
+		else
+			element->run(screen);
+	});
 }
 
 //-----------------------------------------------------------------------------
@@ -559,7 +552,6 @@ void Page::launcher_action_activated(GtkMenuItem* menuitem, DesktopAction* actio
 {
 	g_assert(m_selected_launcher);
 
-	// Add to recent
 	if (remember_launcher(m_selected_launcher))
 	{
 		m_window->get_recent()->add(m_selected_launcher);
@@ -729,14 +721,12 @@ gboolean Page::view_popup_menu_event()
 
 void Page::create_context_menu(GtkTreePath* path, GdkEvent* event)
 {
-	// Get selected launcher
 	if (!(m_selected_launcher = get_launcher_at_path(m_view, path)))
 	{
 		gtk_tree_path_free(path);
 		return;
 	}
 
-	// Create context menu
 	GtkWidget* menu = gtk_menu_new();
 	connect(menu, "selection-done",
 		[this](GtkMenuShell* menushell)
@@ -745,7 +735,6 @@ void Page::create_context_menu(GtkTreePath* path, GdkEvent* event)
 			gtk_widget_destroy(GTK_WIDGET(menushell));
 		});
 
-	// Add menu items
 	GtkWidget* menuitem = gtk_menu_item_new_with_label(m_selected_launcher->get_display_name());
 	gtk_widget_set_sensitive(menuitem, false);
 	gtk_menu_shell_append(GTK_MENU_SHELL(menu), menuitem);
@@ -870,7 +859,6 @@ void Page::create_context_menu(GtkTreePath* path, GdkEvent* event)
 		gtk_menu_popup_at_widget(GTK_MENU(menu), m_view->get_widget(),
 				GDK_GRAVITY_SOUTH_WEST, GDK_GRAVITY_NORTH_WEST, nullptr);
 
-	// Keep selection
 	m_view->select_path(path);
 	gtk_tree_path_free(path);
 }
@@ -885,30 +873,24 @@ void Page::extend_context_menu(GtkWidget*)
 
 void Page::add_selected_to_desktop()
 {
-	// Fetch desktop folder
 	const gchar* desktop_path = g_get_user_special_dir(G_USER_DIRECTORY_DESKTOP);
 	GFile* desktop_folder = g_file_new_for_path(desktop_path);
 
-	// Fetch launcher source
 	g_assert(m_selected_launcher);
 	GFile* source_file = m_selected_launcher->get_file();
 
-	// Fetch launcher destination
 	gchar* basename = g_file_get_basename(source_file);
 	GFile* destination_file = g_file_get_child(desktop_folder, basename);
 	g_free(basename);
 
-	// Copy launcher to desktop folder
 	GError* error = nullptr;
 	if (g_file_copy(source_file, destination_file, G_FILE_COPY_NONE, nullptr, nullptr, nullptr, &error))
 	{
-		// Make launcher executable
 		gchar* path = g_file_get_path(destination_file);
 		g_chmod(path, S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH);
 		g_free(path);
 
 #if LIBXFCE4UTIL_CHECK_VERSION(4,17,0)
-		// Make launcher trusted
 		xfce_g_file_set_trusted(destination_file, true, nullptr, nullptr);
 #endif
 	}
@@ -927,7 +909,6 @@ void Page::add_selected_to_desktop()
 
 void Page::add_selected_to_panel()
 {
-	// Connect to Xfce panel through D-Bus
 	GError* error = nullptr;
 	GDBusProxy* proxy = g_dbus_proxy_new_for_bus_sync(G_BUS_TYPE_SESSION,
 			G_DBUS_PROXY_FLAGS_NONE,
@@ -939,11 +920,9 @@ void Page::add_selected_to_panel()
 			&error);
 	if (proxy)
 	{
-		// Fetch launcher desktop ID
 		g_assert(m_selected_launcher);
 		const gchar* parameters[] = { m_selected_launcher->get_desktop_id(), nullptr };
 
-		// Tell panel to add item
 		GVariant* result = g_dbus_proxy_call_sync(proxy,
 				"AddNewItem",
 				g_variant_new("(s^as)", "launcher", parameters),
@@ -962,7 +941,6 @@ void Page::add_selected_to_panel()
 			g_variant_unref(result);
 		}
 
-		// Disconnect from D-Bus
 		g_object_unref(proxy);
 	}
 	else

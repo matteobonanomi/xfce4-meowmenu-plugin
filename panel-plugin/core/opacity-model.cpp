@@ -33,10 +33,8 @@ double meowmenu_opacity_alpha(int value)
 }
 
 /* meowmenu_background_translucent:
- * Keyed on the single resolved alpha so the launcher-view safeguard shares one
- * GTK-free definition of "is the background see-through" with the renderer and
- * the unit test. alpha < 1.0 is exactly menu_opacity < 100 after clamping, so a
- * fully-opaque (100) or out-of-range-high value is reported as solid.
+ * Use the renderer's clamped alpha to gate redraws, including for values above
+ * 100.
  */
 bool meowmenu_background_translucent(int menu_opacity)
 {
@@ -49,11 +47,8 @@ double meowmenu_effective_background_alpha(int menu_opacity, bool composited)
 }
 
 /* meowmenu_format_css_alpha:
- * g_ascii_formatd formats the double exactly as printf would under the "C"
- * locale, so the separator is always '.' regardless of the active LC_NUMERIC,
- * and it touches no global locale state — both required because this CSS feeds
- * GTK's parser (a comma would make rgba(...) invalid) and the panel process is
- * shared with other plugins. Kept GTK-free so it stays headlessly testable.
+ * GTK rejects comma decimals in rgba(). Use g_ascii_formatd to avoid changing
+ * the panel's locale.
  */
 const char* meowmenu_format_css_alpha(double alpha, char* out)
 {

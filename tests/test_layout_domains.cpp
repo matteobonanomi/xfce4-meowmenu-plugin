@@ -3,7 +3,7 @@
  */
 
 #include <cassert>
-#include <cstring>
+#include <string>
 
 #include "core/layout-mode.h"
 #include "core/sidebar-layout.h"
@@ -12,24 +12,6 @@ using namespace WhiskerMenu;
 
 namespace
 {
-
-LayoutMode legacy_layout_mode(const char* value)
-{
-	if (value && std::strcmp(value, "fullscreen") == 0)
-		return LayoutMode::FullScreen;
-	if (value && std::strcmp(value, "centered") == 0)
-		return LayoutMode::Centered;
-	return LayoutMode::Docked;
-}
-
-SidebarPosition legacy_sidebar_position(const char* value)
-{
-	if (value && std::strcmp(value, "right") == 0)
-		return SidebarPosition::Right;
-	if (value && std::strcmp(value, "horizontal") == 0)
-		return SidebarPosition::Horizontal;
-	return SidebarPosition::Left;
-}
 
 /* layout_mode_domain_agrees:
  *
@@ -45,20 +27,22 @@ void layout_mode_domain_agrees()
 
 	for (const char* value : values)
 	{
-		const LayoutMode expected = legacy_layout_mode(value);
+		const std::string key = value ? value : "";
+		auto expected = LayoutMode::Docked;
+		if (key == "fullscreen")
+			expected = LayoutMode::FullScreen;
+		else if (key == "centered")
+			expected = LayoutMode::Centered;
 		const LayoutMode actual = layout_mode_from_key(value);
 		assert(actual == expected);
+		assert(control_enabled(LayoutControl::MenuWidth, actual)
+				== (expected != LayoutMode::FullScreen));
 
-		const int requested_width = 517;
-		const int workarea_width = 1919;
-		const int toplevel_width = actual == LayoutMode::FullScreen
-				? workarea_width : requested_width;
-		const int viewport_cap = actual == LayoutMode::FullScreen
-				? meow_fullscreen_main_column(workarea_width).width : -1;
-		assert(toplevel_width == (expected == LayoutMode::FullScreen
-				? 1919 : 517));
-		assert(viewport_cap == (expected == LayoutMode::FullScreen
-				? 1281 : -1));
+		const bool full = actual == LayoutMode::FullScreen;
+		const int width = full ? 1919 : 517;
+		const int cap = full ? meow_fullscreen_main_column(1919).width : -1;
+		assert(width == (expected == LayoutMode::FullScreen ? 1919 : 517));
+		assert(cap == (expected == LayoutMode::FullScreen ? 1281 : -1));
 	}
 }
 
@@ -69,6 +53,8 @@ void layout_mode_domain_agrees()
  */
 void sidebar_position_domain_agrees()
 {
+	assert(meow_resolve_sidebar_edge(SidebarPosition::Horizontal, false, false)
+			== SidebarPosition::Bottom);
 	const char* values[] = {
 		"left", "right", "horizontal", "", "top", "bottom",
 		"hidden", "RIGHT", "unknown", nullptr
@@ -76,7 +62,12 @@ void sidebar_position_domain_agrees()
 
 	for (const char* value : values)
 	{
-		const SidebarPosition expected = legacy_sidebar_position(value);
+		const std::string key = value ? value : "";
+		auto expected = SidebarPosition::Left;
+		if (key == "horizontal")
+			expected = SidebarPosition::Horizontal;
+		else if (key == "right")
+			expected = SidebarPosition::Right;
 		const SidebarPosition actual = meow_parse_sidebar_position(value);
 		assert(actual == expected);
 
@@ -84,8 +75,7 @@ void sidebar_position_domain_agrees()
 		state.sidebar_enabled = true;
 		state.position = actual;
 		state.category_show_name = true;
-		const SidebarPresentation presentation =
-				meow_compute_sidebar_presentation(state);
+		const auto presentation = meow_compute_sidebar_presentation(state);
 		assert(presentation.sidebar_visible);
 		assert(presentation.categories_horizontal
 				== (expected == SidebarPosition::Horizontal));
@@ -93,8 +83,7 @@ void sidebar_position_domain_agrees()
 				== (expected != SidebarPosition::Horizontal));
 
 		state.sidebar_enabled = false;
-		const SidebarPresentation hidden =
-				meow_compute_sidebar_presentation(state);
+		const auto hidden = meow_compute_sidebar_presentation(state);
 		assert(!hidden.sidebar_visible);
 		assert(!hidden.categories_horizontal);
 		assert(hidden.effective_show_category_names);

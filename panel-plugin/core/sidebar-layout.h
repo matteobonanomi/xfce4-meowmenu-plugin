@@ -91,9 +91,8 @@ struct SelectorPresentation
  * @search_px: measured windowed Search-row control allocation.
  * @session_px: effective Session toolbar allocation.
  *
- * Derives orientation and sizing only after the authoritative composition has
- * selected a home. Row homes retain natural height; only an icon-only vertical
- * sidebar may orient the choices vertically.
+ * Rows keep natural height. Only an icon-only vertical sidebar can stack the
+ * switch.
  *
  * Returns: a complete selector presentation by value.
  */
@@ -104,9 +103,7 @@ SelectorPresentation meow_resolve_selector_presentation(
 
 /* SidebarLayoutState:
  *
- * The stored user intent that determines category-navigation presentation.
- * Horizontal forcing is applied at render time only, so nothing here is
- * mutated to encode a forced state.
+ * Horizontal layout overrides apply only while rendering.
  */
 struct SidebarLayoutState
 {
@@ -117,9 +114,7 @@ struct SidebarLayoutState
 
 /* SidebarPresentation:
  *
- * The effective category-navigation presentation derived from stored sidebar
- * intent. Selector placement and styling are deliberately absent: they are
- * resolved only from the final menu composition.
+ * Resolve the selector separately after menu composition.
  */
 struct SidebarPresentation
 {
@@ -168,10 +163,8 @@ SidebarPosition meow_resolve_sidebar_edge(SidebarPosition position,
 /* meow_compute_sidebar_presentation:
  * @state: stored category-navigation intent for this layout pass.
  *
- * Applies the Horizontal strip's icon-only category rule and exposes the
- * default-category heading only while the sidebar is disabled. Selector
- * presentation is resolved separately from the final composition. No GTK
- * calls are made.
+ * Horizontal strips hide labels. Only a disabled sidebar reveals the default
+ * heading. Resolve selector placement after composition.
  *
  * Returns: the resolved SidebarPresentation; never modifies @state.
  */
@@ -198,13 +191,8 @@ enum class StripAnchor
 
 /* StripGeometry:
  *
- * The render-time geometry of a docked Top/Bottom category strip: where it sits
- * relative to the results box, where its two groups anchor on the single row,
- * and that its width tracks the Full Screen main column. The category-icon
- * group is centered within the available strip width; Apps/Places remains in
- * its independently resolved row home. width_from_main_column is an invariant
- * (always true). The fields are surfaced so the unit test pins them against
- * drift.
+ * Top and Bottom strips centre categories in the main column. Apps/Places uses
+ * its own row. width_from_main_column is always true.
  */
 struct StripGeometry
 {
@@ -227,11 +215,8 @@ struct FullscreenMainColumn
  *       and the leading/trailing anchors are themselves direction-relative;
  *       centered category placement is direction-independent.
  *
- * Pure decision for a Top/Bottom strip's stacking order, row anchoring, and
- * width source. Top places the strip above the results box (it sits below the
- * search bar); Bottom places it below the results box. Left/Right are not strips
- * and default to the Top arrangement (the caller does not render a strip for
- * them).
+ * Top precedes results below Search and Bottom follows them. Vertical layouts
+ * ignore the Top fallback.
  *
  * Returns: the resolved StripGeometry; toggle_anchor remains Leading,
  * categories_anchor is Center, and width_from_main_column is always true.
@@ -241,10 +226,8 @@ StripGeometry meow_compute_strip_geometry(SidebarPosition position, bool ltr);
 /* meow_fullscreen_main_column:
  * @workarea_width: current monitor workarea width in pixels.
  *
- * Computes the shared Full Screen main-column metrics used by the search bar,
- * Top/Bottom horizontal sidebar strip, and results/application grid. The
- * results grid is the width authority; the other rows reuse these metrics so
- * they do not drift wider or narrower than it.
+ * Use grid metrics for Search and the horizontal strip to align all Full
+ * Screen rows.
  *
  * Returns: width and symmetric side margin in pixels; both 0 for non-positive
  *          workarea widths.
@@ -254,10 +237,8 @@ FullscreenMainColumn meow_fullscreen_main_column(int workarea_width);
 /* meow_strip_spacer_order:
  * @categories_horizontal: true when the category box is the Horizontal strip.
  *
- * The horizontal strip keeps its leading expanding spacer before all category
- * buttons. Reapplying this order on every layout pass keeps built-in category
- * buttons grouped with dynamic categories after hover, mode switches, close,
- * and reopen.
+ * Restore the leading spacer on each layout pass so dynamic and built-in
+ * categories stay together across mode changes.
  *
  * Returns: child index for the spacer, or -1 when no strip spacer is active.
  */
@@ -315,29 +296,19 @@ int meow_default_category_order_base(bool strip_spacer_visible,
  * @category_show_name: the stored "show category names" intent.
 	 * @horizontal: whether the sidebar is the Horizontal category strip.
  *
- * The single label-visibility decision shared by every sidebar button — Apps
- * category buttons and Places section buttons alike — so names appear or hide
- * identically in both modes (supported behavior). A horizontal strip is always
- * icon-only regardless of the stored intent.
+ * Horizontal strips force icons in both Apps and Places.
  *
  * Returns: true when sidebar buttons should show their text label.
  */
 bool meow_category_label_visible(bool category_show_name, bool horizontal);
 
-// The fixed maximum sidebar category-label width, in characters. A single
-// mode-agnostic cap (INV-3): every CategoryButton — Apps category and Places
-// section alike — ellipsises only when its label is longer than this. The
-// sidebar width floor itself is carried by pinning every button's minimum
-// label width (in pixels) to the widest measured label across both modes; the
-// cap only bounds how much of an over-long label is measured, so one very long
-// entry cannot push the floor without bound.
+// Cap labels in both modes before measuring the shared width floor so one long
+// name cannot stretch the sidebar.
 constexpr int MEOW_SIDEBAR_LABEL_MAX_CHARS = 22;
 
 /* CategoryLabelCap:
  *
- * The decision of whether a single sidebar label is capped, plus the
- * max-width-chars value to apply when it is. Pure data — the caller wires the
- * GTK label properties (PANGO_ELLIPSIZE_END, gtk_label_set_max_width_chars).
+ * Use PANGO_ELLIPSIZE_END and max-width-chars only for capped labels.
  */
 struct CategoryLabelCap
 {
@@ -351,10 +322,8 @@ struct CategoryLabelCap
  * @cap_chars: the fixed maximum label width in characters
  *   (MEOW_SIDEBAR_LABEL_MAX_CHARS).
  *
- * The one cap rule shared by every sidebar button in both modes (INV-3): a
- * label is ellipsised only when it is strictly longer than @cap_chars; shorter
- * labels are left at their natural width. The rule depends solely on the label
- * length and the fixed cap — never on the active mode.
+ * Both modes keep natural width through @cap_chars and ellipsize longer
+ * labels.
  *
  * Returns: a CategoryLabelCap; max_width_chars is @cap_chars and is only to be
  * applied when ellipsize is true.
@@ -367,21 +336,14 @@ CategoryLabelCap meow_category_label_cap(long label_chars, int cap_chars);
  *   already capped at measurement time.
  * @count: number of entries in @widths; may be 0.
  *
- * The single minimum label width that every sidebar button is pinned to: the
- * widest measured label across both modes. Pinning all buttons to this value
- * keeps the sidebar width on the *visible* buttons, so an Apps<->Places switch
- * (which only toggles visibility) cannot collapse it. This is deliberately
- * independent of the size group's hidden-widget accounting, which GTK does not
- * negotiate reliably across re-layouts.
+ * Pin visible buttons to the widest capped label across both modes. GTK size
+ * groups cannot reliably account for hidden buttons after relayout.
  *
  * Returns: the per-button minimum label width in pixels; 0 when @count is 0.
  */
 int meow_sidebar_max_label_width(const int* widths, int count);
 
-// Where the embedded Apps/Places switch is anchored relative to the command
-// buttons in the standard (non-unified) search-bar row. Direction-relative:
-// "before" is the leading side (left in LTR, right in RTL), so RTL is handled
-// by GTK packing without a value here.
+// GTK mirrors leading placement before commands in RTL.
 enum class EmbeddedSwitchSlot
 {
 	BeforeCommands,   // switch sits before (leading of) a present command box
@@ -392,12 +354,8 @@ enum class EmbeddedSwitchSlot
  * @commands_in_row: true when the command box currently shares the embedded
  *   search-bar row; false when no commands are present in that row.
  *
- * Decides where the embedded Apps/Places switch is anchored in the standard
- * (non-unified) search-bar row. The switch is always to the left of (before)
- * the command buttons in LTR, so the commands stay the trailing-most element;
- * when no commands share the row the switch itself becomes the trailing
- * element. Pure: no GTK, no globals, no I/O. Does not apply to the unified
- * centring cluster (the switch trails the entry there — a separate code path).
+ * Place the switch before commands in logical order. In the unified row it
+ * follows the entry.
  *
  * Returns: BeforeCommands when commands share the row, Trailing otherwise.
  */
