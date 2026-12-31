@@ -43,9 +43,9 @@ python3 build-aux/news-version.py --arch-version --news NEWS
 
 Release tags use `v<version>` and may be annotated or lightweight. In both
 cases, the tag must match the top `NEWS` version exactly and resolve to a
-commit reachable from `main`. Release candidates are the more stable choice;
-regular 0.x.x releases provide the latest features and improvements. GitHub's
-`latest` marker follows chronological release order.
+commit reachable from `main`. For the `v1.x.x` series, use three numeric
+components in `NEWS` (`1.MINOR.PATCH`) and prefix only the tag with `v`.
+GitHub's `latest` marker follows chronological release order.
 
 ## Before tagging
 

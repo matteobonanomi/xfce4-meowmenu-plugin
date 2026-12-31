@@ -12,11 +12,10 @@ MeowMenu is a standalone Xfce panel launcher with presets, Places, flexible
 layouts, keyboard navigation, and an optional Calculator. It originated as a
 fork of Whisker Menu, but it has its own settings and release cycle.
 
-### Which release should I test?
+### Which version should I install?
 
-Choose a release candidate for a more stable experience. Choose a regular
-0.x.x release for the latest features and improvements. See
-[Support and compatibility](support) for current details.
+Use the [latest release](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/latest)
+and follow the [installation guide](installation) for your distribution.
 
 ### The plugin doesn't appear in 'Add New Items' after install.
 

@@ -20,6 +20,7 @@ SPEC.loader.exec_module(NEWS_VERSION)
 class NewsVersionTest(unittest.TestCase):
     def test_distribution_seeds_are_aligned_with_news(self):
         news_version, _date = NEWS_VERSION.parse_top_entry(ROOT / "NEWS")
+        self.assertRegex(news_version, r"^1\.\d+\.\d+$")
         expected = NEWS_VERSION.native_versions(news_version)
         control = (ROOT / "debian/changelog").read_text(encoding="utf-8")
         spec = (ROOT / "dist/rpm/xfce4-meowmenu-plugin.spec").read_text(
@@ -33,25 +34,17 @@ class NewsVersionTest(unittest.TestCase):
         self.assertIn("-Daccountsservice=disabled", pkgbuild)
         self.assertIn("-Dgtk-layer-shell=disabled", pkgbuild)
 
-    def test_release_candidate_mappings_are_version_independent(self):
-        self.assertEqual(
-            NEWS_VERSION.native_versions("2.4.1-rc12"),
-            {
-                "tag": "v2.4.1-rc12",
-                "debian": "2.4.1~rc12-1",
-                "rpm": "2.4.1~rc12",
+    def test_historical_package_versions(self):
+        """Keep old tag and package formats readable for release recovery."""
+        for number in ("2", "12"):
+            self.assertEqual(NEWS_VERSION.native_versions(f"1.0.0-rc{number}"), {
+                "tag": f"v1.0.0-rc{number}",
+                "debian": f"1.0.0~rc{number}-1",
+                "rpm": f"1.0.0~rc{number}",
                 "rpm_release": "1",
-                "arch": "2.4.1rc12",
+                "arch": f"1.0.0rc{number}",
                 "arch_release": "1",
-            },
-        )
-
-    def test_stable_mappings_remain_supported(self):
-        mapped = NEWS_VERSION.native_versions("3.7.2")
-        self.assertEqual(mapped["tag"], "v3.7.2")
-        self.assertEqual(mapped["debian"], "3.7.2-1")
-        self.assertEqual(mapped["rpm"], "3.7.2")
-        self.assertEqual(mapped["arch"], "3.7.2")
+            })
 
     def test_unsupported_versions_are_rejected(self):
         for version in ("1.0", "1.0.0-beta1", "v1.0.0", "1.0.0-rc"):
@@ -63,7 +56,7 @@ class NewsVersionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             news = Path(temporary) / "NEWS"
             news.write_text(
-                "0.9.0-rc1 (2026-07-xx)\n=====\n\n0.8.0 (2026-07-11)\n",
+                "1.2.3 (2026-07-xx)\n=====\n\n1.2.2 (2026-07-11)\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "Malformed top NEWS entry"):
@@ -79,12 +72,12 @@ class NewsVersionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             news = write_news(Path(temporary) / "NEWS")
             expected = {
-                "--version": "0.9.0-rc1",
-                "--tag": "v0.9.0-rc1",
-                "--debian-version": "0.9.0~rc1-1",
-                "--rpm-version": "0.9.0~rc1",
+                "--version": "1.2.3",
+                "--tag": "v1.2.3",
+                "--debian-version": "1.2.3-1",
+                "--rpm-version": "1.2.3",
                 "--rpm-release": "1",
-                "--arch-version": "0.9.0rc1",
+                "--arch-version": "1.2.3",
             }
             for option, value in expected.items():
                 result = subprocess.run(
@@ -94,16 +87,6 @@ class NewsVersionTest(unittest.TestCase):
                     stdout=subprocess.PIPE,
                 )
                 self.assertEqual(result.stdout.strip(), value)
-
-    def test_ordering_forms_are_structurally_correct(self):
-        for candidate in ("4.5.6-rc2", "4.5.6-rc11"):
-            with self.subTest(candidate=candidate):
-                mapped = NEWS_VERSION.native_versions(candidate)
-                number = candidate.rsplit("-rc", maxsplit=1)[1]
-                self.assertTrue(mapped["debian"].endswith(f"~rc{number}-1"))
-                self.assertTrue(mapped["rpm"].endswith(f"~rc{number}"))
-                self.assertTrue(mapped["arch"].endswith(f"rc{number}"))
-                self.assertNotIn("-", mapped["arch"])
 
 
 if __name__ == "__main__":

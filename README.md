@@ -1,10 +1,21 @@
 # MeowMenu: a modern and configurable XFCE application launcher
 
 <p align="center">
-  <a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/actions/workflows/ci.yml"><img src="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/latest"><img src="https://img.shields.io/github/v/release/matteobonanomi/xfce4-meowmenu-plugin?label=Release" alt="Latest release"></a>&nbsp;
+  <a href="https://matteobonanomi.github.io/xfce4-meowmenu-plugin/support"><img src="https://img.shields.io/badge/Xfce-4.20-blue" alt="Xfce 4.20"></a>&nbsp;
+  <a href="COPYING"><img src="https://img.shields.io/badge/License-GPL--2.0--or--later-blue" alt="GPL-2.0-or-later"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/download/v1.0.0/xfce4-meowmenu-plugin_1.0.0_ubuntu26.04_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-26.04%20DEB-E95420?logo=ubuntu&logoColor=white" alt="Download for Ubuntu 26.04"></a>&nbsp;
+  <a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/download/v1.0.0/xfce4-meowmenu-plugin_1.0.0_debian13_amd64.deb"><img src="https://img.shields.io/badge/Debian-13%20DEB-A81D33?logo=debian&logoColor=white" alt="Download for Debian 13"></a>&nbsp;
+  <a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/download/v1.0.0/xfce4-meowmenu-plugin-1.0.0-1.fc45.x86_64.rpm"><img src="https://img.shields.io/badge/Fedora-45%20RPM-51A2DA?logo=fedora&logoColor=white" alt="Download for Fedora 45"></a>&nbsp;
+  <a href="https://aur.archlinux.org/packages/xfce4-meowmenu-plugin"><img src="https://img.shields.io/aur/version/xfce4-meowmenu-plugin?label=AUR" alt="Arch Linux AUR package"></a>
+</p>
+
+<p align="center">
 ![MeowMenu demo](docs/assets/images/demo.gif)
+</p>
 
 <p align="center"><strong><a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases">Releases</a></strong> | <strong><a href="https://matteobonanomi.github.io/xfce4-meowmenu-plugin/">Documentation</a></strong> | <strong><a href="https://aur.archlinux.org/packages/xfce4-meowmenu-plugin">AUR</a></strong></p>
 
@@ -20,7 +31,7 @@ arrows follow the visible arrangement without wrapping. See
 
 ## Install
 
-Check [GitHub Releases](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases)
+Check the [latest release](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/latest)
 for native packages for Ubuntu 26.04, Debian 13, and Fedora, the matching
 source archive and `SHA256SUMS` manifest. The Fedora 45 filename
 `xfce4-meowmenu-plugin-VERSION-1.fc45.x86_64.rpm` is an example.
@@ -33,11 +44,6 @@ checksum verification, dependencies, source builds, removal, and full cleanup.
 
 After installation, restart the panel with `xfce4-panel -r`, then add
 **MeowMenu** through **Add New Items**.
-
-## Release channels
-
-See [Support and compatibility](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/support) to choose between the latest
-release and a release candidate.
 
 ## Support and compatibility
 
@@ -82,17 +88,10 @@ Xfconf and can be changed through the graphical preferences. See the
 - [Compatibility reports](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/issues/new?template=compatibility-report.yml)
 - [Security policy](.github/SECURITY.md)
 - [Translation review](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/translations)
-
-MeowMenu includes 56 gettext catalogs. Technical validity, accepted translation
-coverage, the English fallback, and fluent review are reported separately.
-Italian and British English are pending maintainer fluent review; review by
-fluent speakers is welcome for every language.
-
 ## License and credits
 
 MeowMenu is distributed under the [GNU General Public License v2](COPYING), or
 any later version. Original Whisker Menu was created by Graeme Gott; its
 [source remains available from Xfce](https://gitlab.xfce.org/panel-plugins/xfce4-whiskermenu-plugin).
 
-MeowMenu was developed with AI assistance; every change is maintainer-reviewed.
-[AI Policy](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/ai-policy).
+MeowMenu was developed based on an in-depth analysis of Whisker Menu. AI coding agents were used to a limited extent, primarily for code reviews, multilingual support, and identifying security vulnerabilities. Every change is reviewed by the maintainer. Please refer to the [AI Policy](https://matteobonanomi.github.io/xfce4-meowmenu-plugin/ai-policy) for more information.

@@ -8,9 +8,8 @@ nav_order: 5
 
 ## Choosing a release
 
-Release candidates are the more stable choice. Regular 0.x.x releases are for
-users who want the latest features and improvements. Both are published on the
-[GitHub Releases page](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases).
+Install the [latest release](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/latest)
+in the `v1.x.x` series. Upgrade older `0.x.x` development builds to this series.
 
 ## Packages
 

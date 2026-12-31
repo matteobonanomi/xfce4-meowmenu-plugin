@@ -12,8 +12,14 @@ from pathlib import Path
 
 TEXT_SUFFIXES = {
     "", ".c", ".cc", ".cpp", ".h", ".in", ".md", ".py", ".sh",
-    ".xml", ".yml", ".yaml", ".po", ".pot",
+    ".xml", ".yml", ".yaml", ".po", ".pot", ".build", ".spec", ".txt",
+    ".meowpreset", ".1", ".svg",
 }
+DISCLOSURE_FILES = {"README.md", "docs/ai-policy.md"}
+ASSISTANCE_TERMS = re.compile(
+    r"\b(?:AI|LLMs?|(?i:coding[-\s]+agents?|artificial intelligence|"
+    r"large language models?))\b"
+)
 VERSION_RE = re.compile(r"\d+\.\d+\.\d+(?:-rc\d+)?")
 TOP_NEWS_RE = re.compile(
     r"^\s*(?P<version>\d+\.\d+\.\d+(?:-rc\d+)?)\s+"
@@ -42,7 +48,8 @@ CURRENT_GUIDANCE_FILES = (
 RETIRED_GUIDANCE_RE = re.compile(
     r"(?i)one-time reset|resets exactly once|reset each pre-1\.0|"
     r"legacy[- ]key|sidebar-position\s*=\s*(?:top|bottom)|"
-    r"retired (?:layout|sidebar|grid)"
+    r"retired (?:layout|sidebar|grid)|\brelease[-\s]+candidates?\b|\bRCs?\d*\b|"
+    r"\bunstable\s+(?:releases?|versions?)\b|\bregular\s+0\.x\.x\b|0\.x\.y\b"
 )
 SELF_EXCLUDES = {
     "build-aux/repository-presentation.py",
@@ -294,10 +301,13 @@ def po_message_body(content):
     return content, 0
 
 
+def misplaced_disclosure(relative, content):
+    """Check where assistance is discussed without prescribing the wording."""
+    return relative not in DISCLOSURE_FILES and bool(ASSISTANCE_TERMS.search(content))
+
+
 def localization_claim_violations(relative, content):
     """Reject public claims about assisted locale text or automated fluency."""
-    if relative == "docs/ai-policy.md":
-        return []
     line_offset = 0
     if relative.startswith("po/") and relative.endswith(".po"):
         content, line_offset = po_message_body(content)
@@ -306,6 +316,9 @@ def localization_claim_violations(relative, content):
         ("localization assistance provenance", LOCALIZATION_ASSISTANCE_RE),
         ("automated fluent-quality claim", AUTOMATED_FLUENCY_RE),
     ):
+        # Editors may describe translation assistance in either disclosure.
+        if relative in DISCLOSURE_FILES and expression is LOCALIZATION_ASSISTANCE_RE:
+            continue
         for match in expression.finditer(content):
             if label == "automated fluent-quality claim":
                 sentence_start = max(
@@ -398,19 +411,12 @@ def violations(root: Path):
             r"whisker-overlap-check|whisker-overlap\.md"
         )),
     )
-    method_terms = re.compile(
-        r"Spec-" + r"Kit|spec-" + r"driven|coding " + r"agent|"
-        r"\b(?:Codex|Claude)\b"
-    )
-    assistance_terms = re.compile(r"\bA" + r"I\b|LLM")
+    method_terms = re.compile(r"Spec-" + r"Kit|spec-" + r"driven|\b(?:Codex|Claude)\b")
 
     for relative, path in repository_files(root):
         if relative in SELF_EXCLUDES:
             continue
         content = path.read_text(encoding="utf-8", errors="replace")
-        scanned_content = content
-        if relative.startswith("po/") and relative.endswith(".po"):
-            scanned_content, _line_offset = po_message_body(content)
         for label, expression in forbidden:
             for match in expression.finditer(content):
                 line = content.count("\n", 0, match.start()) + 1
@@ -418,22 +424,13 @@ def violations(root: Path):
         for match in method_terms.finditer(content):
             line = content.count("\n", 0, match.start()) + 1
             errors.append(f"{relative}:{line}: internal methodology: {match.group(0)}")
-        if (
-                relative not in {"README.md", "docs/ai-policy.md"}
-                and assistance_terms.search(scanned_content)):
+        if misplaced_disclosure(relative, content):
             errors.append(f"{relative}: assistance disclosure is not allowed here")
         errors.extend(localization_claim_violations(relative, content))
 
     errors.extend(workflow_reference_violations(root))
     errors.extend(current_state_violations(root))
 
-    readme = (root / "README.md").read_text(encoding="utf-8")
-    disclosure = (
-        "MeowMenu was developed with AI assistance; every change is "
-        "maintainer-reviewed."
-    )
-    if readme.count(disclosure) != 1:
-        errors.append("README.md: approved assistance disclosure must occur exactly once")
     for package_file in (
         "debian/control",
         "dist/rpm/xfce4-meowmenu-plugin.spec",

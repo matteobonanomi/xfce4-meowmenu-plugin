@@ -1,10 +1,10 @@
 1.0.0 (2026-12-31)
 =====
-- Installation: use the Xfce panel's directories so source builds appear in Add New Items.
-- Locale: harden accepted coverage reporting
-- Docs: Add a GTK 3 CSS guide for customizing the panel button, menu, and launcher views.
-- Docs: Reorganize the documentation (known limitations, translations)
-- CD/CD: Update the Fedora RPM target from Fedora 44 to Fedora 45.
+- Release: begin the stable v1.x series with MeowMenu 1.0.0.
+- Installation: make source builds appear in Xfce's Add New Items.
+- Translations: clarify accepted language coverage and review status.
+- Docs: add GTK 3 CSS customization and separate support guides.
+- Packages: provide Fedora 45 RPM builds.
 
 1.0.0-rc2 (2026-11-20)
 =====
