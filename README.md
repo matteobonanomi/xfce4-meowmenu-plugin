@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-![MeowMenu demo](docs/assets/images/demo.gif)
+  <img src="docs/assets/images/demo.gif" alt="MeowMenu demo">
 </p>
 
 <p align="center"><strong><a href="https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases">Releases</a></strong> | <strong><a href="https://matteobonanomi.github.io/xfce4-meowmenu-plugin/">Documentation</a></strong> | <strong><a href="https://aur.archlinux.org/packages/xfce4-meowmenu-plugin">AUR</a></strong></p>
