@@ -162,19 +162,6 @@ class DocumentationLinksTest(unittest.TestCase):
         self.assertIn("MeowMenu", readme)
         self.assertIn("X11", readme)
         self.assertIn("Wayland", readme)
-        self.assertNotRegex(home, r"(?i)current release candidate|check RC1")
-
-    def test_public_release_guidance_is_current_and_concise(self):
-        documents = [
-            ROOT / "README.md",
-            ROOT / "docs/installation.md",
-            ROOT / "docs/support.md",
-            ROOT / ".github/SECURITY.md",
-        ]
-        content = " ".join(document.read_text(encoding="utf-8") for document in documents)
-        self.assertRegex(content, r"(?is)release candidates.{0,100}more stable")
-        self.assertRegex(content, r"(?is)regular 0\.x\.x.{0,100}latest features")
-        self.assertNotRegex(content, r"(?i)before final|final 1\.0\.0|not guaranteed")
 
     def test_public_pages_avoid_historical_and_obsolete_framing(self):
         pages = tuple((ROOT / "docs").glob("*.md"))
@@ -232,8 +219,11 @@ class DocumentationLinksTest(unittest.TestCase):
             self.assertIn(field, testing)
         self.assertIn("X11", support)
         self.assertIn("Wayland", support)
-        self.assertIn("Release candidates are the more stable choice", support)
-        self.assertIn("Regular 0.x.x releases", support)
+        self.assertIn("v1.x.x", support)
+        self.assertIn(
+            "https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/latest",
+            support,
+        )
         self.assertNotIn("compatibility matrix", testing.lower())
 
     def test_keyboard_surface_is_cross_linked_and_current(self):

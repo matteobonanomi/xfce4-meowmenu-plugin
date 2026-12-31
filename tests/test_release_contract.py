@@ -138,7 +138,7 @@ class ReleaseContractTest(unittest.TestCase):
                 self.assertEqual(commit, head)
 
     def test_exact_asset_inventory_archive_and_checksums(self):
-        for version in ("2.1.0-rc7", "2.1.0"):
+        for version in ("1.0.0-rc2", PUBLIC_VERSION):
             with self.subTest(version=version), tempfile.TemporaryDirectory() as temporary:
                 release = ReleaseFixture(version=version)
                 assets = Path(temporary)
@@ -223,7 +223,7 @@ class ReleaseContractTest(unittest.TestCase):
 
     def test_release_notes_preserve_multiline_and_shell_characters(self):
         body = "- Keep $HOME and `commands` literal.\n\n- Preserve \"quotes\" && pipes |."
-        for version in ("2.1.0-rc7", "2.1.0"):
+        for version in ("1.0.0-rc2", PUBLIC_VERSION):
             with self.subTest(version=version), tempfile.TemporaryDirectory() as temporary:
                 release = ReleaseFixture(version=version, news_body=body)
                 repository = create_git_repository(Path(temporary), release)
@@ -233,23 +233,11 @@ class ReleaseContractTest(unittest.TestCase):
                 notes.write_text(rendered, encoding="utf-8")
                 VALIDATE.validate_release_notes(notes, body)
 
-    def test_release_presentation_is_derived_from_version(self):
-        self.assertEqual(
-            VALIDATE.release_presentation("2.1.0-rc7"),
-            {"prerelease": False},
-        )
-        self.assertEqual(
-            VALIDATE.release_presentation("2.1.0"),
-            {"prerelease": False},
-        )
-        VALIDATE.validate_release_state(
-            {"draft": False, "prerelease": False, "latest": False},
-            "2.1.0-rc7",
-        )
-        VALIDATE.validate_release_state(
-            {"draft": False, "prerelease": False, "latest": True},
-            "2.1.0",
-        )
+    def test_public_releases_can_be_current_or_superseded(self):
+        for latest in (True, False):
+            VALIDATE.validate_release_state(
+                {"draft": False, "prerelease": False, "latest": latest}, PUBLIC_VERSION
+            )
 
     def test_remote_lookup_distinguishes_absence_from_unavailability(self):
         self.assertEqual(

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-PUBLIC_VERSION = "0.9.0-rc1"
+PUBLIC_VERSION = "1.2.3"
 TAG = f"v{PUBLIC_VERSION}"
 NEWS_BODY = "- Candidate."
 

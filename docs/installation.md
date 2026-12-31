@@ -6,8 +6,9 @@ has_children: false
 
 # Installation
 
-Release packages are attached to the selected
-[GitHub Release](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases).
+Choose the package for your distribution from the
+[latest release](https://github.com/matteobonanomi/xfce4-meowmenu-plugin/releases/latest).
+See [Support and compatibility](support) for the available packages.
 Use the package names listed there and download the matching source
 archive and `SHA256SUMS`. Replace `<version>` with the version shown on that
 release.
@@ -22,11 +23,6 @@ sha256sum -c SHA256SUMS
 The manifest must report one successful check for each of the three packages
 and `xfce4-meowmenu-plugin-<version>.tar.gz`. It does not contain a checksum
 entry for itself.
-
-## Choosing a release
-
-See [Support and compatibility](support) to choose between the latest release
-and a release candidate.
 
 ## Ubuntu 26.04
 

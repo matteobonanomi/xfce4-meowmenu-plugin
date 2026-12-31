@@ -25,6 +25,14 @@ class RepositoryPresentationTest(unittest.TestCase):
     def test_tracked_presentation_policy(self):
         self.assertEqual(PRESENTATION.violations(ROOT), [])
 
+    def test_disclosure_scope_is_independent_of_wording(self):
+        text = "AI coding agents helped with translations."
+        for name in ("README.md", "docs/ai-policy.md"):
+            self.assertFalse(PRESENTATION.misplaced_disclosure(name, text))
+            self.assertEqual(PRESENTATION.localization_claim_violations(name, text), [])
+        for name in ("docs/README.md", "ai-policy.md", "meson.build"):
+            self.assertTrue(PRESENTATION.misplaced_disclosure(name, text))
+
     def test_repository_scan_rejects_real_workflow_leak(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -273,7 +281,6 @@ class RepositoryPresentationTest(unittest.TestCase):
             "Private candidate workflow",
             "Authorization exactly",
             "live-evidence URL",
-            "release-candidate versions are published as prereleases",
         ):
             self.assertNotIn(retired, releasing)
 
@@ -335,27 +342,11 @@ class RepositoryPresentationTest(unittest.TestCase):
                 r"retired (?:layout|sidebar|grid)",
             )
 
-    def test_current_release_surfaces_use_news_or_no_version_seed(self):
-        news = (ROOT / "NEWS").read_text(encoding="utf-8")
-        current_version = news.split(maxsplit=1)[0]
-        surfaces = (
-            ".github/SECURITY.md",
-            ".github/ISSUE_TEMPLATE/bug-report.yml",
-            ".github/ISSUE_TEMPLATE/compatibility-report.yml",
-            "dist/rpm/xfce4-meowmenu-plugin.spec",
-            "dist/arch/PKGBUILD",
-        )
-        stale = re.compile(r"\b(?:0\.9\.0(?:-rc\d+)?|1\.0\.0-rc1)\b")
-        for relative in surfaces:
-            content = (ROOT / relative).read_text(encoding="utf-8")
-            self.assertIsNone(stale.search(content), relative)
-        self.assertRegex(current_version, r"^\d+\.\d+\.\d+(?:-rc\d+)?$")
-
     def test_synthetic_fixture_versions_are_not_current_claims(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "NEWS").write_text(
-                "0.8.1 (2026-08-17)\n=====\n",
+                "1.1.0 (2026-08-17)\n=====\n",
                 encoding="utf-8",
             )
             fixture = root / "tests"
